@@ -513,7 +513,7 @@
       "layer": "app",
       "about": "Portfolio content for Vick Does Creative. Edit text, links and images here; the 3D synth in main.js reads from CH. Each channel: { name, col, items:[{ t:title, k:kicker, sum:one-line summary, d:html, img:[], tags:[], links:[[label,url]] }] } sum is plain…",
       "exports": ["im", "CH", "LINKS", "MENU", "DESK", "PROFILE"],
-      "lines": 625
+      "lines": 627
     },
     {
       "file": "src/core/audio.js",
@@ -559,6 +559,27 @@
       "about": "Shared state and tiny helpers. Every layer reads and writes here, so no module has to import \"upward\".",
       "exports": ["$", "lerp", "reduceMotion", "desktop", "flip", "S", "V", "hits", "CTRL", "ROWBTN", "realCh", "act"],
       "lines": 32
+    },
+    {
+      "file": "src/deck/art.js",
+      "layer": "app",
+      "about": "Tape art, painted once on a canvas per tape: the VHS sleeve (front), the cassette that peeks out of it, and the back of the Profile tape. Built from each project's own cover image; nothing here is copied from another site.",
+      "exports": ["SERIF", "MONO", "sleeve", "shell", "back"],
+      "lines": 354
+    },
+    {
+      "file": "src/deck/deck.css",
+      "layer": "app",
+      "about": "── TAPE DECK ──────────────────────────────────────────────────────────────────────────────────────────────── An old television: a dark bezel, a rounded tube that bulges (deck.js maps the bulge), scan lines, a window's reflection. On it, small mono…",
+      "exports": [],
+      "lines": 827
+    },
+    {
+      "file": "src/deck/deck.js",
+      "layer": "app",
+      "about": "Tape deck: the portfolio on an old screen. The home page is a row of VHS tapes (one per project); a tape opens into its project page. Profile is a tape you can turn over, News Watch is the headlines. The cardboard synth (synth.html) is the last tape.…",
+      "exports": [],
+      "lines": 765
     },
     {
       "file": "src/main.js",
@@ -1621,7 +1642,7 @@
       "bytes": 52183,
       "w": 480,
       "h": 640,
-      "usedBy": ["admin/app.js", "src/molecules/cardhtml.js"]
+      "usedBy": ["admin/app.js", "src/deck/deck.js", "src/molecules/cardhtml.js"]
     },
     {
       "path": "assets/tex/corrugated.jpg",
@@ -1772,7 +1793,7 @@
       "bytes": 8834,
       "w": 290,
       "h": 101,
-      "usedBy": ["index.html", "src/organisms/pocket.js", "src/organisms/screens.js", "synth.html"]
+      "usedBy": ["index.html", "src/deck/art.js", "src/organisms/pocket.js", "src/organisms/screens.js", "synth.html"]
     },
     {
       "path": "assets/ui/og-image.jpg",
@@ -1780,7 +1801,7 @@
       "bytes": 113937,
       "w": 1200,
       "h": 630,
-      "usedBy": ["index.html", "src/content.js", "synth.html"]
+      "usedBy": ["index.html", "src/content.js", "src/deck/deck.js", "synth.html"]
     },
     {
       "path": "assets/ui/phone-synths.webp",

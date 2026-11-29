@@ -159,6 +159,7 @@ export const CH = {
       },
       {
         t: 'Pulse Hybrid Inverter',
+        yr: 2020,
         sum: `Packaging for a backup power inverter that has to sell itself in store. Bronze at the 2020 SA Gold Pack Design Awards and a Top 100 international entry.`,
         case: 1,
         introFirst: 1,
@@ -497,6 +498,7 @@ CH.cv = {
         'This portfolio: a playable 3D synthesizer built with Three.js and the Web Audio API, designed from a Figma synth, then rebuilt in cardboard. I was told to think outside the box. I used it.',
         {
           sum: 'This portfolio: a playable 3D synthesizer built with Three.js and the Web Audio API, designed in Figma and rebuilt in cardboard.',
+          yr: 2026,
         },
       ),
       I(

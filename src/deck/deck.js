@@ -96,10 +96,27 @@ const SOCIALS = [
   ['Behance', LINKS.find((l) => /behance/i.test(l[0]))?.[1]],
   ['Instagram', LINKS.find((l) => /instagram/i.test(l[0]))?.[1]],
 ].filter((l) => l[1]);
+/* News Watch: the awards first, then a headline for every tape (a new tape without one gets its title and summary) */
+const NEWS = {
+  'plug-our-potholes': 'Plug Our Potholes app lets neighbours report, vote on and fund their own road repairs',
+  'fleet-receiving': 'Fleet Receiving tracks every touch point of a distribution centre offload',
+  'a-journey-with-kal': 'A Journey With Kal shared by people around the world',
+  'a-noobs-guide-to-building-a-pc': 'A Noob’s Guide to Building a PC teaches Grade 7s the parts of a computer',
+  'imvelo-care': 'iMvelo Care gets an identity for its mobile spa and care for the elderly',
+  'takkie-wash-squeaky-kleen': 'Takkie Wash and Squeaky Kleen rebranded for a new in-store partnership',
+  'clover-festive-display': 'Clover’s festive Win-a-Car display lands in store: Way Better Shared',
+  'pulse-hybrid-inverter': '',
+  'saddler-repositioning': 'Saddler repositioned from white label to fashion accessory brand',
+  'retro-grade': 'Retro Grade T-shirt range celebrates 50-plus years of gaming and esports',
+  'jonsson-workwear-siyapusha': 'Siyapusha campaign strategy launches Jonsson’s The Kalahari’s footwear',
+  'yoh-in-motion': '“Yoh!” animated frame by frame in comic halftone',
+  'retro-grade-pixel-art': 'Experiment: Retro Grade characters placed pixel by pixel',
+  'vr-17-portfolio-synth': 'Experiment: this portfolio as a playable 3D synth, built in cardboard',
+};
 const HEADLINES = [
   ...AWARDS.map((a) =>
     /loeries/i.test(a.what)
-      ? 'Vickhal Roopram named a top 3 finalist in Africa at the Loeries Student Portfolio Bootcamp'
+      ? 'Top 3 in Africa at the Loeries Student Portfolio Bootcamp'
       : /gold pack/i.test(a.what)
         ? 'Pulse Hybrid Inverter wins bronze at the SA Gold Pack Design Awards'
         : /parliament/i.test(a.what)
@@ -109,7 +126,9 @@ const HEADLINES = [
             : `${a.what}: ${a.note}`,
   ),
   'A top 100 international entry at WorldStar Student',
-  'A Journey With Kal shared by people around the world',
+  ...TAPES.map((t) =>
+    t.slug in NEWS ? NEWS[t.slug] : `${plain(t.it.t)}: ${plain(t.it.sum || t.it.k || '').split(/[.:]/)[0]}`,
+  ).filter(Boolean),
 ];
 
 /* ── the picture: what's on screen ── */
@@ -372,6 +391,7 @@ function work(t) {
   const link = t.synth ? ['Play the synth', SYNTH] : it.links?.[0];
   const meta = [
     ['Client', [plain(it.t)]],
+    ...(it.yr ? [['Year', [String(it.yr)]]] : []),
     ['Tape', [t.no]],
     ['Services', t.services],
     ...(it.tags?.length && !t.k.match(/mo/) ? [['Results', it.tags.map(plain)]] : []),
@@ -728,7 +748,7 @@ async function boot() {
       const s = await sleeve({
         src: t.cover,
         title: plain(t.it.t),
-        no: t.no,
+        no: t.it.yr ? String(t.it.yr) : t.no,
         acc: t.it.acc,
         sticker: t.synth ? 'EXPERIMENTAL' : '',
         seed: t.slug,
