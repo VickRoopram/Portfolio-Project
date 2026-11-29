@@ -572,14 +572,14 @@
       "layer": "app",
       "about": "── TAPE DECK ──────────────────────────────────────────────────────────────────────────────────────────────── An old television: a dark bezel, a rounded tube that bulges (deck.js maps the bulge), scan lines, a window's reflection. On it, small mono…",
       "exports": [],
-      "lines": 846
+      "lines": 862
     },
     {
       "file": "src/deck/deck.js",
       "layer": "app",
       "about": "Tape deck: the portfolio on an old screen. The home page is a row of VHS tapes (one per project); a tape opens into its project page. Profile is a tape you can turn over, News Watch is the headlines. The cardboard synth (synth.html) is the last tape.…",
       "exports": [],
-      "lines": 798
+      "lines": 852
     },
     {
       "file": "src/main.js",

@@ -281,6 +281,12 @@ function homeFrame() {
     ang = lerp(68, 36, k);
   rail.style.setProperty('--tw', `${tw}px`);
   rail.style.setProperty('--th', `${th}px`);
+  /* the filter sits just above the cassette, the caption just under the sleeve */
+  const mid = rail.offsetTop + vh / 2,
+    f = views.querySelector('.filter'),
+    c = $('cap');
+  if (f) f.style.top = `${mid - th / 2 - tw * 0.84 * (170 / 600) * 0.42 - f.offsetHeight - 22}px`;
+  if (c) c.style.top = `${mid + th / 2 + 18}px`;
   for (const el of rail.children) {
     let o = +el.dataset.n - S.pos;
     if (L > 2) o = o - L * Math.round(o / L); // the row loops
@@ -323,21 +329,25 @@ function openMid() {
   if (el) el.classList.add('out');
   setTimeout(() => linkTo(`/work/${t.slug}`), reduce ? 0 : 420);
 }
-/* a wheel or trackpad swipe moves one tape, then waits for the gesture to end before it can move again */
-let wheelAcc = 0,
-  wheelLock = false,
-  wheelIdle = 0,
-  wheelStep = 0;
+/* a wheel notch or a trackpad swipe moves one tape. A swipe's momentum doesn't count again, but a fresh swipe does,
+   even while the last one is still coasting (it shows up as the deltas getting bigger again) */
+const W = { acc: 0, at: 0, step: 0, mag: 0, locked: false };
 views.addEventListener(
   'wheel',
   (e) => {
     if (S.route !== 'home') return;
     e.preventDefault();
-    clearTimeout(wheelIdle);
-    wheelIdle = setTimeout(() => ((wheelLock = false), (wheelAcc = 0)), 180);
-    if (wheelLock || performance.now() - wheelStep < 450) return; // and never faster than one tape per 0.45 s
-    wheelAcc += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    if (Math.abs(wheelAcc) > 30) (go(wheelAcc), (wheelLock = true), (wheelAcc = 0), (wheelStep = performance.now()));
+    const now = performance.now(),
+      d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY,
+      mag = Math.abs(d) * (e.deltaMode ? 30 : 1);
+    if (now - W.at > 120)
+      ((W.locked = false), (W.acc = 0)); // a pause: a new gesture
+    else if (W.locked && mag > W.mag * 1.6 && mag > 8 && now - W.step > 200) ((W.locked = false), (W.acc = 0));
+    W.mag = mag;
+    W.at = now;
+    if (W.locked) return;
+    W.acc += Math.sign(d) * mag;
+    if (Math.abs(W.acc) > 18) (go(W.acc), (W.locked = true), (W.acc = 0), (W.step = now));
   },
   { passive: false },
 );
@@ -365,7 +375,7 @@ addEventListener('pointerup', (e) => {
     dx = e.clientX - x;
   drag = null;
   S.target = start;
-  if (moved > 40) go(-dx);
+  if (moved > Math.min(40, (parseFloat($('rail')?.style.getPropertyValue('--tw')) || 300) * 0.12)) go(-dx);
   caption();
   if (moved > 6) {
     const block = (ev) => (ev.preventDefault(), ev.stopPropagation());
@@ -716,7 +726,50 @@ views.addEventListener('scroll', () => {
   if (S.route === 'work') setTicks(views.scrollTop / Math.max(1, views.scrollHeight - views.clientHeight));
 });
 
-/* the glass bulges like a fisheye: the middle stays sharp and true, the edges bend away (the side tapes with them) */
+/* the glass bulges like a fisheye: the middle stays sharp and true, the edges bend away (the side tapes with them).
+   The bend is only drawn, so clicks and hovers are bent the same way to land on what you see (see unwarp below). */
+let WARP = null;
+const warpAt = (nx, ny) => {
+  const r = Math.min(1.3, Math.hypot(nx, ny)),
+    f = Math.pow(r, 1.7); // ~0 in the middle, strong at the edges
+  return [clamp(nx * f * 112, -128, 127), clamp(ny * f * 112, -128, 127)];
+};
+/* where on the page a point on the glass really is: the same sum the displacement map does */
+function unwarp(x, y) {
+  if (!WARP) return [x, y];
+  const [a, b] = warpAt(((x - WARP.left) / WARP.w) * 2 - 1, ((y - WARP.top) / WARP.h) * 2 - 1);
+  return [x + (WARP.s * a) / 255, y + (WARP.s * b) / 255];
+}
+const HIT = 'a, button, .tape, .box';
+const hitAt = (x, y) => {
+  const [ux, uy] = unwarp(x, y);
+  return document.elementFromPoint(ux, uy)?.closest(HIT) || null;
+};
+addEventListener(
+  'click',
+  (e) => {
+    if (!WARP || !e.isTrusted || e.detail === 0) return; // keyboard "clicks" have no position
+    const want = hitAt(e.clientX, e.clientY),
+      got = e.target.closest?.(HIT) || null;
+    if (want === got) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    want?.click();
+  },
+  true,
+);
+/* hover follows the same bend: .hov marks what the pointer is over */
+let hov = null;
+addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'touch') return;
+  const want = hitAt(e.clientX, e.clientY);
+  if (want === hov) return;
+  hov?.classList.remove('hov');
+  want?.classList.add('hov');
+  hov = want;
+  $('picture').style.cursor = want ? 'pointer' : '';
+});
+
 function bulge() {
   const ok = !/^((?!chrome|android).)*safari/i.test(navigator.userAgent) && CSS.supports('filter', 'url(#bulge)');
   const pic = $('picture');
@@ -737,17 +790,18 @@ function bulge() {
         const nx = (x / (w - 1)) * 2 - 1,
           ny = (y / (h - 1)) * 2 - 1,
           i = (y * w + x) * 4;
-        const r = Math.min(1.3, Math.sqrt(nx * nx + ny * ny)),
-          f = Math.pow(r, 1.7); // ~0 in the middle, strong at the edges: a fisheye tube
-        id.data[i] = 128 + nx * f * 112;
-        id.data[i + 1] = 128 + ny * f * 112;
+        const [a, b] = warpAt(nx, ny);
+        id.data[i] = 128 + a;
+        id.data[i + 1] = 128 + b;
         id.data[i + 2] = 128;
         id.data[i + 3] = 255;
       }
     g.putImageData(id, 0, 0);
     m.setAttribute('href', c.toDataURL());
     for (const el of [m, $('bulge')]) (el.setAttribute('width', r.width), el.setAttribute('height', r.height));
-    $('bulge-d').setAttribute('scale', String(Math.min(r.width, r.height) * 0.12));
+    const sc = Math.min(r.width, r.height) * 0.12;
+    $('bulge-d').setAttribute('scale', String(sc));
+    WARP = { left: r.left, top: r.top, w: r.width, h: r.height, s: sc };
   };
   size();
   let t;
