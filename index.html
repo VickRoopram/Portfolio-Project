@@ -2,6 +2,7 @@
 <html lang="en-ZA">
   <head>
     <meta charset="utf-8" />
+    <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0b0a09" />
@@ -122,16 +123,15 @@
       }
     </script>
     <!-- /generated:seo -->
-    <!-- Tape deck (feat/tape-deck): the portfolio as a shelf of cassettes on an old screen. The cardboard synth lives on at synth.html
-         and is one of the Experimental tapes. Layout and motion: src/tape/tape.css; behaviour: src/tape/tape.js -->
+    <!-- The home page is a tape deck on an old screen (feat/tape-deck); the cardboard synth is kept whole at synth.html and is the last
+         tape. One page serves /, /profile, /news-watch and /work/<tape> (netlify.toml rewrites them here). Code: src/deck/ -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
     />
-    <link rel="preload" as="font" type="font/ttf" href="assets/fonts/LondrinaSolid-Black.ttf" crossorigin />
-    <link rel="stylesheet" href="src/tape/tape.css" />
+    <link rel="stylesheet" href="src/deck/deck.css" />
   </head>
   <body>
     <a class="skip" href="portfolio/">Skip to the portfolio as one plain page</a>
@@ -139,71 +139,77 @@
       <p class="noscript">This tape deck needs JavaScript. <a href="portfolio/">Read the portfolio as one page</a>.</p>
     </noscript>
 
-    <div class="crt" id="crt">
-      <div class="screen">
-        <header class="hud top">
-          <div class="hud-l">
-            <button class="hl" id="home" type="button"><i class="grid" aria-hidden="true"></i>Home</button>
-            <span class="tc" id="tc" aria-hidden="true">00:00:00</span>
+    <div class="tv" id="tv">
+      <div class="screen" id="screen">
+        <div class="picture" id="picture">
+          <main class="views" id="views"></main>
+
+          <header class="hud top">
+            <div class="hud-l">
+              <a class="hl" href="/" data-nav="home"><i class="sq" aria-hidden="true"></i>Home</a>
+              <span class="tc" id="tc" aria-hidden="true">00:00:00</span>
+            </div>
+            <a class="logo" href="/" data-nav="home" aria-label="Vickhal Roopram, home">
+              <span class="mark"><img src="assets/ui/logo-on-dark.svg" width="290" height="101" alt="" /></span>
+              <span class="yr" aria-hidden="true"><span>Year</span><span id="yr">2026</span></span>
+            </a>
+            <nav class="hud-r" aria-label="Site">
+              <a class="hl m-only" href="/" data-nav="home"><i class="sq" aria-hidden="true"></i>Home</a>
+              <a class="hl" href="/profile" data-nav="profile"><i class="sq" aria-hidden="true"></i>Profile</a>
+              <a class="hl nw" href="/news-watch" data-nav="news-watch"
+                ><i class="sq" aria-hidden="true"></i>News Watch</a
+              >
+              <a class="hl" href="mailto:vickhal10@gmail.com">Contact</a>
+            </nav>
+          </header>
+
+          <footer class="hud bot">
+            <div class="hud-l">
+              <span id="clock">00:00</span>
+              <button class="hl" id="bw" type="button" aria-pressed="false">B&amp;W <span>[Off]</span></button>
+            </div>
+            <div class="ticks" id="ticks" aria-hidden="true"></div>
+            <div class="hud-r">
+              <span id="src">Source: Screen</span>
+              <a class="hl em" href="mailto:vickhal10@gmail.com">Email</a>
+            </div>
+          </footer>
+
+          <div class="boot" id="boot" aria-hidden="true">
+            <div class="bars"></div>
+            <div class="boot-row"><span>Loading</span><span id="boot-n">0</span></div>
+            <div class="boot-ticks" id="boot-ticks"></div>
           </div>
-          <a class="logo" href="./" aria-label="Vick Does Creative: home">
-            <img src="assets/ui/logo-on-dark.svg" width="290" height="101" alt="" />
-            <span class="yr"><span>Side A</span><span id="yr">2026</span></span>
-          </a>
-          <nav class="hud-r" aria-label="Site">
-            <a class="hl" href="#profile">Profile</a>
-            <a class="hl cta" href="#contact"><i class="dot" aria-hidden="true"></i>Contact</a>
-          </nav>
-        </header>
-
-        <nav class="tabs" id="tabs" aria-label="Project types"></nav>
-
-        <main class="deck" id="deck" aria-roledescription="carousel" aria-label="Projects">
-          <div class="rail" id="rail" role="listbox" tabindex="0" aria-label="Tapes"></div>
-          <div class="caption" id="cap" aria-live="polite">
-            <p class="c-t" id="c-t"></p>
-            <p class="c-s" id="c-s"></p>
-            <p class="c-k" id="c-k"></p>
-          </div>
-          <button class="nav prev" id="prev" type="button" aria-label="Previous tape">&#9664;</button>
-          <button class="nav next" id="next" type="button" aria-label="Next tape">&#9654;</button>
-        </main>
-
-        <footer class="hud bot">
-          <div class="hud-l">
-            <span id="clock">00:00</span><span class="dim">SAST</span>
-            <button class="hl" id="bw" type="button" aria-pressed="false">B&amp;W <span>[Off]</span></button>
-          </div>
-          <p class="hint" id="hint"><kbd>&#8592;</kbd> <kbd>&#8594;</kbd> to browse · <kbd>Enter</kbd> to play</p>
-          <div class="hud-r">
-            <span class="src">Source: one cardboard box</span>
-            <span class="count" id="count">01/01</span>
-            <a class="hl" id="mail" href="mailto:vickhal10@gmail.com">Email</a>
-          </div>
-        </footer>
-
-        <section class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="p-t" hidden>
-          <div class="pbar">
-            <button class="hl" id="p-prev" type="button">&#9664;&#9664; Prev</button>
-            <p class="p-info">
-              <i class="rec" aria-hidden="true"></i><span id="p-t">Play</span><span id="p-tc">00:00:00</span>
-            </p>
-            <button class="hl" id="p-next" type="button">Next &#9654;&#9654;</button>
-            <button class="hl stop" id="p-stop" type="button" aria-label="Stop and close">&#9632; Stop</button>
-          </div>
-          <div class="p-scroll" id="p-scroll"><article class="p-body" id="p-body"></article></div>
-        </section>
-
-        <div class="lightbox" id="lb" hidden><img id="lb-img" alt="" /></div>
-
-        <div class="boot" id="boot" aria-hidden="true">
-          <div class="boot-row"><span>Rewinding</span><span id="boot-n">0</span></div>
-          <div class="boot-bar"><i id="boot-bar"></i></div>
+          <div class="cut" id="cut" aria-hidden="true"></div>
+          <div class="cur" id="cur" aria-hidden="true">[Scroll/Drag]</div>
         </div>
       </div>
       <div class="glass" aria-hidden="true"></div>
     </div>
 
-    <script type="module" src="src/tape/tape.js"></script>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <filter
+        id="bulge"
+        filterUnits="userSpaceOnUse"
+        primitiveUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="100"
+        height="100"
+        color-interpolation-filters="sRGB"
+      >
+        <feImage id="bulge-map" x="0" y="0" preserveAspectRatio="none" result="m" />
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="m"
+          id="bulge-d"
+          scale="0"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+    </svg>
+
+    <script type="module" src="src/deck/deck.js"></script>
   </body>
 </html>

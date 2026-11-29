@@ -881,13 +881,13 @@
       "path": "assets/fonts/LondrinaSolid-Black.ttf",
       "kind": "fonts",
       "bytes": 93408,
-      "usedBy": ["index.html", "src/styles/skin.css"]
+      "usedBy": ["src/styles/skin.css", "synth.html"]
     },
     {
       "path": "assets/fonts/LondrinaSolid-Regular.ttf",
       "kind": "fonts",
       "bytes": 92132,
-      "usedBy": ["src/styles/skin.css"]
+      "usedBy": ["src/styles/skin.css", "synth.html"]
     },
     {
       "path": "assets/fonts/PatrickHand-Regular.ttf",
@@ -1645,7 +1645,7 @@
       "bytes": 154409,
       "w": 1024,
       "h": 1440,
-      "usedBy": ["src/styles/tokens.css"]
+      "usedBy": ["src/styles/tokens.css", "synth.html"]
     },
     {
       "path": "assets/tex/edge.jpg",
@@ -1653,7 +1653,7 @@
       "bytes": 161636,
       "w": 1024,
       "h": 512,
-      "usedBy": ["src/atoms/craft.js", "src/atoms/materials.js", "src/organisms/desk.js"]
+      "usedBy": ["src/atoms/craft.js", "src/atoms/materials.js", "src/organisms/desk.js", "synth.html"]
     },
     {
       "path": "assets/tex/kraft-dark.jpg",
@@ -1674,7 +1674,8 @@
         "src/atoms/materials.js",
         "src/organisms/desk.js",
         "src/organisms/pocket.js",
-        "src/styles/tokens.css"
+        "src/styles/tokens.css",
+        "synth.html"
       ]
     },
     {
@@ -1707,7 +1708,7 @@
       "bytes": 3986,
       "w": 180,
       "h": 180,
-      "usedBy": ["index.html"]
+      "usedBy": ["index.html", "synth.html"]
     },
     {
       "path": "assets/ui/cursor/arrow.png",
@@ -1763,7 +1764,7 @@
       "bytes": 578,
       "w": 128,
       "h": 128,
-      "usedBy": ["index.html"]
+      "usedBy": ["index.html", "synth.html"]
     },
     {
       "path": "assets/ui/logo-on-dark.svg",
@@ -1771,7 +1772,7 @@
       "bytes": 8834,
       "w": 290,
       "h": 101,
-      "usedBy": ["index.html", "src/organisms/pocket.js", "src/organisms/screens.js"]
+      "usedBy": ["index.html", "src/organisms/pocket.js", "src/organisms/screens.js", "synth.html"]
     },
     {
       "path": "assets/ui/og-image.jpg",
@@ -1779,7 +1780,7 @@
       "bytes": 113937,
       "w": 1200,
       "h": 630,
-      "usedBy": ["index.html", "src/content.js"]
+      "usedBy": ["index.html", "src/content.js", "synth.html"]
     },
     {
       "path": "assets/ui/phone-synths.webp",
