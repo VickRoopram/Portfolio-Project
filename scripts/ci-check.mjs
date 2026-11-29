@@ -18,6 +18,13 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync, existsSync, statSync, appendFileSync } from 'node:fs';
 import { dirname, join, normalize, extname, basename } from 'node:path';
 
+/* addresses netlify.toml serves from another file ([[redirects]] with status 200), e.g. the tape deck's /profile → /index.html */
+const REWRITES = existsSync('netlify.toml')
+  ? [...readFileSync('netlify.toml', 'utf8').matchAll(/from\s*=\s*"([^"]+)"[^[]*?status\s*=\s*200/g)].map(
+      (m) => new RegExp('^' + m[1].replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\\?\*/g, '.*') + '$'),
+    )
+  : [];
+
 const MiB = 1024 * 1024;
 const FAIL_SIZE = 50 * MiB;
 const WARN_SIZE = 10 * MiB;
@@ -139,6 +146,7 @@ for (const file of files) {
     const ref = clean(raw.trim());
     if (!isLocal(ref)) continue;
     if (/^\/?(api|media|\.netlify)\//.test(ref)) continue; // served by Netlify Functions / Blobs at runtime
+    if (REWRITES.some((r) => r.test(ref))) continue; // a page address that netlify.toml rewrites to a file (status 200)
     const target = resolveRef(base, ref);
     if (target.endsWith('/') ? !existsSync(join(target, 'index.html')) : !existsSync(target)) {
       add(

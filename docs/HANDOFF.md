@@ -446,6 +446,12 @@ Main synth grid is 17 columns × 6 rows, mapped to world coordinates by `GX(c) =
     - **Data integrity:** the `/admin` store (`cleanContent`) used to drop `case`, `introFirst`, `acc` and `vid`, so a publish from `/admin` would have broken the case-study layouts, accents and videos. It now keeps them, and `sum`.
     - **Copy:** the welcome line names the role and country ("UX/UI and motion designer in South Africa"). The search title and description and the `sum` lines follow `docs/SEO.md` §2. Everything else is the approved copy from 16 Nov.
 
+54. **29 Nov 2026: tape deck, on its own branch** (Vick: take the synth out of the main navigation; rework arcmarumo.com 1:1 with my projects, my logo and my copy; keep it separate so it can be previewed, released and reverted). Vick chose: VHS sleeves like the reference, no project-type menu, News Watch kept, the synth as the last tape flagged Experimental. Built on `feat/tape-deck`, not merged into `version-01` until Vick approves it:
+    - `index.html` is one page for `/`, `/profile`, `/news-watch` and `/work/<tape>` (netlify.toml rewrites them; `<base href="/">` keeps relative paths working; `scripts/ci-check.mjs` reads those rewrites). Code: `src/deck/deck.js` (views, routing, input), `src/deck/art.js` (each tape's sleeve painted on a canvas from the project's cover), `src/deck/deck.css`. Content is the same `src/content.js` + `/admin` overrides. Recreated from scratch: no code, images, fonts or copy from the reference site.
+    - Home: a looping row of VHS tapes (arrows, wheel, drag; Enter or a click opens). Work: meta, headline from `sum`, intro, sections from the `<h3>`s, every image, next tape. Profile: a tape you can turn over, with the CV rolling on a drum behind it. News Watch: headlines from the awards, rolling. The tube bulges through an SVG displacement map (off in Safari).
+    - The synth is kept whole at `synth.html` (a copy of the old `index.html`, with its own canonical and a "Back to the tapes" link).
+    - Revert: branch `archive/synth-v1` marks the last synth-first `main` (6720f85). After release, undo with a revert of the release merge commit (PR into `version-01`, then release), or for an emergency, Netlify → Deploys → publish the last synth deploy.
+
 ---
 
 ## 7. Known issues and tech debt
