@@ -7,7 +7,7 @@
   --dim: rgba(236, 233, 225, 0.5);
   --line: rgba(236, 233, 225, 0.22);
   --red: #d71920;
-  --tube: #161615;
+  --tube: #111823; /* the tube glows a little blue */
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
   --serif: 'Instrument Serif', 'Times New Roman', Times, serif;
   --bez: clamp(14px, 3.2vmin, 40px); /* bezel */
@@ -76,7 +76,7 @@ button {
 .tv {
   position: fixed;
   inset: 0;
-  background: radial-gradient(120% 100% at 50% 0%, #121212, #030303 70%);
+  background: radial-gradient(120% 100% at 50% 0%, #10131a, #030405 70%);
 }
 .screen,
 .glass {
@@ -92,7 +92,7 @@ button {
 }
 .screen {
   overflow: hidden;
-  background: radial-gradient(110% 90% at 50% 45%, #1e1e1d 0%, var(--tube) 55%, #0d0d0c 100%);
+  background: radial-gradient(110% 90% at 50% 45%, #1c2633 0%, var(--tube) 55%, #0a0e14 100%);
   box-shadow:
     0 0 0 2px #0c0c0c,
     0 0 0 5px #1a1a1a,
@@ -140,7 +140,12 @@ button {
       rgba(255, 255, 255, 0.025) 84%,
       transparent 85.5%
     ),
-    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.62) 100%);
+    radial-gradient(
+      ellipse 120% 100% at 50% 50%,
+      rgba(70, 120, 200, 0.045) 0%,
+      transparent 55%,
+      rgba(0, 4, 12, 0.66) 100%
+    );
   -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% 100%;
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.07),
@@ -200,9 +205,6 @@ button {
 .hl[aria-current] .sq {
   display: inline-block;
 }
-.tc {
-  color: var(--hi);
-}
 .nw,
 .m-only {
   display: none !important; /* News Watch is reached by its address, like the original */
@@ -219,16 +221,6 @@ button {
   display: block;
   width: 100%;
   height: auto;
-}
-.yr {
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  margin-top: 3px;
-  font-size: 8.5px;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--dim);
 }
 #bw span {
   margin-left: 4px;
@@ -297,6 +289,29 @@ button {
 }
 
 /* HOME: the row of tapes */
+.filter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(84px, 14.5vh, 150px);
+  z-index: 25;
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 2.4vw, 34px);
+}
+.filter button {
+  color: var(--dim);
+}
+.filter button span {
+  visibility: hidden;
+}
+.filter button:hover,
+.filter button[aria-pressed='true'] {
+  color: var(--ink);
+}
+.filter button[aria-pressed='true'] span {
+  visibility: visible;
+}
 .home {
   height: 100%;
   touch-action: pan-y;
@@ -311,7 +326,7 @@ button {
   position: absolute;
   left: 0;
   right: 0;
-  top: 16%;
+  top: 19%;
   bottom: 28%;
   perspective: 1400px;
   perspective-origin: 50% 46%;
@@ -339,7 +354,7 @@ button {
   display: block;
   width: 100%;
   height: 100%;
-  filter: brightness(var(--dim, 1));
+  filter: brightness(var(--dim, 1)) blur(calc((1 - var(--up, 1)) * 1.2px));
   background: #111;
 }
 .shell {
@@ -383,8 +398,8 @@ button {
 }
 .cur {
   position: absolute;
-  left: 14px;
-  top: 14px;
+  left: 0;
+  top: 0;
   z-index: 40;
   pointer-events: none;
   color: #fff;
@@ -768,9 +783,6 @@ button {
     width: 290%;
     max-width: none;
   }
-  .yr {
-    display: none;
-  }
   .hud.top .hud-r {
     gap: 22px;
   }
@@ -790,6 +802,8 @@ button {
     display: contents;
   }
   #src {
+    white-space: nowrap;
+    font-size: 12px;
     order: 1;
     text-align: center;
   }
@@ -801,8 +815,13 @@ button {
     display: none;
   }
   .rail {
-    top: 13%;
+    top: 21%;
     bottom: 25%;
+  }
+  .filter {
+    top: 118px;
+    gap: 12px;
+    font-size: 12px;
   }
   .capt {
     bottom: clamp(70px, 11vh, 110px);

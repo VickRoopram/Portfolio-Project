@@ -35,6 +35,25 @@ const slug = (s) =>
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
+/* each tape's heading: short, plain, and worth reading (a new tape without one uses its summary's first sentence) */
+const HEADS = {
+  'plug-our-potholes': 'A road repair app run by the people who drive on the roads',
+  'fleet-receiving': 'Every truck offload tracked, so bottlenecks have nowhere to hide',
+  'a-journey-with-kal': 'Two rare conditions, drawn funny enough to share',
+  'a-noobs-guide-to-building-a-pc': 'The parts of a PC, explained for Grade 7s',
+  'imvelo-care': 'A brand for a spa that comes to your door',
+  'takkie-wash-squeaky-kleen': 'Two cleaning brands, finally easy to tell apart',
+  'clover-festive-display': 'A festive in-store display with a car up for grabs',
+  'pulse-hybrid-inverter': 'Packaging that sells an inverter without a salesperson',
+  'saddler-repositioning': 'From white label to fashion label',
+  'retro-grade': 'Fifty years of gaming, printed on T-shirts',
+  'jonsson-workwear-siyapusha': 'Taking a workwear brand into lifestyle shoes',
+  'yoh-in-motion': 'One word, animated to land like a punchline',
+  'retro-grade-pixel-art': 'Every pixel placed by hand',
+  'vr-17-portfolio-synth': 'My portfolio, as a synth you can play',
+};
+/* keep the words short: the first two sentences of a paragraph */
+const brief = (s, n = 2) => (plain(s).match(/[^.!?]+[.!?]+["”’)]*\s*/g) || [plain(s)]).slice(0, n).join('').trim();
 /* ── the tapes: every project with pictures, once each, shelf by shelf; the synth last ── */
 const TAPES = [];
 {
@@ -53,6 +72,7 @@ const TAPES = [];
     t.n = n;
     t.slug = slug(t.it.t);
     t.no = pad(n + 1, 3);
+    t.head = HEADS[slug(t.it.t)] || brief(t.it.sum || t.it.k || t.it.t, 1).replace(/[.]$/, '');
     t.cover = t.it.img?.[0]?.s || (t.synth ? 'assets/ui/og-image.jpg' : '');
     t.services = [t.synth ? 'Experimental' : SERVICE[t.k], ...(t.it.k ? plain(t.it.k).split(/\s*·\s*/) : [])].filter(
       (s, j, a) => s && a.indexOf(s) === j,
@@ -183,15 +203,30 @@ function route() {
 }
 
 /* ── HOME: the row of tapes ── */
+/* the filter: Visual design (graphic + motion), UX, Experiments */
+const FILTERS = [
+  ['all', 'All', () => true],
+  ['visual', 'Visual design', (t) => !t.synth && (t.k === 'gd' || t.k === 'mo')],
+  ['ux', 'UX', (t) => t.k === 'ux'],
+  ['experiments', 'Experiments', (t) => t.synth || t.k === 'xp'],
+];
+let FILTER = 'all',
+  SHOWN = TAPES;
 let shellURL = '';
 function home() {
   shellURL ||= shell();
+  SHOWN = TAPES.filter(FILTERS.find((f) => f[0] === FILTER)[2]);
   views.innerHTML = `<section class="v home" aria-roledescription="carousel" aria-label="Projects">
     <p class="sr">Use the left and right arrow keys to move between tapes, and Enter to open the one in the middle.</p>
-    <div class="rail" id="rail">${TAPES.map(
+    <nav class="filter" aria-label="Show projects">${FILTERS.map(
+      ([key, label]) =>
+        `<button type="button" data-f="${key}" aria-pressed="${key === FILTER}"><span>[</span>${label}<span>]</span></button>`,
+    ).join('')}</nav>
+    <div class="rail" id="rail">${SHOWN.map(
       (
         t,
-      ) => `<a class="tape" href="/work/${t.slug}" draggable="false" data-n="${t.n}" aria-label="Open ${esc(plain(t.it.t))}, tape ${t.no}">
+        n,
+      ) => `<a class="tape" href="/work/${t.slug}" draggable="false" data-n="${n}" aria-label="Open ${esc(plain(t.it.t))}, tape ${t.no}">
         <img class="shell" src="${shellURL}" alt="" draggable="false" />
         <span class="sleeve"><img alt="" draggable="false" data-tape="${t.n}" /></span>
       </a>`,
@@ -199,33 +234,43 @@ function home() {
     <div class="capt" id="cap" aria-live="polite"><p class="c-t"></p><p class="c-s"></p><p class="c-k"></p></div>
   </section>`;
   TAPES.forEach((t) => t.art && paintTape(t));
-  S.target = Math.round(S.target);
+  S.target = clamp(Math.round(S.target), 0, SHOWN.length - 1);
   S.pos = S.target;
   loop(homeFrame);
   caption();
 }
+views.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-f]');
+  if (!b || b.dataset.f === FILTER) return;
+  FILTER = b.dataset.f;
+  S.target = 0;
+  stopLoops();
+  home();
+  views.querySelector(`[data-f="${FILTER}"]`)?.focus();
+});
 function paintTape(t) {
   views.querySelectorAll(`img[data-tape="${t.n}"]`).forEach((im) => (im.src = t.art));
 }
+const mod = (n, m) => ((n % m) + m) % m;
+const midTape = () => SHOWN[mod(Math.round(S.target), SHOWN.length)];
 
 function caption() {
-  const t = TAPES[mod(Math.round(S.target), TAPES.length)],
+  const t = midTape(),
     c = $('cap');
   if (!c || !t) return;
   c.children[0].textContent = plain(t.it.t);
-  c.children[1].textContent = plain(t.it.sum || t.it.k || '');
+  c.children[1].textContent = t.head;
   c.children[2].textContent = t.services.join(' • ');
 }
-const mod = (n, m) => ((n % m) + m) % m;
 
 function homeFrame() {
   const rail = $('rail');
   if (!rail) return;
-  S.pos = lerp(S.pos, S.target, reduce ? 1 : 0.11);
+  S.pos = lerp(S.pos, S.target, reduce ? 1 : 0.12);
   if (Math.abs(S.pos - S.target) < 0.0005) S.pos = S.target;
   const vw = rail.clientWidth,
     vh = rail.clientHeight,
-    L = TAPES.length;
+    L = SHOWN.length;
   /* sizes follow the screen's shape: wide screens show a fan of tapes, tall ones one big tape with slivers either side */
   const aspect = vw / vh,
     k = clamp((aspect - 0.55) / (1.6 - 0.55), 0, 1),
@@ -238,7 +283,7 @@ function homeFrame() {
   rail.style.setProperty('--th', `${th}px`);
   for (const el of rail.children) {
     let o = +el.dataset.n - S.pos;
-    o = o - L * Math.round(o / L); // the row loops
+    if (L > 2) o = o - L * Math.round(o / L); // the row loops
     const a = Math.abs(o),
       s = Math.sign(o),
       near = Math.min(a, 1),
@@ -254,14 +299,17 @@ function homeFrame() {
     el.tabIndex = a < 0.5 ? 0 : -1;
   }
 }
+/* one tape at a time, whatever the input */
 function go(d) {
-  S.target += d;
+  if (SHOWN.length < 2) return;
+  const t = Math.round(S.target) + Math.sign(d);
+  S.target = SHOWN.length > 2 ? t : clamp(t, 0, SHOWN.length - 1);
   caption();
 }
 
 /* home input: arrows, wheel, drag, click */
 addEventListener('keydown', (e) => {
-  if (S.route !== 'home' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (S.route !== 'home' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('[data-f]')) return;
   if (e.key === 'ArrowRight') go(1);
   else if (e.key === 'ArrowLeft') go(-1);
   else if (e.key === 'Enter') openMid();
@@ -269,48 +317,58 @@ addEventListener('keydown', (e) => {
   e.preventDefault();
 });
 function openMid() {
-  const t = TAPES[mod(Math.round(S.target), TAPES.length)];
-  const el = $('rail')?.children[t.n];
+  const t = midTape(),
+    el = [...($('rail')?.children || [])].find((x) => x.classList.contains('mid'));
+  if (!t) return;
   if (el) el.classList.add('out');
   setTimeout(() => linkTo(`/work/${t.slug}`), reduce ? 0 : 420);
 }
+/* a wheel or trackpad swipe moves one tape, then waits for the gesture to end before it can move again */
 let wheelAcc = 0,
-  wheelT = 0;
+  wheelLock = false,
+  wheelIdle = 0,
+  wheelStep = 0;
 views.addEventListener(
   'wheel',
   (e) => {
     if (S.route !== 'home') return;
     e.preventDefault();
+    clearTimeout(wheelIdle);
+    wheelIdle = setTimeout(() => ((wheelLock = false), (wheelAcc = 0)), 180);
+    if (wheelLock || performance.now() - wheelStep < 450) return; // and never faster than one tape per 0.45 s
     wheelAcc += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-    const now = performance.now();
-    if (Math.abs(wheelAcc) > 40 && now - wheelT > 260) (go(Math.sign(wheelAcc)), (wheelAcc = 0), (wheelT = now));
+    if (Math.abs(wheelAcc) > 30) (go(wheelAcc), (wheelLock = true), (wheelAcc = 0), (wheelStep = performance.now()));
   },
   { passive: false },
 );
+/* a drag follows the finger up to one tape either way, and lets go on the nearest */
 let drag = null;
 views.addEventListener('pointerdown', (e) => {
-  if (S.route !== 'home' || e.button) return;
-  drag = { x: e.clientX, start: S.target, moved: 0 };
+  if (S.route !== 'home' || e.button || e.target.closest('[data-f]')) return;
+  drag = { x: e.clientX, start: Math.round(S.target), moved: 0 };
 });
 addEventListener('pointermove', (e) => {
-  const c = $('cur');
+  const c = $('cur'),
+    r = $('picture').getBoundingClientRect();
   document.documentElement.classList.add('moved');
-  c.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+  c.style.transform = `translate(${e.clientX - r.left + 14}px, ${e.clientY - r.top + 12}px)`;
   if (!drag) return;
   const dx = e.clientX - drag.x,
-    w = $('rail')?.style.getPropertyValue('--tw');
+    w = parseFloat($('rail')?.style.getPropertyValue('--tw')) || 300;
   drag.moved = Math.max(drag.moved, Math.abs(dx));
-  S.target = drag.start - dx / (parseFloat(w) || 300);
+  S.target = drag.start - clamp(dx / w, -1, 1);
 });
-addEventListener('pointercancel', () => (drag = null));
-addEventListener('pointerup', () => {
+addEventListener('pointercancel', () => (drag && (S.target = drag.start), (drag = null)));
+addEventListener('pointerup', (e) => {
   if (!drag) return;
-  const moved = drag.moved;
+  const { moved, start, x } = drag,
+    dx = e.clientX - x;
   drag = null;
-  S.target = Math.round(S.target);
+  S.target = start;
+  if (moved > 40) go(-dx);
   caption();
   if (moved > 6) {
-    const block = (e) => (e.preventDefault(), e.stopPropagation());
+    const block = (ev) => (ev.preventDefault(), ev.stopPropagation());
     addEventListener('click', block, { capture: true, once: true });
     setTimeout(() => removeEventListener('click', block, { capture: true }), 60);
   }
@@ -320,10 +378,9 @@ views.addEventListener('click', (e) => {
   if (!a || S.route !== 'home') return;
   e.preventDefault();
   e.stopPropagation();
-  const n = +a.dataset.n,
-    L = TAPES.length;
-  let o = n - mod(Math.round(S.target), L);
-  o = o - L * Math.round(o / L);
+  const L = SHOWN.length;
+  let o = +a.dataset.n - mod(Math.round(S.target), L);
+  if (L > 2) o = o - L * Math.round(o / L);
   if (o === 0) openMid();
   else go(o);
 });
@@ -361,12 +418,14 @@ function sections(it) {
       continue;
     }
     if (el.tagName === 'P' && !intro && !cur) {
-      intro = plain(el.innerHTML);
+      intro = brief(el.innerHTML);
       continue;
     }
     if (!cur) ((cur = { head: '', body: [] }), out.push(cur));
-    if (el.tagName === 'P') cur.body.push(`<p class="mono">${esc(plain(el.innerHTML))}</p>`);
-    else if (/\b(fig|vid|ill)-\d/.test(el.className)) cur.body.push(media(el));
+    if (el.tagName === 'P') {
+      if (!cur.said) cur.body.push(`<p class="mono">${esc(brief(el.innerHTML))}</p>`); // one short paragraph a section
+      cur.said = true;
+    } else if (/\b(fig|vid|ill)-\d/.test(el.className)) cur.body.push(media(el));
     else {
       el.querySelectorAll('[class*="ill-"],[class*="fig-"],[class*="vid-"]').forEach((m) => {
         const h = media(m);
@@ -402,7 +461,7 @@ function work(t) {
     <div class="meta">${meta
       .map(([h, v]) => `<dl><dt>[${h}]</dt>${v.map((x) => `<dd>${esc(x)}</dd>`).join('')}</dl>`)
       .join('')}</div>
-    <h1 class="serif">${esc(plain(it.sum || it.t))}</h1>
+    <h1 class="serif">${esc(t.head)}</h1>
     ${intro ? `<p class="mono lede">${esc(intro)}</p>` : ''}
     ${link ? `<a class="hl live" href="${link[1]}"${/^\//.test(link[1]) ? '' : ' target="_blank" rel="noopener"'}>${esc(link[0])}[↗]</a>` : ''}
     <figure class="m hero"><img src="${t.cover}" alt="${esc(it.img?.[0]?.a || plain(it.t))}" /></figure>
@@ -612,17 +671,7 @@ function stopLoops() {
   requestAnimationFrame(frame);
 })(performance.now());
 
-/* ── the screen's furniture: timecode, clock, source, B&W, progress ticks, the bulge of the glass ── */
-const t0 = (() => {
-  try {
-    const s = +sessionStorage.getItem('vdc-t0');
-    if (s) return s;
-    sessionStorage.setItem('vdc-t0', String(Date.now()));
-  } catch {
-    /* no storage: the timecode starts now */
-  }
-  return Date.now();
-})();
+/* ── the screen's furniture: the time in South Africa, the footer note, B&W, progress ticks, the bulge of the glass ── */
 const clock = new Intl.DateTimeFormat('en-ZA', {
   hour: '2-digit',
   minute: '2-digit',
@@ -630,27 +679,9 @@ const clock = new Intl.DateTimeFormat('en-ZA', {
   timeZone: 'Africa/Johannesburg',
 });
 $('yr').textContent = new Date().getFullYear();
-function tick() {
-  const s = Math.floor((Date.now() - t0) / 1000);
-  $('tc').textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
-  $('clock').textContent = clock.format(new Date());
-}
+const tick = () => ($('clock').textContent = `${clock.format(new Date())} SAST`);
 tick();
 setInterval(tick, 1000);
-
-$('src').textContent = `Source: ${(() => {
-  const u = navigator.userAgent;
-  if (/iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return 'iPad';
-  if (/iPhone/.test(u)) return 'iPhone';
-  if (/Android/.test(u)) return 'Android';
-  if (/Macintosh/.test(u)) {
-    const w = Math.max(screen.width, screen.height);
-    return w >= 1700 ? 'MacBook 16″' : w >= 1500 ? 'MacBook 14″' : w >= 1400 ? 'MacBook 13″' : 'Mac';
-  }
-  if (/Windows/.test(u)) return 'Windows PC';
-  if (/CrOS/.test(u)) return 'Chromebook';
-  return 'Screen';
-})()}`;
 
 const bw = (on) => {
   document.documentElement.classList.toggle('bw', on);
@@ -685,7 +716,7 @@ views.addEventListener('scroll', () => {
   if (S.route === 'work') setTicks(views.scrollTop / Math.max(1, views.scrollHeight - views.clientHeight));
 });
 
-/* the glass bulges: a displacement map pushes the picture out towards the edges, like a curved tube */
+/* the glass bulges like a fisheye: the middle stays sharp and true, the edges bend away (the side tapes with them) */
 function bulge() {
   const ok = !/^((?!chrome|android).)*safari/i.test(navigator.userAgent) && CSS.supports('filter', 'url(#bulge)');
   const pic = $('picture');
@@ -706,15 +737,17 @@ function bulge() {
         const nx = (x / (w - 1)) * 2 - 1,
           ny = (y / (h - 1)) * 2 - 1,
           i = (y * w + x) * 4;
-        id.data[i] = 128 + nx * (ny * ny * 0.7 + nx * nx * 0.3) * 127; // pull the picture in towards the edges: the middle swells
-        id.data[i + 1] = 128 + ny * (nx * nx * 0.7 + ny * ny * 0.3) * 127;
+        const r = Math.min(1.3, Math.sqrt(nx * nx + ny * ny)),
+          f = Math.pow(r, 1.7); // ~0 in the middle, strong at the edges: a fisheye tube
+        id.data[i] = 128 + nx * f * 112;
+        id.data[i + 1] = 128 + ny * f * 112;
         id.data[i + 2] = 128;
         id.data[i + 3] = 255;
       }
     g.putImageData(id, 0, 0);
     m.setAttribute('href', c.toDataURL());
     for (const el of [m, $('bulge')]) (el.setAttribute('width', r.width), el.setAttribute('height', r.height));
-    $('bulge-d').setAttribute('scale', String(Math.min(r.width, r.height) * 0.06));
+    $('bulge-d').setAttribute('scale', String(Math.min(r.width, r.height) * 0.12));
   };
   size();
   let t;
