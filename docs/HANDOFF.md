@@ -446,6 +446,11 @@ Main synth grid is 17 columns × 6 rows, mapped to world coordinates by `GX(c) =
     - **Data integrity:** the `/admin` store (`cleanContent`) used to drop `case`, `introFirst`, `acc` and `vid`, so a publish from `/admin` would have broken the case-study layouts, accents and videos. It now keeps them, and `sum`.
     - **Copy:** the welcome line names the role and country ("UX/UI and motion designer in South Africa"). The search title and description and the `sum` lines follow `docs/SEO.md` §2. Everything else is the approved copy from 16 Nov.
 
+54. **29 Nov 2026: tape deck, on its own branch** (Vick: take the synth out of the main navigation and make it an Experimental project; the site should look, feel and navigate like arcmarumo.com; projects as cassette tapes, with a menu to switch project types; keep it separate so it can be previewed, released and reverted). Built on `feat/tape-deck`, never merged into `version-01` until Vick approves it:
+    - `index.html` is the tape deck: the screen is an old monitor (bezel, scan lines, glass), mono read-outs in the corners (Home + timecode, logo, Profile, Contact; local SAST time, B&W switch, Email), shelves `[All tapes] [UX/UI] [Design] [Motion & 3D] [Experimental]`, and the projects as cassette cases in a curve. ← → (or swipe, or the wheel) browse, Enter (or a tap on the middle tape) plays: the case opens into the project page. Code: `src/tape/tape.js`, `src/tape/tape.css`. Content is the same `src/content.js` + `/admin` overrides; project pages are the same `molecules/cardhtml.js`.
+    - The synth is kept whole at `synth.html` (a copy of the old `index.html`, with its own canonical and a "Back to the tapes" link). Its tape is VR-17 Portfolio Synth on the Experimental shelf, with a red Play the synth button.
+    - Revert: tag `synth-v1` marks the last synth-first `main`. After release, undo with a revert of the release merge commit (PR into `version-01`, then release), or for an emergency, Netlify → Deploys → publish the last synth deploy.
+
 ---
 
 ## 7. Known issues and tech debt

@@ -579,7 +579,7 @@
       "layer": "molecules",
       "about": "A project, About or Contact page as markup: the work first, a tight headline group, then the story, links and gallery. Shared by the desktop card (organisms/card.js) and the phone page (organisms/pocket.js). No 3D in here, so the phone page stays light.",
       "exports": ["EMAIL", "ONE", "cardHTML"],
-      "lines": 74
+      "lines": 77
     },
     {
       "file": "src/molecules/controls.js",
@@ -772,7 +772,7 @@
       "layer": "styles",
       "about": "── MOLECULES: atoms grouped into one job. Icon pair, burger, hover tip, toast, card sections. ──",
       "exports": [],
-      "lines": 608
+      "lines": 643
     },
     {
       "file": "src/styles/organisms.css",
@@ -887,7 +887,7 @@
       "path": "assets/fonts/LondrinaSolid-Regular.ttf",
       "kind": "fonts",
       "bytes": 92132,
-      "usedBy": ["index.html", "src/styles/skin.css"]
+      "usedBy": ["src/styles/skin.css"]
     },
     {
       "path": "assets/fonts/PatrickHand-Regular.ttf",
@@ -1645,7 +1645,7 @@
       "bytes": 154409,
       "w": 1024,
       "h": 1440,
-      "usedBy": ["index.html", "src/styles/tokens.css"]
+      "usedBy": ["src/styles/tokens.css"]
     },
     {
       "path": "assets/tex/edge.jpg",
@@ -1653,7 +1653,7 @@
       "bytes": 161636,
       "w": 1024,
       "h": 512,
-      "usedBy": ["index.html", "src/atoms/craft.js", "src/atoms/materials.js", "src/organisms/desk.js"]
+      "usedBy": ["src/atoms/craft.js", "src/atoms/materials.js", "src/organisms/desk.js"]
     },
     {
       "path": "assets/tex/kraft-dark.jpg",
@@ -1670,7 +1670,6 @@
       "w": 1024,
       "h": 1024,
       "usedBy": [
-        "index.html",
         "src/atoms/craft.js",
         "src/atoms/materials.js",
         "src/organisms/desk.js",
