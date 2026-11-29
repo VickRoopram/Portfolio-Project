@@ -161,7 +161,7 @@ function linkTo(path, e) {
   cut(() => {
     history.pushState(null, '', path);
     route();
-  });
+  }, path);
 }
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="/"]');
@@ -170,14 +170,45 @@ document.addEventListener('click', (e) => {
 });
 addEventListener('popstate', () => cut(route));
 
-/* a channel change between pages: a flash of static */
-function cut(then) {
-  if (reduce || !S.route) return then();
-  const c = $('cut');
-  c.classList.remove('go');
-  void c.offsetWidth;
-  c.classList.add('go');
-  setTimeout(then, 180);
+/* between pages: the VCR's blue screen. It tears in, counts a quick load, the page changes behind it, and it tears out */
+const ACC = '#f3e8a6'; // the site's accent: a light yellow
+let vcrT = [];
+function vcrTicks(p) {
+  const bt = $('boot-ticks');
+  if (!bt.children.length) bt.innerHTML = '<i></i>'.repeat(90);
+  $('boot-n').textContent = Math.round(p * 100);
+  [...bt.children].forEach((t, i) => t.classList.toggle('on', i < p * bt.children.length));
+}
+function vcrOut() {
+  const v = $('vcr');
+  v.classList.remove('in');
+  v.classList.add('out');
+  vcrT.push(setTimeout(() => v.classList.remove('show', 'out'), reduce ? 0 : 260));
+}
+function osdFor(path) {
+  const p = path.replace(/\/+$/, '') || '/';
+  if (p === '/profile') return 'Profile';
+  if (p === '/news-watch') return 'News Watch';
+  if (p.startsWith('/work/')) return `▶ Play · ${plain(tapeBy(p.slice(6))?.it.t || '')}`;
+  return 'Home';
+}
+function cut(then, path = location.pathname) {
+  if (!S.route) return then();
+  if (reduce) return (then(), void 0);
+  const v = $('vcr');
+  vcrT.forEach(clearTimeout);
+  vcrT = [];
+  $('osd').textContent = osdFor(path);
+  vcrTicks(0);
+  v.classList.remove('out');
+  v.classList.add('show', 'in');
+  const t0 = performance.now();
+  (function fill() {
+    const p = Math.min(1, (performance.now() - t0) / 380);
+    vcrTicks(p);
+    if (p < 1 && v.classList.contains('in')) requestAnimationFrame(fill);
+  })();
+  vcrT.push(setTimeout(then, 220), setTimeout(vcrOut, 460));
 }
 
 function route() {
@@ -395,6 +426,45 @@ views.addEventListener('click', (e) => {
   else go(o);
 });
 
+/* when the pointer rests, it turns to a patch of TV static */
+{
+  const cv = $('static'),
+    g = cv.getContext('2d'),
+    img = g.createImageData(cv.width, cv.height);
+  let idle = 0,
+    on = false;
+  const draw = () => {
+    if (!on) return;
+    const d = img.data,
+      w = cv.width;
+    for (let y = 0; y < cv.height; y++) {
+      const tear = Math.random() < 0.12 ? (Math.random() * 10) | 0 : 0; // a torn line now and then
+      for (let x = 0; x < w; x++) {
+        const v = Math.random() < 0.5 ? 0 : 150 + Math.random() * 105,
+          i = (y * w + ((x + tear) % w)) * 4;
+        d[i] = d[i + 1] = d[i + 2] = v;
+        d[i + 2] = Math.min(255, v + 30); // a little blue, like the tube
+        d[i + 3] = 255;
+      }
+    }
+    g.putImageData(img, 0, 0);
+    setTimeout(() => requestAnimationFrame(draw), 50);
+  };
+  const rest = () => {
+    on = true;
+    document.documentElement.classList.add('idle');
+    draw();
+  };
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch') return;
+    on = false;
+    document.documentElement.classList.remove('idle');
+    clearTimeout(idle);
+    if (!reduce) idle = setTimeout(rest, 1600);
+  });
+  addEventListener('pointerleave', () => clearTimeout(idle));
+}
+
 /* ── WORK: a tape's project page ── */
 function sections(it) {
   const doc = new DOMParser().parseFromString(`<div>${it.d || ''}</div>`, 'text/html').body.firstChild;
@@ -495,7 +565,7 @@ async function profileTape() {
   if (profileArt) return profileArt;
   const name = 'Vickhal Roopram';
   const [front, rear] = await Promise.all([
-    sleeve({ src: 'assets/img/vick.jpg', title: name, no: 'Since age 12', acc: '#d71920', big: 'VICK', seed: 'vick' }),
+    sleeve({ src: 'assets/img/vick.jpg', title: name, no: 'Since age 12', acc: ACC, big: 'VICK', seed: 'vick' }),
     back({
       name,
       seed: 'vick-back',
@@ -509,44 +579,34 @@ async function profileTape() {
   return (profileArt = { front: front.url, rear });
 }
 function drumBlock() {
-  const col = (h, rows, side) =>
-    `<div class="col ${side}"><p class="lbl">[${h}]</p>${rows.map((r) => `<p class="row">${r}</p>`).join('')}</div>`;
-  const pair = (a, b) => `<div class="pair">${a}${b}</div>`;
+  const list = (h, rows) => `<p class="lbl">[${h}]</p>${rows.map((r) => `<p class="row">${r}</p>`).join('')}`;
   return `<div class="blk">
     <p class="serif intro">I'm Vick, a UX/UI, illustration and motion designer from South Africa, making things since I was 12.</p>
-    ${pair(
-      col(
-        'Brands',
-        BRANDS.map((b) => esc(b)),
-        'l',
-      ),
-      col(
-        'Achievements',
-        ACHIEVEMENTS.map((a) => esc(a)),
-        'r',
-      ),
+    ${list(
+      'Brands',
+      BRANDS.map((b) => esc(b)),
     )}
-    ${pair(
-      col(
-        'History',
-        HISTORY.map((h) => `${esc(h.what)} <i>--</i> ${esc(h.when.replace(/now/i, 'present'))}`),
-        'l',
-      ),
-      col(
-        'Socials',
-        SOCIALS.map(
-          ([n, u]) =>
-            `<a href="${u}"${u.startsWith('mailto') ? '' : ' target="_blank" rel="noopener"'}>${esc(n)}[↗]</a>`,
-        ),
-        'r',
+    ${list(
+      'Achievements',
+      ACHIEVEMENTS.map((a) => esc(a)),
+    )}
+    ${list(
+      'History',
+      HISTORY.map((h) => `${esc(h.what)} <i>--</i> ${esc(h.when.replace(/now/i, 'present'))}`),
+    )}
+    ${list(
+      'Socials',
+      SOCIALS.map(
+        ([n, u]) => `<a href="${u}"${u.startsWith('mailto') ? '' : ' target="_blank" rel="noopener"'}>${esc(n)}[↗]</a>`,
       ),
     )}
   </div>`;
 }
+/* Profile: the tape stands on the left; the CV rises past it, bending over the drum and stepping around the box */
 function profile() {
   views.innerHTML = `<section class="v drum-v profile">
     <div class="drum" id="drum"><div class="roll" id="roll">${drumBlock().repeat(3)}</div></div>
-    <div class="box-wrap"><div class="box" id="box" role="img" aria-label="A VHS tape of Vickhal Roopram. Drag to turn it over.">
+    <div class="box-wrap" id="box-wrap"><div class="box" id="box" role="img" aria-label="A VHS tape of Vickhal Roopram. Drag to turn it over.">
       <i class="f front"></i><i class="f rear"></i><i class="f side l"><b>Vick · Home Video</b></i><i class="f side r"><b>Vick · Home Video</b></i><i class="f cap t"></i><i class="f cap b"></i>
     </div></div>
   </section>`;
@@ -556,7 +616,7 @@ function profile() {
     if (f) f.style.backgroundImage = `url(${a.front})`;
     if (r) r.style.backgroundImage = `url(${a.rear})`;
   });
-  drum();
+  drum({ around: $('box-wrap') });
   spin();
 }
 
@@ -572,7 +632,7 @@ function news() {
 /* the rolling drum: rows bend away over a cylinder as they leave the middle; scrolling loops forever */
 let drumY = 0,
   drumV = 0;
-function drum() {
+function drum({ around } = {}) {
   const roll = $('roll'),
     first = roll?.firstElementChild;
   if (!roll) return;
@@ -580,7 +640,8 @@ function drum() {
   drumV = reduce ? 0 : 0.35;
   const rows = [...roll.querySelectorAll('.intro, .lbl, .row')];
   const tops = () => rows.map((r) => r.offsetTop + r.offsetHeight / 2);
-  let T = tops(),
+  let RH = rows.map((r) => r.offsetHeight),
+    T = tops(),
     blockH = first.offsetHeight;
   const onWheel = (e) => {
     e.preventDefault();
@@ -596,7 +657,9 @@ function drum() {
     };
   views.addEventListener('touchstart', ts, { passive: true });
   views.addEventListener('touchmove', tm, { passive: true });
-  const ro = new ResizeObserver(() => ((T = tops()), (blockH = first.offsetHeight)));
+  const ro = new ResizeObserver(
+    () => ((T = tops()), (RH = rows.map((r) => r.offsetHeight)), (blockH = first.offsetHeight)),
+  );
   ro.observe(roll);
   cleanups.push(() => {
     views.removeEventListener('wheel', onWheel);
@@ -605,8 +668,21 @@ function drum() {
     ro.disconnect();
   });
   loop(() => {
-    const H = $('drum').clientHeight,
+    const dr = $('drum'),
+      H = dr.clientHeight,
       R = H * 0.62;
+    /* the box the text steps around (Profile): its right edge and its band, in the drum's own coordinates */
+    let bx = null;
+    if (around) {
+      const a = around.getBoundingClientRect(),
+        d = dr.getBoundingClientRect(),
+        pad = parseFloat(getComputedStyle(first).paddingLeft) || 0;
+      bx = {
+        push: a.right - d.left + Math.max(24, a.width * 0.18) - pad,
+        mid: a.top + a.height / 2 - d.top - H / 2,
+        half: a.height / 2 + 40,
+      };
+    }
     drumY += drumV;
     drumV = lerp(drumV, reduce ? 0 : 0.35, 0.04);
     drumY = mod(drumY, blockH);
@@ -615,7 +691,14 @@ function drum() {
     rows.forEach((r, i) => {
       const y = T[i] - off - H / 2,
         a = clamp(y / R, -1.45, 1.45);
-      r.style.transform = `translate3d(0, ${R * Math.sin(a) - y}px, ${R * (Math.cos(a) - 1)}px) rotateX(${(-a * 180) / Math.PI}deg)`;
+      let x = 0;
+      if (bx && bx.push > 0) {
+        /* clear of the box for any row that overlaps its height, easing back over 90px above and below */
+        const gap = Math.max(0, Math.abs(y - bx.mid) - RH[i] / 2 - bx.half),
+          t = clamp(gap / 90, 0, 1);
+        x = (bx.push * (1 + Math.cos(Math.PI * t))) / 2;
+      }
+      r.style.transform = `translate3d(${x}px, ${R * Math.sin(a) - y}px, ${R * (Math.cos(a) - 1)}px) rotateX(${(-a * 180) / Math.PI}deg)`;
       r.style.opacity = clamp(Math.cos(a) * 1.4, 0, 1).toFixed(3);
     });
     const p = mod(drumY / blockH, 1);
@@ -811,17 +894,11 @@ function bulge() {
 
 /* ── start: paint the tapes while the loader counts, then show the page ── */
 async function boot() {
-  const bt = $('boot-ticks'),
-    N = 90;
-  bt.innerHTML = '<i></i>'.repeat(N);
   let done = 0;
   const total = TAPES.length + 1;
-  const step = () => {
-    done++;
-    const p = Math.min(1, done / total);
-    $('boot-n').textContent = Math.round(p * 100);
-    [...bt.children].forEach((t, i) => t.classList.toggle('on', i < p * N));
-  };
+  const step = () => vcrTicks(Math.min(1, ++done / total));
+  vcrTicks(0);
+  $('osd').textContent = osdFor(location.pathname);
   const fonts = Promise.race([
     Promise.all([document.fonts.load('400 100px "Instrument Serif"'), document.fonts.load('500 20px "IBM Plex Mono"')]),
     new Promise((r) => setTimeout(r, 2500)),
@@ -845,7 +922,7 @@ async function boot() {
       step();
     }),
   );
-  $('boot').classList.add('gone');
-  setTimeout(() => $('boot').remove(), 900);
+  vcrTicks(1);
+  setTimeout(vcrOut, 200);
 }
 boot();

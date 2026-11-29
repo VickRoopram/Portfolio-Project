@@ -7,7 +7,7 @@
   --dim: rgba(236, 233, 225, 0.5);
   --line: rgba(236, 233, 225, 0.22);
   --red: #d71920;
-  --sel: #f3e8a6; /* light yellow: what's selected or under the pointer */
+  --acc: #f3e8a6; /* the accent: a light yellow, for what's selected or under the pointer */
   --sub: 13px; /* sub-headings and labels: grey, this size */
   --tube: #111823; /* the tube glows a little blue */
   --mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
@@ -48,7 +48,7 @@ button {
   cursor: pointer;
 }
 :focus-visible {
-  outline: 1px dashed var(--ink);
+  outline: 1px dashed var(--acc);
   outline-offset: 4px;
 }
 .sr,
@@ -197,7 +197,7 @@ button {
 }
 .hl.hov,
 .hl[aria-current] {
-  color: var(--sel);
+  color: var(--acc);
 }
 .sq {
   display: none;
@@ -208,9 +208,8 @@ button {
 .hl[aria-current] .sq {
   display: inline-block;
 }
-.nw,
 .m-only {
-  display: none !important; /* News Watch is reached by its address, like the original */
+  display: none !important;
 }
 .logo {
   display: grid;
@@ -252,7 +251,7 @@ button {
   background: var(--line);
 }
 .ticks i.on {
-  background: var(--ink);
+  background: var(--acc);
 }
 
 /* ── pages ── */
@@ -310,7 +309,7 @@ button {
 }
 .filter button.hov,
 .filter button[aria-pressed='true'] {
-  color: var(--sel);
+  color: var(--acc);
 }
 .filter button[aria-pressed='true'] span {
   visibility: visible;
@@ -408,7 +407,7 @@ button {
   opacity: 0;
   transition: opacity 0.2s;
 }
-.moved[data-route='home'] .cur {
+.moved .cur {
   opacity: 1;
 }
 .touch .cur {
@@ -665,47 +664,151 @@ button {
   transform: rotateX(-90deg) translateZ(calc(var(--h) / 2));
 }
 
-/* ── loader and the cut between pages ── */
-.boot {
+/* ── the VCR's blue screen: the loader, and the glitch between every page and project ── */
+.vcr {
   position: absolute;
   inset: 0;
   z-index: 45;
-  background: var(--tube);
-  transition: opacity 0.5s;
-}
-.boot.gone {
-  opacity: 0;
+  display: none;
   pointer-events: none;
+  color: #fff;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 100% at 50% 45%, #2f4ff0, #1531c4 60%, #0d1f8f 100%);
+  text-shadow:
+    1px 0 rgba(255, 60, 60, 0.5),
+    -1px 0 rgba(60, 220, 255, 0.5);
 }
-.bars {
+.vcr.show {
+  display: block;
+}
+.vcr::before,
+.vcr::after {
+  /* torn bands: bright slices of picture that slide sideways */
+  content: '';
   position: absolute;
-  inset: 0;
-  opacity: 0.07;
-  background: linear-gradient(
+  left: -10%;
+  right: -10%;
+  height: 7%;
+  background: repeating-linear-gradient(
     90deg,
-    #c0c0c0 0 14.28%,
-    #c0c000 0 28.57%,
-    #00c0c0 0 42.85%,
-    #00c000 0 57.14%,
-    #c000c0 0 71.42%,
-    #c00000 0 85.71%,
-    #0000c0 0
+    rgba(255, 255, 255, 0.5) 0 2px,
+    rgba(120, 160, 255, 0.25) 2px 7px,
+    transparent 7px 11px
   );
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.vcr.in::before,
+.vcr.out::before {
+  opacity: 1;
+  animation: band 0.26s steps(5) infinite;
+}
+.vcr.in::after,
+.vcr.out::after {
+  opacity: 0.7;
+  height: 3%;
+  animation: band 0.18s steps(4) infinite reverse;
+}
+@keyframes band {
+  0% {
+    top: 12%;
+    transform: translateX(-4%);
+  }
+  25% {
+    top: 63%;
+    transform: translateX(5%);
+  }
+  50% {
+    top: 34%;
+    transform: translateX(-2%);
+  }
+  75% {
+    top: 81%;
+    transform: translateX(3%);
+  }
+  100% {
+    top: 22%;
+    transform: translateX(-5%);
+  }
+}
+.vcr.in {
+  animation: tear-in 0.22s steps(5) both;
+}
+.vcr.out {
+  animation: tear-out 0.26s steps(5) both;
+}
+@keyframes tear-in {
+  0% {
+    clip-path: inset(46% 0 48% 0);
+    transform: translateX(-9%) skewX(-6deg);
+  }
+  25% {
+    clip-path: inset(18% 0 60% 0);
+    transform: translateX(7%) skewX(4deg);
+  }
+  50% {
+    clip-path: inset(4% 0 22% 0);
+    transform: translateX(-4%);
+  }
+  75% {
+    clip-path: inset(0 0 6% 0);
+    transform: translateX(2%);
+  }
+  100% {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+@keyframes tear-out {
+  0% {
+    clip-path: inset(0);
+    transform: none;
+  }
+  30% {
+    clip-path: inset(12% 0 0 0);
+    transform: translateX(5%) skewX(5deg);
+  }
+  60% {
+    clip-path: inset(40% 0 30% 0);
+    transform: translateX(-8%);
+  }
+  85% {
+    clip-path: inset(50% 0 49% 0);
+    transform: translateX(10%);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(50% 0 50% 0);
+    opacity: 0;
+  }
+}
+.osd {
+  position: absolute;
+  margin: 0;
+  top: clamp(56px, 11vh, 110px);
+  font: 600 clamp(16px, 1.8vw, 26px) / 1 var(--mono);
+  letter-spacing: 0.02em;
+}
+.osd.tl {
+  left: calc(var(--px) * 1.4);
+  right: 30%;
+}
+.osd.tr {
+  right: calc(var(--px) * 1.4);
+}
+.vcr-foot {
+  position: absolute;
+  left: var(--px);
+  right: var(--px);
+  bottom: clamp(48px, 9vh, 96px);
 }
 .boot-row {
-  position: absolute;
-  left: var(--px);
-  right: var(--px);
-  bottom: calc(clamp(22px, 5.4vh, 62px) + 34px);
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  margin-bottom: 10px;
 }
 .boot-ticks {
-  position: absolute;
-  left: var(--px);
-  right: var(--px);
-  bottom: clamp(22px, 5.4vh, 62px);
   height: 14px;
   display: flex;
   justify-content: space-between;
@@ -714,48 +817,76 @@ button {
 .boot-ticks i {
   height: 1px;
   width: 4px;
-  background: var(--dim);
+  background: rgba(255, 255, 255, 0.5);
 }
 .boot-ticks i.on {
   width: 1px;
   height: 14px;
-  background: var(--ink);
+  background: #fff;
 }
 .boot-ticks i.on:nth-child(3n) {
-  background: rgba(236, 233, 225, 0.55);
+  background: rgba(255, 255, 255, 0.6);
 }
 .boot-ticks i.on:nth-child(7n) {
   width: 2px;
-  background: #fff;
+  background: var(--acc);
 }
-.cut {
+
+/* ── the pointer at rest: a patch of static, and the hint glitching ── */
+.cur canvas {
   position: absolute;
-  inset: 0;
-  z-index: 44;
-  pointer-events: none;
+  left: -44px;
+  top: -30px;
+  width: 60px;
+  height: 34px;
   opacity: 0;
-  background:
-    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 2px),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0 2px, rgba(255, 255, 255, 0.06) 2px 3px, transparent 3px 5px),
-    #1b1b1a;
+  image-rendering: pixelated;
+  mix-blend-mode: screen;
+  filter: blur(0.3px) contrast(1.2);
+  border-radius: 40%;
+  -webkit-mask: radial-gradient(closest-side, #000 55%, transparent);
+  mask: radial-gradient(closest-side, #000 55%, transparent);
+  transition: opacity 0.2s;
 }
-.cut.go {
-  animation: cut 0.36s steps(6) both;
+.idle .cur {
+  opacity: 1 !important;
 }
-@keyframes cut {
-  0% {
-    opacity: 0;
-    transform: scaleY(1);
+.idle .cur canvas {
+  opacity: 0.75;
+  animation: wobble 0.3s steps(3) infinite;
+}
+.idle .cur span {
+  animation: glitch 0.4s steps(4) infinite;
+}
+.cur span {
+  opacity: 0;
+}
+.moved[data-route='home'] .cur span {
+  opacity: 1;
+}
+@keyframes wobble {
+  50% {
+    transform: translateX(3px) scaleY(0.86) skewX(8deg);
   }
-  30%,
-  60% {
-    opacity: 1;
-    background-position:
-      0 3px,
-      7px 0;
-  }
+}
+@keyframes glitch {
+  0%,
   100% {
-    opacity: 0;
+    text-shadow: none;
+    transform: none;
+  }
+  25% {
+    text-shadow:
+      2px 0 rgba(255, 60, 60, 0.8),
+      -2px 0 rgba(60, 220, 255, 0.8);
+    transform: translateX(-2px);
+  }
+  50% {
+    clip-path: inset(30% 0 20% 0);
+    transform: translateX(3px) skewX(-10deg);
+  }
+  75% {
+    text-shadow: 3px 0 rgba(243, 232, 166, 0.9);
   }
 }
 
@@ -786,7 +917,17 @@ button {
     max-width: none;
   }
   .hud.top .hud-r {
-    gap: 22px;
+    gap: 16px;
+  }
+  .long {
+    display: none;
+  }
+  .profile .box-wrap {
+    --w: max(96px, 28vw);
+  }
+  .profile .intro {
+    font-size: 19px;
+    max-width: 15ch;
   }
   .m-only {
     display: inline-flex !important;
@@ -841,7 +982,10 @@ button {
   .picture {
     animation: none;
   }
-  .cut.go {
+  .vcr.in,
+  .vcr.out,
+  .idle .cur span,
+  .idle .cur canvas {
     animation: none;
   }
 }
@@ -858,4 +1002,35 @@ button {
   font: 500 var(--sub) / 1.35 var(--mono);
   letter-spacing: -0.035em;
   text-transform: uppercase;
+}
+
+/* every link and button reaches at least 10px past its text, so it's easy to point at */
+.hl,
+.filter button,
+.row a,
+.live {
+  padding: 10px;
+  margin: -10px;
+}
+.hud-l,
+.hud-r {
+  padding: 10px 0;
+}
+
+/* Profile: the tape on the left, the CV rising past it on the right */
+.profile .box-wrap {
+  left: calc(var(--px) * 1.4 + var(--w) / 2);
+}
+.profile .roll > .blk {
+  padding: 4vh var(--px) 6vh calc(var(--px) * 1.4);
+  text-align: left;
+}
+.profile .intro {
+  margin: 0 0 6vh;
+  max-width: 20ch;
+  text-align: left;
+  font-size: clamp(26px, 2.9vw, 46px);
+}
+.profile .lbl {
+  margin-top: 4vh;
 }

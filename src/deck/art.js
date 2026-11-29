@@ -25,7 +25,7 @@ function rng(seed) {
 }
 
 /* the tape's colour: the project's accent if it has one, else the most vivid colour in its cover */
-function accentOf(im, fallback = '#d71920') {
+function accentOf(im, fallback = '#f3e8a6') {
   if (!im) return fallback;
   const c = document.createElement('canvas'),
     g = c.getContext('2d', { willReadFrequently: true });
@@ -46,7 +46,7 @@ function accentOf(im, fallback = '#d71920') {
       hue = s === 0 ? 0 : mx === r ? ((gg - b) / s) % 6 : mx === gg ? (b - r) / s + 2 : (r - gg) / s + 4;
     }
   }
-  if (best < 0.12) return fallback; // a grey cover gets the site red
+  if (best < 0.12) return fallback; // a grey cover gets the site's yellow
   return `hsl(${Math.round(((hue * 60) % 360) + 360) % 360} 78% 52%)`;
 }
 
@@ -330,9 +330,9 @@ export async function back({ name, blocks, foot, seed }) {
     wrap(text, 15, 21);
     y += 26;
   }
-  g.fillStyle = '#d71920';
+  g.fillStyle = '#f3e8a6';
   g.fillRect(60, y, W - 120, 46);
-  g.fillStyle = '#fff';
+  g.fillStyle = '#111';
   g.font = `600 17px ${MONO}`;
   g.fillText('OPEN TO A JOB, A PROJECT OR A CHAT', W / 2, y + 29);
   y += 86;

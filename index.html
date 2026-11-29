@@ -155,7 +155,7 @@
               <a class="hl m-only" href="/" data-nav="home"><i class="sq" aria-hidden="true"></i>Home</a>
               <a class="hl" href="/profile" data-nav="profile"><i class="sq" aria-hidden="true"></i>Profile</a>
               <a class="hl nw" href="/news-watch" data-nav="news-watch"
-                ><i class="sq" aria-hidden="true"></i>News Watch</a
+                ><i class="sq" aria-hidden="true"></i>News<span class="long"> Watch</span></a
               >
               <a class="hl" href="mailto:vickhal10@gmail.com">Contact</a>
             </nav>
@@ -173,13 +173,18 @@
             </div>
           </footer>
 
-          <div class="boot" id="boot" aria-hidden="true">
-            <div class="bars"></div>
-            <div class="boot-row"><span>Loading</span><span id="boot-n">0</span></div>
-            <div class="boot-ticks" id="boot-ticks"></div>
+          <!-- the VCR's blue screen: the loader, and the glitch between every page and project -->
+          <div class="vcr show" id="vcr" aria-hidden="true">
+            <p class="osd tl" id="osd">&#9654; Play</p>
+            <p class="osd tr">SP</p>
+            <div class="vcr-foot">
+              <div class="boot-row"><span>Loading</span><span id="boot-n">0</span></div>
+              <div class="boot-ticks" id="boot-ticks"></div>
+            </div>
           </div>
-          <div class="cut" id="cut" aria-hidden="true"></div>
-          <div class="cur" id="cur" aria-hidden="true">[Scroll/Drag]</div>
+          <div class="cur" id="cur" aria-hidden="true">
+            <canvas id="static" width="60" height="34"></canvas><span>[Scroll/Drag]</span>
+          </div>
         </div>
       </div>
       <div class="glass" aria-hidden="true"></div>
