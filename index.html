@@ -124,7 +124,7 @@
     </script>
     <!-- /generated:seo -->
     <!-- The home page is a tape deck on an old screen (feat/tape-deck); the cardboard synth is kept whole at synth.html and is the last
-         tape. One page serves /, /profile, /news-watch and /work/<tape> (netlify.toml rewrites them here). Code: src/deck/ -->
+         tape. One page serves /, /profile, /contact and /work/<tape> (netlify.toml rewrites them here). Code: src/deck/ -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -154,10 +154,7 @@
             <nav class="hud-r" aria-label="Site">
               <a class="hl m-only" href="/" data-nav="home"><i class="sq" aria-hidden="true"></i>Home</a>
               <a class="hl" href="/profile" data-nav="profile"><i class="sq" aria-hidden="true"></i>Profile</a>
-              <a class="hl nw" href="/news-watch" data-nav="news-watch"
-                ><i class="sq" aria-hidden="true"></i>News<span class="long"> Watch</span></a
-              >
-              <a class="hl" href="mailto:vickhal10@gmail.com">Contact</a>
+              <a class="hl" href="/contact" data-nav="contact"><i class="sq" aria-hidden="true"></i>Contact</a>
             </nav>
           </header>
 
@@ -165,16 +162,21 @@
             <div class="hud-l">
               <span id="clock">00:00 SAST</span>
               <button class="hl" id="bw" type="button" aria-pressed="false">B&amp;W <span>[Off]</span></button>
+              <button class="hl" id="pause" type="button" aria-pressed="false" aria-label="Pause the animation">
+                <i aria-hidden="true">&#10074;&#10074;</i><span>Pause</span>
+              </button>
             </div>
             <div class="ticks" id="ticks" aria-hidden="true"></div>
             <div class="hud-r">
               <span id="src">Vick Roopram ©<span id="yr">2026</span></span>
-              <a class="hl em" href="mailto:vickhal10@gmail.com">Email</a>
+              <a class="hl em" href="/contact" data-nav="contact">Email</a>
             </div>
           </footer>
 
           <!-- the VCR's blue screen: the loader, and the glitch between every page and project -->
-          <div class="vcr show" id="vcr" aria-hidden="true">
+          <div class="vcr show snow" id="vcr" aria-hidden="true">
+            <canvas class="snow-c" id="snow" width="200" height="120"></canvas>
+            <div class="blue"></div>
             <p class="osd tl" id="osd">&#9654; Play</p>
             <p class="osd tr">SP</p>
             <div class="vcr-foot">
@@ -209,9 +211,24 @@
           scale="0"
           xChannelSelector="R"
           yChannelSelector="G"
+          result="b"
         />
+        <!-- a resting pointer: a small patch of picture warps around it (deck.js moves and animates warp-map) -->
+        <feFlood flood-color="rgb(128,128,128)" result="n" />
+        <feImage id="warp-map" x="-999" y="-999" width="180" height="120" preserveAspectRatio="none" result="w" />
+        <feComposite in="w" in2="n" operator="over" result="wm" />
+        <feDisplacementMap in="b" in2="wm" id="warp-d" scale="0" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </svg>
+
+    <!-- Netlify Forms finds this at deploy; the Contact page (deck.js) sends the same fields -->
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="email" />
+      <input name="about" />
+      <textarea name="message"></textarea>
+    </form>
 
     <script type="module" src="src/deck/deck.js"></script>
   </body>

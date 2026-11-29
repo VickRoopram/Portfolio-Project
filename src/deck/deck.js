@@ -1,7 +1,7 @@
 /**
  * Tape deck: the portfolio on an old screen. The home page is a row of VHS tapes (one per project); a tape opens into its
- * project page. Profile is a tape you can turn over, News Watch is the headlines. The cardboard synth (synth.html) is the last tape.
- * Content: src/content.js + /admin overrides (core/data.js). Routes: /  /profile  /news-watch  /work/<tape>  (netlify.toml rewrites).
+ * project page. Profile is a tape you can turn over; Contact is a form, the details and the socials. The synth (synth.html) is the last tape.
+ * Content: src/content.js + /admin overrides (core/data.js). Routes: /  /profile  /contact  /work/<tape>  (netlify.toml rewrites).
  */
 import { CH, LINKS } from '../core/data.js';
 import { sleeve, shell, back } from './art.js';
@@ -116,40 +116,6 @@ const SOCIALS = [
   ['Behance', LINKS.find((l) => /behance/i.test(l[0]))?.[1]],
   ['Instagram', LINKS.find((l) => /instagram/i.test(l[0]))?.[1]],
 ].filter((l) => l[1]);
-/* News Watch: the awards first, then a headline for every tape (a new tape without one gets its title and summary) */
-const NEWS = {
-  'plug-our-potholes': 'Plug Our Potholes app lets neighbours report, vote on and fund their own road repairs',
-  'fleet-receiving': 'Fleet Receiving tracks every touch point of a distribution centre offload',
-  'a-journey-with-kal': 'A Journey With Kal shared by people around the world',
-  'a-noobs-guide-to-building-a-pc': 'A Noob’s Guide to Building a PC teaches Grade 7s the parts of a computer',
-  'imvelo-care': 'iMvelo Care gets an identity for its mobile spa and care for the elderly',
-  'takkie-wash-squeaky-kleen': 'Takkie Wash and Squeaky Kleen rebranded for a new in-store partnership',
-  'clover-festive-display': 'Clover’s festive Win-a-Car display lands in store: Way Better Shared',
-  'pulse-hybrid-inverter': '',
-  'saddler-repositioning': 'Saddler repositioned from white label to fashion accessory brand',
-  'retro-grade': 'Retro Grade T-shirt range celebrates 50-plus years of gaming and esports',
-  'jonsson-workwear-siyapusha': 'Siyapusha campaign strategy launches Jonsson’s The Kalahari’s footwear',
-  'yoh-in-motion': '“Yoh!” animated frame by frame in comic halftone',
-  'retro-grade-pixel-art': 'Experiment: Retro Grade characters placed pixel by pixel',
-  'vr-17-portfolio-synth': 'Experiment: this portfolio as a playable 3D synth, built in cardboard',
-};
-const HEADLINES = [
-  ...AWARDS.map((a) =>
-    /loeries/i.test(a.what)
-      ? 'Top 3 in Africa at the Loeries Student Portfolio Bootcamp'
-      : /gold pack/i.test(a.what)
-        ? 'Pulse Hybrid Inverter wins bronze at the SA Gold Pack Design Awards'
-        : /parliament/i.test(a.what)
-          ? 'Systems for SASSA and Home Affairs presented to the South African Parliament'
-          : /prototype/i.test(a.what)
-            ? 'A prototyped system reviewed for a government initiative'
-            : `${a.what}: ${a.note}`,
-  ),
-  'A top 100 international entry at WorldStar Student',
-  ...TAPES.map((t) =>
-    t.slug in NEWS ? NEWS[t.slug] : `${plain(t.it.t)}: ${plain(t.it.sum || t.it.k || '').split(/[.:]/)[0]}`,
-  ).filter(Boolean),
-];
 
 /* ── the picture: what's on screen ── */
 const views = $('views');
@@ -170,7 +136,8 @@ document.addEventListener('click', (e) => {
 });
 addEventListener('popstate', () => cut(route));
 
-/* between pages: the VCR's blue screen. It tears in, counts a quick load, the page changes behind it, and it tears out */
+/* between pages: a channel change. Static, then the VCR's blue screen counting a quick load (the page changes behind it),
+   static again, and the new page tunes in, blurred and rolling, until it holds. The same screen is the first loader. */
 const ACC = '#f3e8a6'; // the site's accent: a light yellow
 let vcrT = [];
 function vcrTicks(p) {
@@ -179,22 +146,67 @@ function vcrTicks(p) {
   $('boot-n').textContent = Math.round(p * 100);
   [...bt.children].forEach((t, i) => t.classList.toggle('on', i < p * bt.children.length));
 }
-function vcrOut() {
+/* snow: drawn small and stretched, a little blue like the tube, with a sync bar rolling through */
+let snowOn = false,
+  snowRoll = 0;
+function snow() {
+  const c = $('snow'),
+    g = c.getContext('2d'),
+    img = g.createImageData(c.width, c.height),
+    d = img.data,
+    w = c.width,
+    h = c.height;
+  if (snowOn) return;
+  snowOn = true;
+  (function draw() {
+    if (!$('vcr').classList.contains('show')) return void (snowOn = false);
+    snowRoll = (snowRoll + 7) % h;
+    for (let y = 0; y < h; y++) {
+      const bar = Math.abs(y - snowRoll) < 9 ? 0.55 : 1,
+        tear = Math.random() < 0.08 ? (Math.random() * 18) | 0 : 0;
+      for (let x = 0; x < w; x++) {
+        const v = Math.random() * 255 * bar,
+          i = (y * w + ((x + tear) % w)) * 4;
+        d[i] = v * 0.86;
+        d[i + 1] = v * 0.9;
+        d[i + 2] = Math.min(255, v * 1.05 + 18);
+        d[i + 3] = 255;
+      }
+    }
+    g.putImageData(img, 0, 0);
+    setTimeout(() => requestAnimationFrame(draw), 33);
+  })();
+}
+const phase = (name) => {
   const v = $('vcr');
-  v.classList.remove('in');
-  v.classList.add('out');
-  vcrT.push(setTimeout(() => v.classList.remove('show', 'out'), reduce ? 0 : 260));
+  v.classList.remove('snow', 'blue-on');
+  if (name) v.classList.add(name);
+};
+function vcrOut() {
+  const v = $('vcr'),
+    pic = $('picture');
+  phase('snow');
+  vcrT.push(
+    setTimeout(() => {
+      v.classList.remove('in');
+      v.classList.add('out');
+      pic.classList.remove('tuning');
+      void pic.offsetWidth;
+      pic.classList.add('tuning'); // the new page comes into focus
+    }, 200),
+    setTimeout(() => v.classList.remove('show', 'out', 'snow'), 480),
+    setTimeout(() => pic.classList.remove('tuning'), 1000),
+  );
 }
 function osdFor(path) {
   const p = path.replace(/\/+$/, '') || '/';
   if (p === '/profile') return 'Profile';
-  if (p === '/news-watch') return 'News Watch';
+  if (p === '/contact') return 'Contact';
   if (p.startsWith('/work/')) return `▶ Play · ${plain(tapeBy(p.slice(6))?.it.t || '')}`;
   return 'Home';
 }
 function cut(then, path = location.pathname) {
-  if (!S.route) return then();
-  if (reduce) return (then(), void 0);
+  if (!S.route || reduce) return then();
   const v = $('vcr');
   vcrT.forEach(clearTimeout);
   vcrT = [];
@@ -202,13 +214,21 @@ function cut(then, path = location.pathname) {
   vcrTicks(0);
   v.classList.remove('out');
   v.classList.add('show', 'in');
-  const t0 = performance.now();
-  (function fill() {
-    const p = Math.min(1, (performance.now() - t0) / 380);
-    vcrTicks(p);
-    if (p < 1 && v.classList.contains('in')) requestAnimationFrame(fill);
-  })();
-  vcrT.push(setTimeout(then, 220), setTimeout(vcrOut, 460));
+  phase('snow');
+  snow();
+  vcrT.push(
+    setTimeout(() => {
+      phase('blue-on');
+      const t0 = performance.now();
+      (function fill() {
+        const p = Math.min(1, (performance.now() - t0) / 360);
+        vcrTicks(p);
+        if (p < 1 && v.classList.contains('blue-on')) requestAnimationFrame(fill);
+      })();
+    }, 240),
+    setTimeout(then, 420),
+    setTimeout(vcrOut, 640),
+  );
 }
 
 function route() {
@@ -216,20 +236,20 @@ function route() {
   let r = 'home',
     t = null;
   if (p === '/profile') r = 'profile';
-  else if (p === '/news-watch') r = 'news-watch';
+  else if (p === '/contact') r = 'contact';
   else if (p.startsWith('/work/')) ((t = tapeBy(p.slice(6))), (r = t ? 'work' : 'home'));
   S.route = r;
   document.documentElement.dataset.route = r;
   document.querySelectorAll('[data-nav]').forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === r));
   document.title =
-    (r === 'home' ? '' : r === 'work' ? plain(t.it.t) + ' · ' : r === 'profile' ? 'Profile · ' : 'News Watch · ') +
+    (r === 'home' ? '' : r === 'work' ? plain(t.it.t) + ' · ' : r === 'profile' ? 'Profile · ' : 'Contact · ') +
     'Vickhal Roopram · Home Video';
   views.scrollTop = 0;
   stopLoops();
   if (r === 'home') home();
   else if (r === 'work') work(t);
   else if (r === 'profile') profile();
-  else news();
+  else contact();
   ticks();
 }
 
@@ -426,43 +446,179 @@ views.addEventListener('click', (e) => {
   else go(o);
 });
 
-/* when the pointer rests, it turns to a patch of TV static */
+/* when the pointer rests, the picture around it warps like a tube losing hold, with a little static in it.
+   Any input counts as activity: moving, scrolling, dragging, typing. Pause stops it. */
+let PAUSED = false;
 {
   const cv = $('static'),
     g = cv.getContext('2d'),
     img = g.createImageData(cv.width, cv.height);
   let idle = 0,
-    on = false;
+    on = false,
+    px = -999,
+    py = -999;
+  /* a few frames of warp: wavy lines (horizontal hold) inside a soft oval, fading to nothing at its edge */
+  const WW = 180,
+    WH = 120,
+    frames = [];
+  const makeFrames = () => {
+    if (frames.length) return;
+    const c = document.createElement('canvas'),
+      cg = c.getContext('2d');
+    c.width = WW;
+    c.height = WH;
+    for (let f = 0; f < 6; f++) {
+      const im = cg.createImageData(WW, WH),
+        d = im.data,
+        ph = (f / 6) * Math.PI * 2;
+      for (let y = 0; y < WH; y++)
+        for (let x = 0; x < WW; x++) {
+          const nx = (x / (WW - 1)) * 2 - 1,
+            ny = (y / (WH - 1)) * 2 - 1,
+            r = Math.hypot(nx, ny),
+            fall = Math.max(0, 1 - r) ** 1.5,
+            i = (y * WW + x) * 4;
+          const wave = Math.sin(y * 0.32 + ph) * 0.8 + Math.sin(y * 0.09 - ph * 2) * 0.5,
+            swirl = Math.sin(r * 9 - ph) * 0.35;
+          d[i] = 128 + clamp((wave + swirl * nx) * 127 * fall, -128, 127);
+          d[i + 1] = 128 + clamp(swirl * ny * 127 * fall, -128, 127);
+          d[i + 2] = 128;
+          d[i + 3] = Math.round(255 * Math.min(1, fall * 2.2));
+        }
+      cg.putImageData(im, 0, 0);
+      frames.push(c.toDataURL());
+    }
+  };
+  const map = $('warp-map'),
+    wd = $('warp-d');
+  let fi = 0;
   const draw = () => {
     if (!on) return;
-    const d = img.data,
-      w = cv.width;
-    for (let y = 0; y < cv.height; y++) {
-      const tear = Math.random() < 0.12 ? (Math.random() * 10) | 0 : 0; // a torn line now and then
-      for (let x = 0; x < w; x++) {
-        const v = Math.random() < 0.5 ? 0 : 150 + Math.random() * 105,
-          i = (y * w + ((x + tear) % w)) * 4;
-        d[i] = d[i + 1] = d[i + 2] = v;
-        d[i + 2] = Math.min(255, v + 30); // a little blue, like the tube
-        d[i + 3] = 255;
-      }
+    if (WARP) {
+      map.setAttribute('href', frames[(fi = (fi + 1) % frames.length)]);
+      map.setAttribute('x', px - WARP.left - WW / 2 + (Math.random() - 0.5) * 6);
+      map.setAttribute('y', py - WARP.top - WH / 2);
+      wd.setAttribute('scale', String(Math.min(WARP.w, WARP.h) * (0.035 + Math.random() * 0.02)));
+    }
+    const d = img.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = Math.random() < 0.55 ? 0 : 160 + Math.random() * 95;
+      d[i] = d[i + 1] = v;
+      d[i + 2] = Math.min(255, v + 30);
+      d[i + 3] = 255;
     }
     g.putImageData(img, 0, 0);
-    setTimeout(() => requestAnimationFrame(draw), 50);
+    setTimeout(() => requestAnimationFrame(draw), 60);
   };
   const rest = () => {
+    if (PAUSED || reduce || coarse) return;
+    makeFrames();
     on = true;
     document.documentElement.classList.add('idle');
     draw();
   };
-  addEventListener('pointermove', (e) => {
-    if (e.pointerType === 'touch') return;
-    on = false;
-    document.documentElement.classList.remove('idle');
+  const active = (e) => {
+    if (e?.clientX != null) ((px = e.clientX), (py = e.clientY));
+    if (on) {
+      on = false;
+      document.documentElement.classList.remove('idle');
+      wd.setAttribute('scale', '0');
+      map.setAttribute('x', '-999');
+    }
     clearTimeout(idle);
-    if (!reduce) idle = setTimeout(rest, 1600);
-  });
+    idle = setTimeout(rest, 1800);
+  };
+  for (const ev of ['pointermove', 'pointerdown', 'wheel', 'keydown', 'touchstart'])
+    addEventListener(ev, active, { passive: true, capture: true });
   addEventListener('pointerleave', () => clearTimeout(idle));
+}
+
+/* pause: the tube holds still (no rolling CV, no turning tape, no flicker, no warp, videos stop) */
+function setPause(on) {
+  PAUSED = on;
+  document.documentElement.classList.toggle('paused', on);
+  const b = $('pause');
+  b.setAttribute('aria-pressed', on);
+  b.setAttribute('aria-label', on ? 'Play the animation' : 'Pause the animation');
+  b.querySelector('i').textContent = on ? '▶' : '❚❚';
+  b.querySelector('span').textContent = on ? 'Play' : 'Pause';
+  views.querySelectorAll('video').forEach((v) => (on ? v.pause() : v.play().catch(() => {})));
+  try {
+    localStorage.setItem('vdc-pause', on ? '1' : '');
+  } catch {
+    /* storage blocked */
+  }
+}
+$('pause').onclick = () => setPause(!PAUSED);
+try {
+  if (localStorage.getItem('vdc-pause')) setPause(true);
+} catch {
+  /* storage blocked */
+}
+
+/* ── CONTACT: a form for a brief, plus every way to reach me ── */
+function contact() {
+  const tel = '+27 73 482 7221';
+  views.innerHTML = `<section class="v contact">
+    <div class="ct">
+      <div class="ct-form">
+        <p class="lbl">[Contact]</p>
+        <h1 class="serif">Got a job, a project or a question? Tell me.</h1>
+        <form id="cform" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+          <label class="fld"><span class="lbl">[Name]</span><input name="name" required autocomplete="name" /></label>
+          <label class="fld"><span class="lbl">[Email]</span><input name="email" type="email" required autocomplete="email" /></label>
+          <fieldset class="fld"><legend class="lbl">[It's about]</legend>
+            ${['A job', 'A project', 'Just a chat'].map((a, i) => `<label class="pick"><input type="radio" name="about" value="${a}" ${i ? '' : 'checked'} /><span>${a}</span></label>`).join('')}
+          </fieldset>
+          <label class="fld"><span class="lbl">[Message]</span><textarea name="message" rows="5" required></textarea></label>
+          <button class="hl send" type="submit">Send[↗]</button>
+          <p class="status mono" id="cstatus" role="status"></p>
+        </form>
+      </div>
+      <div class="ct-info">
+        <p class="lbl">[Email]</p>
+        <p class="row"><a class="hl" href="mailto:${EMAIL}">${EMAIL}</a> <button class="hl" type="button" id="cp">[Copy]</button></p>
+        <p class="lbl">[Cell]</p>
+        <p class="row"><a class="hl" href="tel:${tel.replace(/\s/g, '')}">${tel}</a></p>
+        <p class="lbl">[Socials]</p>
+        ${LINKS.map(([n, u]) => `<p class="row"><a class="hl" href="${u}" target="_blank" rel="noopener">${esc(n)}[↗]</a></p>`).join('')}
+        <p class="lbl">[Based in]</p>
+        <p class="row">South Africa · SAST</p>
+      </div>
+    </div>
+  </section>`;
+  $('cp').onclick = () =>
+    navigator.clipboard?.writeText(EMAIL).then(() => {
+      $('cp').textContent = '[Copied]';
+      setTimeout(() => $('cp') && ($('cp').textContent = '[Copy]'), 1600);
+    });
+  const form = $('cform'),
+    status = $('cstatus');
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const bad = [...form.querySelectorAll('[required]')].find((f) => !f.checkValidity());
+    if (bad) {
+      status.textContent = bad.name === 'email' ? 'That email address looks off.' : `Add your ${bad.name}, please.`;
+      return bad.focus();
+    }
+    status.textContent = 'Sending…';
+    form.querySelector('.send').disabled = true;
+    try {
+      const r = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      form.reset();
+      status.textContent = 'Sent. Thanks, I’ll get back to you.';
+    } catch {
+      status.innerHTML = `That didn’t send. Email me at <a href="mailto:${EMAIL}">${EMAIL}</a> instead.`;
+    }
+    form.querySelector('.send').disabled = false;
+  };
 }
 
 /* ── WORK: a tape's project page ── */
@@ -555,7 +711,8 @@ function work(t) {
   </article>`;
   views.querySelectorAll('video').forEach((v) => {
     v.muted = true;
-    v.play().catch(() => {});
+    if (PAUSED) (v.removeAttribute('autoplay'), v.pause());
+    else v.play().catch(() => {});
   });
 }
 
@@ -620,15 +777,6 @@ function profile() {
   spin();
 }
 
-/* ── NEWS WATCH: the headlines, rolling ── */
-function news() {
-  views.innerHTML = `<section class="v drum-v news">
-    <h1 class="sr">News Watch</h1>
-    <div class="drum" id="drum"><div class="roll" id="roll">${`<div class="blk">${HEADLINES.map((h) => `<p class="row hl-row">${esc(h)} •</p>`).join('')}</div>`.repeat(4)}</div></div>
-  </section>`;
-  drum();
-}
-
 /* the rolling drum: rows bend away over a cylinder as they leave the middle; scrolling loops forever */
 let drumY = 0,
   drumV = 0;
@@ -637,7 +785,7 @@ function drum({ around } = {}) {
     first = roll?.firstElementChild;
   if (!roll) return;
   drumY = 0;
-  drumV = reduce ? 0 : 0.35;
+  drumV = reduce || PAUSED ? 0 : 0.35;
   const rows = [...roll.querySelectorAll('.intro, .lbl, .row')];
   const tops = () => rows.map((r) => r.offsetTop + r.offsetHeight / 2);
   let RH = rows.map((r) => r.offsetHeight),
@@ -684,7 +832,7 @@ function drum({ around } = {}) {
       };
     }
     drumY += drumV;
-    drumV = lerp(drumV, reduce ? 0 : 0.35, 0.04);
+    drumV = lerp(drumV, reduce || PAUSED ? 0 : 0.35, 0.04);
     drumY = mod(drumY, blockH);
     const off = blockH + drumY - H / 2;
     roll.style.transform = `translate3d(0, ${-off}px, 0)`;
@@ -741,9 +889,9 @@ function spin() {
   loop((now) => {
     if (dragX == null) {
       if (target != null) ry = lerp(ry, target, 0.08);
-      else if (!reduce) ry = -18 + Math.sin((now - t0) / 1800) * 22;
+      else if (!reduce && !PAUSED) ry = -18 + Math.sin((now - t0) / 1800) * 22;
     }
-    const tilt = reduce ? 0 : Math.sin((now - t0) / 2300) * 4;
+    const tilt = reduce || PAUSED ? 0 : Math.sin((now - t0) / 2300) * 4;
     box.style.transform = `rotateX(${tilt}deg) rotateY(${ry}deg)`;
   });
 }
@@ -823,7 +971,7 @@ function unwarp(x, y) {
   const [a, b] = warpAt(((x - WARP.left) / WARP.w) * 2 - 1, ((y - WARP.top) / WARP.h) * 2 - 1);
   return [x + (WARP.s * a) / 255, y + (WARP.s * b) / 255];
 }
-const HIT = 'a, button, .tape, .box';
+const HIT = 'a, button, .tape, .box, input, textarea';
 const hitAt = (x, y) => {
   const [ux, uy] = unwarp(x, y);
   return document.elementFromPoint(ux, uy)?.closest(HIT) || null;
@@ -837,7 +985,8 @@ addEventListener(
     if (want === got) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    want?.click();
+    if (want?.matches('input:not([type=radio]), textarea')) want.focus();
+    else want?.click();
   },
   true,
 );
@@ -899,6 +1048,8 @@ async function boot() {
   const step = () => vcrTicks(Math.min(1, ++done / total));
   vcrTicks(0);
   $('osd').textContent = osdFor(location.pathname);
+  snow();
+  setTimeout(() => $('vcr').classList.contains('show') && phase('blue-on'), 350);
   const fonts = Promise.race([
     Promise.all([document.fonts.load('400 100px "Instrument Serif"'), document.fonts.load('500 20px "IBM Plex Mono"')]),
     new Promise((r) => setTimeout(r, 2500)),
@@ -923,6 +1074,6 @@ async function boot() {
     }),
   );
   vcrTicks(1);
-  setTimeout(vcrOut, 200);
+  setTimeout(vcrOut, 500);
 }
 boot();
