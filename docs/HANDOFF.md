@@ -446,6 +446,14 @@ Main synth grid is 17 columns × 6 rows, mapped to world coordinates by `GX(c) =
     - **Data integrity:** the `/admin` store (`cleanContent`) used to drop `case`, `introFirst`, `acc` and `vid`, so a publish from `/admin` would have broken the case-study layouts, accents and videos. It now keeps them, and `sum`.
     - **Copy:** the welcome line names the role and country ("UX/UI and motion designer in South Africa"). The search title and description and the `sum` lines follow `docs/SEO.md` §2. Everything else is the approved copy from 16 Nov.
 
+54. **29–30 Nov 2026: version-02, the TV** (the tape deck; Vick: take the synth out of the main navigation; rework arcmarumo.com with my projects, logo and copy; keep it separate so it can be previewed, released and reverted; call it version-02 so site changes can be tracked). Site versions: **version-01** = the cardboard synth (now `synth.html`, archived whole on branch `archive/synth-v1`); **version-02** = the TV. Each page says which it is in `<meta name="site-version">`, and the smoke test checks it.
+    - Built on `feat/tape-deck`, merged into `version-01` (staging) round by round, released to `main` by PR #20.
+    - `index.html` is one page for `/`, `/profile`, `/contact` and `/work/<tape>` (netlify.toml rewrites; `<base href="/">`; `scripts/ci-check.mjs` reads the rewrites). Code: `src/deck/deck.js`, `src/deck/art.js` (sleeves painted per project), `src/deck/deck.css`. Content stays `src/content.js` + `/admin` (new Year field, `yr`).
+    - Home: looping row of VHS tapes, one per swipe/drag/arrow; filter All · Visual design · UX · Experiments; short heading per tape (HEADS in deck.js). Profile: the tape centred with the CV rising around it. Contact: Netlify Forms form + email, cell, socials (needs Forms → Enable form detection and a notification in Netlify). News Watch removed for now.
+    - The tube: blue tint, fisheye (clicks and hovers are bent to match, see `unwarp`), light yellow accent, channel-change transition (static, blue VCR screen, static, tune-in), Pause/Play, resting-pointer warp.
+    - CI: the deploy smoke test also runs on a release PR (version-01 → main) against staging, and checks the TV's pages and code, the synth, and `/admin/`.
+    - Revert: branch `archive/synth-v1` marks the last synth-first `main` (6720f85). After release, undo with a revert of the release merge commit (PR into `version-01`, then release), or for an emergency, Netlify → Deploys → publish the last synth deploy.
+
 ---
 
 ## 7. Known issues and tech debt

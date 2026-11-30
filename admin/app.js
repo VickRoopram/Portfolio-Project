@@ -612,6 +612,7 @@ export function startAdmin(root, { store, icon }) {
     body.innerHTML = `<div class="stack">
       <label class="field"><div class="label">Title</div><input class="input" id="fT" value="${esc(it.t)}" maxlength="160" placeholder="e.g. Pulse Hybrid Inverter"></label>
       <label class="field"><div class="label">Subtitle <small>the short line under the title</small></div><input class="input" id="fK" value="${esc(it.k)}" maxlength="240" placeholder="e.g. Project 09 · Gold Pack packaging"></label>
+      <label class="field"><div class="label">Year <small>shown on the tape deck's project page and sleeve</small></div><input class="input" id="fY" value="${esc(it.yr ?? '')}" maxlength="12" inputmode="numeric" placeholder="e.g. 2024"></label>
       <div class="field"><div class="label">Description</div><div class="rte"><div class="rte-bar">
           <button data-cmd="bold" title="Bold (⌘B)"><b>B</b></button><button data-cmd="italic" title="Italic (⌘I)"><i>I</i></button><span class="sep"></span>
           <button data-cmd="h3" title="Small heading">H</button><button data-cmd="p" title="Paragraph">¶</button><button data-cmd="insertUnorderedList" title="Bulleted list">${icon('menu', 16)}</button><button data-cmd="link" title="Add a link">${icon('link', 16)}</button><button data-cmd="removeFormat" title="Clear formatting">${icon('close', 14)}</button>
@@ -629,6 +630,12 @@ export function startAdmin(root, { store, icon }) {
     };
     body.querySelector('#fK').oninput = (e) => {
       it.k = e.target.value;
+      touch();
+    };
+    body.querySelector('#fY').oninput = (e) => {
+      const v = e.target.value.trim();
+      if (v) it.yr = v;
+      else delete it.yr;
       touch();
     };
     fT.onchange = body.querySelector('#fK').onchange = () => {

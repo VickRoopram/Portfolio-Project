@@ -16,6 +16,7 @@ const BROWSER = g(`
   addEventListener removeEventListener matchMedia getComputedStyle getSelection requestAnimationFrame
   setTimeout clearTimeout setInterval clearInterval innerWidth innerHeight devicePixelRatio
   fetch URL URLSearchParams AbortController DOMParser ResizeObserver Image Audio Path2D createImageBitmap
+  CSS FormData
 `);
 const NODE = g('process console Buffer URL setTimeout clearTimeout');
 

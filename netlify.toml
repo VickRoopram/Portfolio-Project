@@ -30,3 +30,19 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# The tape deck (index.html) is one page: its addresses all load it, and src/deck/deck.js shows the right view.
+[[redirects]]
+  from = "/profile"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/work/*"
+  to = "/index.html"
+  status = 200

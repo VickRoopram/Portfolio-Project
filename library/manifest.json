@@ -513,7 +513,7 @@
       "layer": "app",
       "about": "Portfolio content for Vick Does Creative. Edit text, links and images here; the 3D synth in main.js reads from CH. Each channel: { name, col, items:[{ t:title, k:kicker, sum:one-line summary, d:html, img:[], tags:[], links:[[label,url]] }] } sum is plain…",
       "exports": ["im", "CH", "LINKS", "MENU", "DESK", "PROFILE"],
-      "lines": 625
+      "lines": 627
     },
     {
       "file": "src/core/audio.js",
@@ -561,6 +561,27 @@
       "lines": 32
     },
     {
+      "file": "src/deck/art.js",
+      "layer": "app",
+      "about": "Tape art, painted once on a canvas per tape: the VHS sleeve (front), the cassette that peeks out of it, and the back of the Profile tape. Built from each project's own cover image; nothing here is copied from another site.",
+      "exports": ["SERIF", "MONO", "sleeve", "shell", "back"],
+      "lines": 354
+    },
+    {
+      "file": "src/deck/deck.css",
+      "layer": "app",
+      "about": "── TAPE DECK ──────────────────────────────────────────────────────────────────────────────────────────────── An old television: a dark bezel, a rounded tube that bulges (deck.js maps the bulge), scan lines, a window's reflection. On it, small mono…",
+      "exports": [],
+      "lines": 1218
+    },
+    {
+      "file": "src/deck/deck.js",
+      "layer": "app",
+      "about": "Version 02, the TV (the tape deck): the portfolio on an old screen. The home page is a row of VHS tapes (one per project); a tape opens into its project page. Profile is a tape you can turn over; Contact is a form, the details and the socials. The synth…",
+      "exports": [],
+      "lines": 1080
+    },
+    {
       "file": "src/main.js",
       "layer": "app",
       "about": "Vick Does Creative: a portfolio played as a 3D synthesizer. Built atomically: core (state, content, audio, renderer) → atoms (geometry, textures, materials, labels) → molecules (press FX, controls, cables) → organisms (synth, remote, desk, underlights,…",
@@ -579,7 +600,7 @@
       "layer": "molecules",
       "about": "A project, About or Contact page as markup: the work first, a tight headline group, then the story, links and gallery. Shared by the desktop card (organisms/card.js) and the phone page (organisms/pocket.js). No 3D in here, so the phone page stays light.",
       "exports": ["EMAIL", "ONE", "cardHTML"],
-      "lines": 74
+      "lines": 77
     },
     {
       "file": "src/molecules/controls.js",
@@ -772,7 +793,7 @@
       "layer": "styles",
       "about": "── MOLECULES: atoms grouped into one job. Icon pair, burger, hover tip, toast, card sections. ──",
       "exports": [],
-      "lines": 602
+      "lines": 643
     },
     {
       "file": "src/styles/organisms.css",
@@ -881,13 +902,13 @@
       "path": "assets/fonts/LondrinaSolid-Black.ttf",
       "kind": "fonts",
       "bytes": 93408,
-      "usedBy": ["index.html", "src/styles/skin.css"]
+      "usedBy": ["src/styles/skin.css", "synth.html"]
     },
     {
       "path": "assets/fonts/LondrinaSolid-Regular.ttf",
       "kind": "fonts",
       "bytes": 92132,
-      "usedBy": ["index.html", "src/styles/skin.css"]
+      "usedBy": ["src/styles/skin.css", "synth.html"]
     },
     {
       "path": "assets/fonts/PatrickHand-Regular.ttf",
@@ -1621,7 +1642,7 @@
       "bytes": 52183,
       "w": 480,
       "h": 640,
-      "usedBy": ["admin/app.js", "src/molecules/cardhtml.js"]
+      "usedBy": ["admin/app.js", "src/deck/deck.js", "src/molecules/cardhtml.js"]
     },
     {
       "path": "assets/tex/corrugated.jpg",
@@ -1645,7 +1666,7 @@
       "bytes": 154409,
       "w": 1024,
       "h": 1440,
-      "usedBy": ["index.html", "src/styles/tokens.css"]
+      "usedBy": ["src/styles/tokens.css", "synth.html"]
     },
     {
       "path": "assets/tex/edge.jpg",
@@ -1653,7 +1674,7 @@
       "bytes": 161636,
       "w": 1024,
       "h": 512,
-      "usedBy": ["index.html", "src/atoms/craft.js", "src/atoms/materials.js", "src/organisms/desk.js"]
+      "usedBy": ["src/atoms/craft.js", "src/atoms/materials.js", "src/organisms/desk.js", "synth.html"]
     },
     {
       "path": "assets/tex/kraft-dark.jpg",
@@ -1670,12 +1691,12 @@
       "w": 1024,
       "h": 1024,
       "usedBy": [
-        "index.html",
         "src/atoms/craft.js",
         "src/atoms/materials.js",
         "src/organisms/desk.js",
         "src/organisms/pocket.js",
-        "src/styles/tokens.css"
+        "src/styles/tokens.css",
+        "synth.html"
       ]
     },
     {
@@ -1708,7 +1729,7 @@
       "bytes": 3986,
       "w": 180,
       "h": 180,
-      "usedBy": ["index.html"]
+      "usedBy": ["index.html", "synth.html"]
     },
     {
       "path": "assets/ui/cursor/arrow.png",
@@ -1764,7 +1785,7 @@
       "bytes": 578,
       "w": 128,
       "h": 128,
-      "usedBy": ["index.html"]
+      "usedBy": ["index.html", "synth.html"]
     },
     {
       "path": "assets/ui/logo-on-dark.svg",
@@ -1772,7 +1793,7 @@
       "bytes": 8834,
       "w": 290,
       "h": 101,
-      "usedBy": ["index.html", "src/organisms/pocket.js", "src/organisms/screens.js"]
+      "usedBy": ["index.html", "src/deck/art.js", "src/organisms/pocket.js", "src/organisms/screens.js", "synth.html"]
     },
     {
       "path": "assets/ui/og-image.jpg",
@@ -1780,7 +1801,7 @@
       "bytes": 113937,
       "w": 1200,
       "h": 630,
-      "usedBy": ["index.html", "src/content.js"]
+      "usedBy": ["index.html", "src/content.js", "src/deck/deck.js", "synth.html"]
     },
     {
       "path": "assets/ui/phone-synths.webp",
