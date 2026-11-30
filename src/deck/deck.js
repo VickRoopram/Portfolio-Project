@@ -19,6 +19,7 @@ const plain = (s = '') =>
   String(s)
     .replace(/<br[^>]*>/g, ' ')
     .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
     .trim();
@@ -244,7 +245,7 @@ function route() {
   document.title =
     (r === 'home' ? '' : r === 'work' ? plain(t.it.t) + ' · ' : r === 'profile' ? 'Profile · ' : 'Contact · ') +
     'Vickhal Roopram · Home Video';
-  views.scrollTop = 0;
+  views.scrollTop = views.scrollLeft = 0;
   stopLoops();
   if (r === 'home') home();
   else if (r === 'work') work(t);
@@ -279,6 +280,7 @@ function home() {
         n,
       ) => `<a class="tape" href="/work/${t.slug}" draggable="false" data-n="${n}" aria-label="Open ${esc(plain(t.it.t))}, tape ${t.no}">
         <img class="shell" src="${shellURL}" alt="" draggable="false" />
+        <i class="tf bk"></i><i class="tf l"><b>Home Video · ${t.no}</b></i><i class="tf r"><b>Home Video · ${t.no}</b></i><i class="tf t"></i><i class="tf b"></i>
         <span class="sleeve"><img alt="" draggable="false" data-tape="${t.n}" /></span>
       </a>`,
     ).join('')}</div>
@@ -325,13 +327,21 @@ function homeFrame() {
   /* sizes follow the screen's shape: wide screens show a fan of tapes, tall ones one big tape with slivers either side */
   const aspect = vw / vh,
     k = clamp((aspect - 0.55) / (1.6 - 0.55), 0, 1),
-    th = Math.min(vh * lerp(0.62, 0.6, k), (vw * lerp(0.62, 0.26, k)) / 0.66),
+    th = Math.min(vh * lerp(0.7, 0.76, k), (vw * lerp(0.7, 0.34, k)) / 0.66),
     tw = th * 0.66,
     base = lerp(0.62, 1.32, k),
     step = lerp(0.5, 0.62, k),
     ang = lerp(68, 36, k);
   rail.style.setProperty('--tw', `${tw}px`);
   rail.style.setProperty('--th', `${th}px`);
+  rail.style.setProperty('--d', `${tw * 0.2}px`); // the box is a fifth as deep as it is wide, like a VHS sleeve
+  /* the middle tape leans toward the pointer: left, right, and tipped forward a little as it goes lower. On touch it sways */
+  if (coarse) ((TILT.nx = reduce || PAUSED ? 0 : Math.sin(performance.now() / 2600) * 0.45), (TILT.ny = 0.2));
+  const still = reduce || PAUSED;
+  TILT.x = lerp(TILT.x, still ? 0 : TILT.nx, 0.08);
+  TILT.y = lerp(TILT.y, still ? 0.2 : TILT.ny, 0.08);
+  const leanY = TILT.x * 24,
+    leanX = -(5 + 13 * clamp((TILT.y + 1) / 2, 0, 1));
   /* the filter sits just above the cassette, the caption just under the sleeve */
   const mid = rail.offsetTop + vh / 2,
     f = views.querySelector('.filter'),
@@ -347,7 +357,8 @@ function homeFrame() {
       x = s * tw * (near * base + Math.max(0, a - 1) * step),
       ry = -s * near * ang - s * Math.max(0, a - 1) * 8,
       z = -near * tw * 0.35 - Math.max(0, a - 1) * tw * 0.4;
-    el.style.transform = `translate3d(${x}px, 0, ${z}px) rotateY(${ry}deg)`;
+    const m = 1 - near;
+    el.style.transform = `translate3d(${x}px, 0, ${z}px) rotateY(${ry + leanY * m}deg) rotateX(${lerp(-4, leanX, m)}deg)`;
     el.style.zIndex = 100 - Math.round(a * 10);
     el.style.opacity = a > 2.6 ? 0 : 1;
     el.style.setProperty('--dim', (0.25 + 0.75 * (1 - near)).toFixed(3));
@@ -356,6 +367,12 @@ function homeFrame() {
     el.tabIndex = a < 0.5 ? 0 : -1;
   }
 }
+const TILT = { x: 0, y: 0, nx: 0, ny: 0 };
+addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'touch') return;
+  TILT.nx = clamp((e.clientX / innerWidth) * 2 - 1, -1, 1);
+  TILT.ny = clamp((e.clientY / innerHeight) * 2 - 1, -1, 1);
+});
 /* one tape at a time, whatever the input */
 function go(d) {
   if (SHOWN.length < 2) return;
@@ -409,10 +426,6 @@ views.addEventListener('pointerdown', (e) => {
   drag = { x: e.clientX, start: Math.round(S.target), moved: 0 };
 });
 addEventListener('pointermove', (e) => {
-  const c = $('cur'),
-    r = $('picture').getBoundingClientRect();
-  document.documentElement.classList.add('moved');
-  c.style.transform = `translate(${e.clientX - r.left + 14}px, ${e.clientY - r.top + 12}px)`;
   if (!drag) return;
   const dx = e.clientX - drag.x,
     w = parseFloat($('rail')?.style.getPropertyValue('--tw')) || 300;
@@ -446,44 +459,60 @@ views.addEventListener('click', (e) => {
   else go(o);
 });
 
-/* when the pointer rests, the picture around it warps like a tube losing hold, with a little static in it.
-   Any input counts as activity: moving, scrolling, dragging, typing. Pause stops it. */
+/* the pointer is a round lens. What passes under it is magnified, and bends at the rim like the edge of a glass.
+   When the pointer rests, the picture inside wobbles like a tube losing hold, with a little static in it. Any input
+   counts as activity: moving, scrolling, dragging, typing. Pause stops the wobble. The lens is drawn into the tube's
+   own filter (#bulge, warp-map), so it needs the bend; where that's off (Safari) the ring still shows, without the zoom. */
 let PAUSED = false;
 {
-  const cv = $('static'),
+  const lens = $('lens'),
+    cv = $('static'),
     g = cv.getContext('2d'),
-    img = g.createImageData(cv.width, cv.height);
+    img = g.createImageData(cv.width, cv.height),
+    root = document.documentElement;
+  const R = 34, // the ring's radius, in px
+    ZOOM = 1.8, // how much bigger things are in the middle
+    SC = 34, // the displacement map's range, in px (the lens plus the wobble fit inside it)
+    D = R * 2;
   let idle = 0,
     on = false,
     px = -999,
-    py = -999;
-  /* a few frames of warp: wavy lines (horizontal hold) inside a soft oval, fading to nothing at its edge */
-  const WW = 180,
-    WH = 120,
-    frames = [];
+    py = -999,
+    queued = false;
+  /* frame 0 is the still lens; 1 to 6 add the wobble. Each pixel says where to take the picture from: nearer the middle
+     (so it's magnified), easing to no change at the rim (1 - r^4 keeps the middle flat and squeezes the edge) */
+  const frames = [];
   const makeFrames = () => {
     if (frames.length) return;
     const c = document.createElement('canvas'),
       cg = c.getContext('2d');
-    c.width = WW;
-    c.height = WH;
-    for (let f = 0; f < 6; f++) {
-      const im = cg.createImageData(WW, WH),
+    c.width = c.height = D;
+    for (let f = 0; f < 7; f++) {
+      const im = cg.createImageData(D, D),
         d = im.data,
         ph = (f / 6) * Math.PI * 2;
-      for (let y = 0; y < WH; y++)
-        for (let x = 0; x < WW; x++) {
-          const nx = (x / (WW - 1)) * 2 - 1,
-            ny = (y / (WH - 1)) * 2 - 1,
-            r = Math.hypot(nx, ny),
-            fall = Math.max(0, 1 - r) ** 1.5,
-            i = (y * WW + x) * 4;
-          const wave = Math.sin(y * 0.32 + ph) * 0.8 + Math.sin(y * 0.09 - ph * 2) * 0.5,
-            swirl = Math.sin(r * 9 - ph) * 0.35;
-          d[i] = 128 + clamp((wave + swirl * nx) * 127 * fall, -128, 127);
-          d[i + 1] = 128 + clamp(swirl * ny * 127 * fall, -128, 127);
+      for (let y = 0; y < D; y++)
+        for (let x = 0; x < D; x++) {
+          const ox = x + 0.5 - R,
+            oy = y + 0.5 - R,
+            r = Math.hypot(ox, oy) / R,
+            i = (y * D + x) * 4;
+          let dx = 0,
+            dy = 0;
+          if (r < 1) {
+            const pull = (1 - 1 / ZOOM) * (1 - r ** 4);
+            dx = -ox * pull;
+            dy = -oy * pull;
+            if (f) {
+              const fall = (1 - r) ** 1.2;
+              dx += (Math.sin(y * 0.45 + ph) * 0.8 + Math.sin(y * 0.14 - ph * 2) * 0.5) * 6 * fall;
+              dy += Math.sin(r * 8 - ph) * 2.5 * fall;
+            }
+          }
+          d[i] = 128 + clamp((dx / SC) * 255, -128, 127);
+          d[i + 1] = 128 + clamp((dy / SC) * 255, -128, 127);
           d[i + 2] = 128;
-          d[i + 3] = Math.round(255 * Math.min(1, fall * 2.2));
+          d[i + 3] = 255;
         }
       cg.putImageData(im, 0, 0);
       frames.push(c.toDataURL());
@@ -491,15 +520,27 @@ let PAUSED = false;
   };
   const map = $('warp-map'),
     wd = $('warp-d');
+  map.setAttribute('width', D);
+  map.setAttribute('height', D);
   let fi = 0;
-  const draw = () => {
+  const place = () => {
+    queued = false;
+    lens.style.transform = `translate(${px - R}px, ${py - R}px)`;
+    if (!WARP) return;
+    makeFrames();
+    if (!on) map.setAttribute('href', frames[0]);
+    map.setAttribute('x', px - WARP.left - R);
+    map.setAttribute('y', py - WARP.top - R);
+    wd.setAttribute('scale', String(SC));
+  };
+  const hide = () => {
+    root.classList.remove('moved');
+    map.setAttribute('x', '-999');
+    wd.setAttribute('scale', '0');
+  };
+  const wobble = () => {
     if (!on) return;
-    if (WARP) {
-      map.setAttribute('href', frames[(fi = (fi + 1) % frames.length)]);
-      map.setAttribute('x', px - WARP.left - WW / 2 + (Math.random() - 0.5) * 6);
-      map.setAttribute('y', py - WARP.top - WH / 2);
-      wd.setAttribute('scale', String(Math.min(WARP.w, WARP.h) * (0.035 + Math.random() * 0.02)));
-    }
+    if (WARP) map.setAttribute('href', frames[1 + (fi = (fi + 1) % 6)]);
     const d = img.data;
     for (let i = 0; i < d.length; i += 4) {
       const v = Math.random() < 0.55 ? 0 : 160 + Math.random() * 95;
@@ -508,29 +549,40 @@ let PAUSED = false;
       d[i + 3] = 255;
     }
     g.putImageData(img, 0, 0);
-    setTimeout(() => requestAnimationFrame(draw), 60);
+    setTimeout(() => requestAnimationFrame(wobble), 60);
   };
   const rest = () => {
     if (PAUSED || reduce || coarse) return;
-    makeFrames();
     on = true;
-    document.documentElement.classList.add('idle');
-    draw();
+    root.classList.add('idle');
+    wobble();
   };
   const active = (e) => {
-    if (e?.clientX != null) ((px = e.clientX), (py = e.clientY));
     if (on) {
       on = false;
-      document.documentElement.classList.remove('idle');
-      wd.setAttribute('scale', '0');
-      map.setAttribute('x', '-999');
+      root.classList.remove('idle');
+      if (WARP && frames.length) map.setAttribute('href', frames[0]);
     }
     clearTimeout(idle);
     idle = setTimeout(rest, 1800);
   };
   for (const ev of ['pointermove', 'pointerdown', 'wheel', 'keydown', 'touchstart'])
     addEventListener(ev, active, { passive: true, capture: true });
-  addEventListener('pointerleave', () => clearTimeout(idle));
+  if (!coarse) {
+    addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType === 'touch') return;
+        px = e.clientX;
+        py = e.clientY;
+        root.classList.add('moved');
+        if (!queued) ((queued = true), requestAnimationFrame(place));
+      },
+      { passive: true },
+    );
+    document.addEventListener('pointerleave', () => (clearTimeout(idle), hide()));
+    addEventListener('blur', hide);
+  }
 }
 
 /* pause: the tube holds still (no rolling CV, no turning tape, no flicker, no warp, videos stop) */
@@ -649,7 +701,7 @@ function sections(it) {
   };
   for (const el of doc.children) {
     if (el.tagName === 'H3') {
-      cur = { head: plain(el.textContent), body: [] };
+      cur = { head: plain(el.textContent), txt: '', body: [] };
       out.push(cur);
       continue;
     }
@@ -657,10 +709,9 @@ function sections(it) {
       intro = brief(el.innerHTML);
       continue;
     }
-    if (!cur) ((cur = { head: '', body: [] }), out.push(cur));
+    if (!cur) ((cur = { head: '', txt: '', body: [] }), out.push(cur));
     if (el.tagName === 'P') {
-      if (!cur.said) cur.body.push(`<p class="mono">${esc(brief(el.innerHTML))}</p>`); // one short paragraph a section
-      cur.said = true;
+      cur.txt ||= `<p class="mono">${esc(brief(el.innerHTML))}</p>`; // one short paragraph a section
     } else if (/\b(fig|vid|ill)-\d/.test(el.className)) cur.body.push(media(el));
     else {
       el.querySelectorAll('[class*="ill-"],[class*="fig-"],[class*="vid-"]').forEach((m) => {
@@ -674,6 +725,7 @@ function sections(it) {
   if (rest.length)
     out.push({
       head: '',
+      txt: '',
       body: rest.map((x) => `<figure class="m"><img src="${x.g.s}" alt="${esc(x.g.a)}" loading="lazy" /></figure>`),
     });
   return { intro, out, tools };
@@ -693,28 +745,118 @@ function work(t) {
     ...(tools.length ? [['Tools', tools]] : []),
   ];
   let n = 0;
+  /* panels, read left to right on a wide screen (top to bottom on a tall one): a brief look at the project first, then
+     one panel per point it makes, then the next tape */
   views.innerHTML = `<article class="v work">
-    <div class="meta">${meta
-      .map(([h, v]) => `<dl><dt>[${h}]</dt>${v.map((x) => `<dd>${esc(x)}</dd>`).join('')}</dl>`)
-      .join('')}</div>
-    <h1 class="serif">${esc(t.head)}</h1>
-    ${intro ? `<p class="mono lede">${esc(intro)}</p>` : ''}
-    ${link ? `<a class="hl live" href="${link[1]}"${/^\//.test(link[1]) ? '' : ' target="_blank" rel="noopener"'}>${esc(link[0])}[↗]</a>` : ''}
-    <figure class="m hero"><img src="${t.cover}" alt="${esc(it.img?.[0]?.a || plain(it.t))}" /></figure>
+    <section class="p intro">
+      <div class="txt">
+        <div class="meta">${meta
+          .map(([h, v]) => `<dl><dt>[${h}]</dt>${v.map((x) => `<dd>${esc(x)}</dd>`).join('')}</dl>`)
+          .join('')}</div>
+        <h1 class="serif">${esc(t.head)}</h1>
+        ${intro ? `<p class="mono lede">${esc(intro)}</p>` : ''}
+        ${link ? `<a class="hl live" href="${link[1]}"${/^\//.test(link[1]) ? '' : ' target="_blank" rel="noopener"'}>${esc(link[0])}[↗]</a>` : ''}
+      </div>
+      <figure class="m hero"><img src="${t.cover}" alt="${esc(it.img?.[0]?.a || plain(it.t))}" /></figure>
+    </section>
     ${out
       .map((s) => {
-        const label = s.head ? `[${pad(++n)} · ${esc(s.head)}]` : '';
-        return `<section class="sec">${label ? `<p class="lbl">${label}</p><h2 class="serif">${esc(s.head)}.</h2>` : ''}${s.body.join('')}</section>`;
+        const label = s.head
+          ? `<p class="lbl">[${pad(++n)} · ${esc(s.head)}]</p><h2 class="serif">${esc(s.head)}.</h2>`
+          : '';
+        const txt = label || s.txt ? `<div class="txt">${label}${s.txt}</div>` : '';
+        return s.body.length || txt ? `<section class="p sec">${txt}${s.body.join('')}</section>` : '';
       })
       .join('')}
-    <a class="next" href="/work/${next.slug}"><p class="lbl">[Next tape]</p><p class="serif">${esc(plain(next.it.t))}</p></a>
+    <a class="p next" href="/work/${next.slug}"><p class="lbl">[Next tape]</p><p class="serif">${esc(plain(next.it.t))}</p></a>
   </article>`;
+  HX.x = HX.c = 0;
+  HX.end = false;
   views.querySelectorAll('video').forEach((v) => {
     v.muted = true;
     if (PAUSED) (v.removeAttribute('autoplay'), v.pause());
     else v.play().catch(() => {});
   });
 }
+
+/* on a wide screen a project reads sideways: the wheel (either way), the arrow and page keys, and a mouse drag all move it
+   along, eased. Phones and tall screens scroll it top to bottom as normal */
+const HZ = matchMedia('(min-aspect-ratio: 1/1) and (min-width: 761px)');
+const HX = { x: 0, c: 0, on: false, end: false, drag: null };
+function hzTo(x) {
+  HX.end = x === Infinity; // End stays at the end while pictures are still loading in
+  HX.x = Math.max(0, HX.end ? 1e7 : Math.min(x, views.scrollWidth - views.clientWidth + 400));
+  if (HX.on) return;
+  HX.on = true;
+  HX.c = views.scrollLeft;
+  (function step() {
+    if (S.route !== 'work') return void (HX.on = false);
+    HX.x = clamp(HX.x, 0, Math.max(0, views.scrollWidth - views.clientWidth)); // pictures still loading widen the page
+    HX.c = lerp(HX.c, HX.x, reduce ? 1 : 0.13);
+    if (Math.abs(HX.c - HX.x) < 0.5) HX.c = HX.x;
+    views.scrollLeft = HX.c;
+    if (HX.c !== HX.x) requestAnimationFrame(step);
+    else HX.on = false;
+  })();
+}
+views.addEventListener(
+  'wheel',
+  (e) => {
+    if (S.route !== 'work' || !HZ.matches || e.ctrlKey) return;
+    e.preventDefault();
+    const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) * (e.deltaMode ? 32 : 1);
+    hzTo(HX.x + d * 1.15);
+  },
+  { passive: false },
+);
+addEventListener('keydown', (e) => {
+  if (S.route !== 'work' || !HZ.matches || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest?.('input, textarea')) return;
+  const w = views.clientWidth,
+    by = {
+      ArrowRight: w * 0.35,
+      ArrowDown: w * 0.35,
+      ArrowLeft: -w * 0.35,
+      ArrowUp: -w * 0.35,
+      PageDown: w * 0.8,
+      PageUp: -w * 0.8,
+      ' ': e.shiftKey ? -w * 0.8 : w * 0.8,
+    };
+  if (e.key === 'Home') hzTo(0);
+  else if (e.key === 'End') hzTo(Infinity);
+  else if (by[e.key] != null) hzTo(HX.x + by[e.key]);
+  else return;
+  e.preventDefault();
+});
+views.addEventListener('pointerdown', (e) => {
+  if (S.route !== 'work' || !HZ.matches || e.pointerType !== 'mouse' || e.button) return;
+  if (e.target.closest('video, input, textarea')) return;
+  HX.drag = { x: e.clientX, left: views.scrollLeft, moved: 0 };
+});
+addEventListener('pointermove', (e) => {
+  if (!HX.drag) return;
+  const dx = e.clientX - HX.drag.x;
+  HX.drag.moved = Math.max(HX.drag.moved, Math.abs(dx));
+  if (HX.drag.moved < 4) return;
+  document.documentElement.classList.add('dragging');
+  HX.x = HX.c = views.scrollLeft = clamp(HX.drag.left - dx, 0, views.scrollWidth - views.clientWidth);
+});
+addEventListener('pointerup', () => {
+  if (!HX.drag) return;
+  const { moved } = HX.drag;
+  HX.drag = null;
+  document.documentElement.classList.remove('dragging');
+  if (moved > 6) {
+    const block = (ev) => (ev.preventDefault(), ev.stopPropagation());
+    addEventListener('click', block, { capture: true, once: true });
+    setTimeout(() => removeEventListener('click', block, { capture: true }), 60);
+  }
+});
+views.addEventListener('load', () => HX.end && S.route === 'work' && hzTo(Infinity), true);
+HZ.addEventListener?.(
+  'change',
+  () => S.route === 'work' && ((views.scrollTop = views.scrollLeft = 0), (HX.x = HX.c = 0)),
+);
 
 /* ── PROFILE: the tape you can turn over, with the credits rolling behind it ── */
 let profileArt = null;
@@ -954,7 +1096,13 @@ function setTicks(p) {
   [...el.children].forEach((t, i) => t.classList.toggle('on', i < on));
 }
 views.addEventListener('scroll', () => {
-  if (S.route === 'work') setTicks(views.scrollTop / Math.max(1, views.scrollHeight - views.clientHeight));
+  if (S.route !== 'work') return;
+  setTicks(
+    HZ.matches
+      ? views.scrollLeft / Math.max(1, views.scrollWidth - views.clientWidth)
+      : views.scrollTop / Math.max(1, views.scrollHeight - views.clientHeight),
+  );
+  if (!HX.on && !HX.drag) HX.x = HX.c = views.scrollLeft; // moved some other way (keyboard focus, a scrollbar)
 });
 
 /* the glass bulges like a fisheye: the middle stays sharp and true, the edges bend away (the side tapes with them).
@@ -999,7 +1147,7 @@ addEventListener('pointermove', (e) => {
   hov?.classList.remove('hov');
   want?.classList.add('hov');
   hov = want;
-  $('picture').style.cursor = want ? 'pointer' : '';
+  $('lens').classList.toggle('on', !!want);
 });
 
 function bulge() {
