@@ -35,14 +35,17 @@ try {
 }
 changed = changed.slice(0, 6);
 
-// Netlify adds its own bits to the HTML it serves (a "This site is hosted on Netlify…" comment, and its badge script from
-// /.netlify/scripts/), so an HTML file is never byte-for-byte the repo's. HTML is compared with comments and Netlify's
-// scripts taken out and runs of whitespace made one space; everything else exactly.
+// Netlify changes the HTML it serves: it adds a "hosted on Netlify" comment and its badge script (/.netlify/scripts/),
+// and its pretty URLs rewrite links (href="/synth.html" becomes href='/synth'). So an HTML file is compared after the
+// same clean-up on both sides: comments and Netlify's scripts out, one kind of quote, links without .html / index.html,
+// runs of whitespace as one space. Every other file is compared byte for byte.
 const strip = (b) =>
   b
     .toString('utf8')
     .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/<script\b[^>]*\bsrc="\/\.netlify\/[^"]*"[^>]*>\s*<\/script>/g, '')
+    .replace(/<script\b[^>]*\bsrc=["']\/\.netlify\/[^"']*["'][^>]*>\s*<\/script>/g, '')
+    .replace(/'/g, '"')
+    .replace(/((?:href|src)=")([^"#?]*?)(?:index)?\.html(?=[#?"])/g, '$1$2')
     .replace(/\s+/g, ' ')
     .trim();
 const same = (f, body) => (/\.html?$/.test(f) ? strip(body) === strip(readFileSync(f)) : body.equals(readFileSync(f)));
