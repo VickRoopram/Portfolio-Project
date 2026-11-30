@@ -29,11 +29,23 @@ try {
   changed = execFileSync('git', ['diff', '--name-only', '--diff-filter=AM', 'HEAD~1', 'HEAD'], { encoding: 'utf8' })
     .split('\n')
     .filter(Boolean)
-    .filter((f) => !NOT_SERVED.test(f) && existsSync(f) && f !== 'index.html');
+    .filter((f) => !NOT_SERVED.test(f) && existsSync(f));
 } catch {
   /* first commit or shallow history: fall back to the always-load checks */
 }
 changed = changed.slice(0, 6);
+
+// Netlify adds its own bits to the HTML it serves (a "This site is hosted on Netlify…" comment, and its badge script from
+// /.netlify/scripts/), so an HTML file is never byte-for-byte the repo's. HTML is compared with comments and Netlify's
+// scripts taken out and runs of whitespace made one space; everything else exactly.
+const strip = (b) =>
+  b
+    .toString('utf8')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script\b[^>]*\bsrc="\/\.netlify\/[^"]*"[^>]*>\s*<\/script>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+const same = (f, body) => (/\.html?$/.test(f) ? strip(body) === strip(readFileSync(f)) : body.equals(readFileSync(f)));
 
 const get = async (path) => {
   const res = await fetch(`${site}/${path}${path.includes('?') ? '&' : '?'}${bust}`, {
@@ -57,7 +69,7 @@ if (changed.length) {
     for (const f of changed) {
       try {
         const { status, body } = await get(f);
-        if (status !== 200 || !body.equals(readFileSync(f))) pending.push(`${f} (${status})`);
+        if (status !== 200 || !same(f, body)) pending.push(`${f} (${status})`);
       } catch (e) {
         pending.push(`${f} (${e.message})`);
       }
