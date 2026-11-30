@@ -460,17 +460,15 @@ views.addEventListener('click', (e) => {
 });
 
 /* the pointer is a round lens. What passes under it is magnified, and bends at the rim like the edge of a glass.
-   When the pointer rests, the picture inside wobbles like a tube losing hold, with a little static in it. Any input
+   When the pointer rests, the picture inside wobbles like a tube losing hold. Any input
    counts as activity: moving, scrolling, dragging, typing. Pause stops the wobble. The lens is drawn into the tube's
-   own filter (#bulge, warp-map), so it needs the bend; where that's off (Safari) the ring still shows, without the zoom. */
+   own filter (#bulge, warp-map): no ring, no shine, just the magnification. Where the bend is off (Safari) a thin ring
+   stands in for it, so the pointer can still be found. */
 let PAUSED = false;
 {
   const lens = $('lens'),
-    cv = $('static'),
-    g = cv.getContext('2d'),
-    img = g.createImageData(cv.width, cv.height),
     root = document.documentElement;
-  const R = 34, // the ring's radius, in px
+  const R = 24, // the lens's radius, in px
     ZOOM = 1.8, // how much bigger things are in the middle
     SC = 34, // the displacement map's range, in px (the lens plus the wobble fit inside it)
     D = R * 2;
@@ -541,14 +539,6 @@ let PAUSED = false;
   const wobble = () => {
     if (!on) return;
     if (WARP) map.setAttribute('href', frames[1 + (fi = (fi + 1) % 6)]);
-    const d = img.data;
-    for (let i = 0; i < d.length; i += 4) {
-      const v = Math.random() < 0.55 ? 0 : 160 + Math.random() * 95;
-      d[i] = d[i + 1] = v;
-      d[i + 2] = Math.min(255, v + 30);
-      d[i + 3] = 255;
-    }
-    g.putImageData(img, 0, 0);
     setTimeout(() => requestAnimationFrame(wobble), 60);
   };
   const rest = () => {
@@ -1147,13 +1137,14 @@ addEventListener('pointermove', (e) => {
   hov?.classList.remove('hov');
   want?.classList.add('hov');
   hov = want;
-  $('lens').classList.toggle('on', !!want);
+  $('lens').classList.toggle('on', !!want); // marks the label only: the lens itself is just the magnification
 });
 
 function bulge() {
   const ok = !/^((?!chrome|android).)*safari/i.test(navigator.userAgent) && CSS.supports('filter', 'url(#bulge)');
   const pic = $('picture');
   if (!ok) return;
+  document.documentElement.classList.add('bent'); // the lens can magnify, so it needs no ring
   const m = $('bulge-map'),
     c = document.createElement('canvas'),
     g = c.getContext('2d');
