@@ -29,11 +29,26 @@ try {
   changed = execFileSync('git', ['diff', '--name-only', '--diff-filter=AM', 'HEAD~1', 'HEAD'], { encoding: 'utf8' })
     .split('\n')
     .filter(Boolean)
-    .filter((f) => !NOT_SERVED.test(f) && existsSync(f) && f !== 'index.html');
+    .filter((f) => !NOT_SERVED.test(f) && existsSync(f));
 } catch {
   /* first commit or shallow history: fall back to the always-load checks */
 }
 changed = changed.slice(0, 6);
+
+// Netlify changes the HTML it serves: it adds a "hosted on Netlify" comment and its badge script (/.netlify/scripts/),
+// and its pretty URLs rewrite links (href="/synth.html" becomes href='/synth'). So an HTML file is compared after the
+// same clean-up on both sides: comments and Netlify's scripts out, one kind of quote, links without .html / index.html,
+// runs of whitespace as one space. Every other file is compared byte for byte.
+const strip = (b) =>
+  b
+    .toString('utf8')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<script\b[^>]*\bsrc=["']\/\.netlify\/[^"']*["'][^>]*>\s*<\/script>/g, '')
+    .replace(/'/g, '"')
+    .replace(/((?:href|src)=")([^"#?]*?)(?:index)?\.html(?=[#?"])/g, '$1$2')
+    .replace(/\s+/g, ' ')
+    .trim();
+const same = (f, body) => (/\.html?$/.test(f) ? strip(body) === strip(readFileSync(f)) : body.equals(readFileSync(f)));
 
 const get = async (path) => {
   const res = await fetch(`${site}/${path}${path.includes('?') ? '&' : '?'}${bust}`, {
@@ -57,7 +72,7 @@ if (changed.length) {
     for (const f of changed) {
       try {
         const { status, body } = await get(f);
-        if (status !== 200 || !body.equals(readFileSync(f))) pending.push(`${f} (${status})`);
+        if (status !== 200 || !same(f, body)) pending.push(`${f} (${status})`);
       } catch (e) {
         pending.push(`${f} (${e.message})`);
       }

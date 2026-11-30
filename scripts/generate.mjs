@@ -347,7 +347,7 @@ ${about}
 <ul class="social">${LINKS.map(([l, u]) => `<li><a href="${esc(u)}" rel="me noopener">${esc(l)}</a></li>`).join('')}</ul>
 </section>
 </main>
-<footer><p>© ${esc(P.name)}. All rights reserved. <a href="/">Play the synth</a></p></footer>
+<footer><p>© ${esc(P.name)}. All rights reserved. <a href="/synth.html">Play the synth</a></p></footer>
 </body>
 </html>
 `;
