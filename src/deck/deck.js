@@ -465,15 +465,15 @@ views.addEventListener('click', (e) => {
 /* the pointer is a round lens. What passes under it is magnified, and bends at the rim like the edge of a glass.
    When the pointer rests, the picture inside wobbles like a tube losing hold. Any input
    counts as activity: moving, scrolling, dragging, typing. Pause stops the wobble. The lens is drawn into the tube's
-   own filter (#bulge, warp-map): no ring, no shine, just the magnification. Where the bend is off (Safari) a thin ring
-   stands in for it, so the pointer can still be found. */
+   own filter (#bulge, warp-map). The circle is 20px with a thin stroke, so it can always be found; where the bend is
+   off (Safari) the stroke shows without the zoom. */
 let PAUSED = false;
 {
   const lens = $('lens'),
     root = document.documentElement;
-  const R = 18, // the lens's radius, in px
+  const R = 10, // the lens's radius, in px: a 20px circle
     ZOOM = 1.8, // how much bigger things are in the middle
-    SC = 34, // the displacement map's range, in px (the lens plus the wobble fit inside it)
+    SC = 16, // the displacement map's range, in px (the lens plus the wobble fit inside it)
     D = R * 2;
   let idle = 0,
     on = false,
@@ -506,8 +506,8 @@ let PAUSED = false;
             dy = -oy * pull;
             if (f) {
               const fall = (1 - r) ** 1.2;
-              dx += (Math.sin(y * 0.45 + ph) * 0.8 + Math.sin(y * 0.14 - ph * 2) * 0.5) * 6 * fall;
-              dy += Math.sin(r * 8 - ph) * 2.5 * fall;
+              dx += (Math.sin(y * 0.45 + ph) * 0.8 + Math.sin(y * 0.14 - ph * 2) * 0.5) * 2.5 * fall;
+              dy += Math.sin(r * 8 - ph) * 1.2 * fall;
             }
           }
           d[i] = 128 + clamp((dx / SC) * 255, -128, 127);
@@ -1140,7 +1140,7 @@ addEventListener('pointermove', (e) => {
   hov?.classList.remove('hov');
   want?.classList.add('hov');
   hov = want;
-  $('lens').classList.toggle('on', !!want); // marks the label only: the lens itself is just the magnification
+  $('lens').classList.toggle('on', !!want); // the stroke turns yellow over anything clickable
 });
 
 function bulge() {
