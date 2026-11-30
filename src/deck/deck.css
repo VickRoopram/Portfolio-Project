@@ -328,10 +328,10 @@ button {
   position: absolute;
   left: 0;
   right: 0;
-  top: 16%;
-  bottom: 19%;
-  perspective: 1400px;
-  perspective-origin: 50% 46%;
+  top: 13%;
+  bottom: 16%;
+  perspective: 1050px;
+  perspective-origin: 50% 38%;
 }
 .tape {
   position: absolute;
@@ -349,8 +349,67 @@ button {
   position: absolute;
   inset: 0;
   display: block;
-  transform: translateZ(1px);
-  box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.85);
+  transform: translateZ(0.5px);
+}
+/* the box's other faces: back, sides (the spines), top and bottom, a fifth as deep as the tape is wide (--d) */
+.tf {
+  position: absolute;
+  display: block;
+  background: linear-gradient(90deg, #17181c, #2c2e35 45%, #1a1b20);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  filter: brightness(calc(0.55 + var(--dim, 1) * 0.45));
+}
+.tf.bk {
+  inset: 0;
+  transform: translateZ(calc(var(--d) * -1));
+  box-shadow: 0 34px 70px -12px rgba(0, 0, 0, 0.9);
+}
+.tf.l,
+.tf.r {
+  top: 0;
+  bottom: 0;
+  width: var(--d);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.tf.l {
+  left: 0;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+}
+.tf.r {
+  right: 0;
+  transform-origin: right center;
+  transform: rotateY(-90deg);
+}
+.tf.t,
+.tf.b {
+  left: 0;
+  right: 0;
+  height: var(--d);
+  background: linear-gradient(180deg, #3a3d45, #1d1f24);
+}
+.tf.t {
+  top: 0;
+  transform-origin: center top;
+  transform: rotateX(-90deg);
+}
+.tf.b {
+  bottom: 0;
+  transform-origin: center bottom;
+  transform: rotateX(90deg);
+}
+.tf b {
+  /* the spine's label, reading top to bottom */
+  writing-mode: vertical-rl;
+  font: 500 clamp(9px, calc(var(--d) * 0.26), 13px) / 1 var(--mono);
+  letter-spacing: 0.04em;
+  color: rgba(236, 233, 225, 0.55);
+  white-space: nowrap;
+}
+.tf.l b {
+  transform: rotate(180deg);
 }
 .sleeve img {
   display: block;
@@ -364,19 +423,19 @@ button {
   left: 8%;
   width: 84%;
   top: 0;
-  transform: translateY(calc(-26% - 16% * var(--up, 0)));
+  transform: translateZ(calc(var(--d) * -0.5)) translateY(calc(-26% - 16% * var(--up, 0)));
   opacity: var(--up, 0);
   transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .tape.mid.hov .shell {
-  transform: translateY(-58%);
+  transform: translateZ(calc(var(--d) * -0.5)) translateY(-58%);
 }
 .tape.out .shell {
-  transform: translateY(-160%);
+  transform: translateZ(calc(var(--d) * -0.5)) translateY(-160%);
   transition-duration: 0.42s;
 }
 .tape.out .sleeve {
-  transform: translateZ(1px) translateY(4%);
+  transform: translateZ(0.5px) translateY(4%);
   transition: transform 0.42s cubic-bezier(0.5, 0, 0.75, 0);
 }
 .capt {
@@ -397,24 +456,78 @@ button {
   color: #fff;
   margin: 8px 0 !important;
 }
-.cur {
-  position: absolute;
+/* the pointer: a round lens (deck.js magnifies what's inside it through the tube's filter) */
+@media (pointer: fine) {
+  html:not(.touch),
+  html:not(.touch) * {
+    cursor: none !important;
+  }
+  html:not(.touch) input,
+  html:not(.touch) textarea {
+    cursor: text !important;
+  }
+}
+.lens {
+  position: fixed;
   left: 0;
   top: 0;
-  z-index: 40;
+  z-index: 300;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
   pointer-events: none;
-  color: #fff;
   opacity: 0;
-  transition: opacity 0.2s;
+  border: 1.5px solid rgba(246, 245, 238, 0.85);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.25),
+    inset 0 0 18px rgba(255, 255, 255, 0.06);
+  transition:
+    opacity 0.2s,
+    border-color 0.15s steps(2);
 }
-.moved .cur {
+.lens::after {
+  /* the glass: a small highlight top left */
+  content: '';
+  position: absolute;
+  left: 18%;
+  top: 14%;
+  width: 22%;
+  height: 12%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  transform: rotate(-30deg);
+}
+.moved .lens {
   opacity: 1;
 }
-.touch .cur {
+.lens.on {
+  border-color: var(--acc);
+  border-width: 2px;
+}
+.touch .lens {
   display: none;
 }
-.picture:has(.hud .hov) .cur {
+.lens span {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  color: #fff;
   opacity: 0;
+}
+.moved[data-route='home'] .lens span {
+  opacity: 1;
+}
+@media (min-aspect-ratio: 1/1) and (min-width: 761px) {
+  .moved[data-route='work'] .lens:not(.on) span {
+    opacity: 1;
+  }
+}
+html:has(.hud .hov) .lens span,
+.dragging .lens span {
+  opacity: 0 !important;
 }
 
 /* WORK: a project page */
@@ -522,6 +635,94 @@ button {
 .next.hov .serif {
   color: #fff;
   font-style: italic;
+}
+
+/* on a wide screen a project reads sideways: a brief look first (meta, heading, intro, cover), then a panel per point */
+@media (min-aspect-ratio: 1/1) and (min-width: 761px) {
+  [data-route='work'] .views {
+    overflow: auto hidden;
+    -webkit-mask: linear-gradient(90deg, transparent 1%, #000 8%, #000 92%, transparent 99%);
+    mask: linear-gradient(90deg, transparent 1%, #000 8%, #000 92%, transparent 99%);
+  }
+  .work {
+    display: flex;
+    align-items: stretch;
+    gap: clamp(80px, 10vw, 180px);
+    width: max-content;
+    height: 100%;
+    min-height: 0;
+    padding: clamp(92px, 15vh, 150px) clamp(90px, 11vw, 200px);
+  }
+  .work .p {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: clamp(30px, 3.6vw, 60px);
+    height: 100%;
+    margin: 0;
+  }
+  .work .txt {
+    flex: none;
+    width: clamp(240px, 24vw, 400px);
+  }
+  .work .intro .txt {
+    width: clamp(320px, 33vw, 560px);
+  }
+  .work .meta {
+    grid-template-columns: repeat(3, max-content);
+    gap: 18px clamp(24px, 3vw, 48px);
+    margin-bottom: clamp(24px, 5vh, 56px);
+  }
+  .work h1 {
+    font-size: clamp(30px, 3.3vw, 58px);
+  }
+  .work .lede {
+    margin-bottom: 18px;
+  }
+  .work .live {
+    margin: 0;
+  }
+  .work .m,
+  .work .m.hero {
+    flex: none;
+    height: 100%;
+    margin: 0;
+  }
+  .work .m img,
+  .work .m video,
+  .work .m.hero img {
+    width: auto;
+    height: 100%;
+    max-width: 72vw;
+    max-height: none;
+    object-fit: cover;
+  }
+  .work .sec .txt h2 {
+    font-size: clamp(30px, 3.2vw, 54px);
+  }
+  .work .grid {
+    flex: none;
+    margin: 0;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(170px, 15vw, 230px);
+    align-content: center;
+    max-height: 100%;
+  }
+  .work .ill {
+    width: min(100%, 170px);
+  }
+  .work .next {
+    align-self: center;
+    height: auto;
+    display: block;
+    width: clamp(320px, 42vw, 680px);
+    margin: 0;
+  }
+  .dragging .views {
+    user-select: none;
+    -webkit-user-select: none;
+  }
 }
 
 /* PROFILE and NEWS WATCH: rows rolling over a drum */
@@ -666,9 +867,9 @@ button {
 
 /* ── the VCR's blue screen: the loader, and the glitch between every page and project ── */
 .vcr {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 60; /* over everything on the tube: read-outs, filter, pointer */
+  z-index: 200; /* over the whole set: the tube, the bezel and the glass. Only the pointer sits above it */
   display: none;
   pointer-events: none;
   color: #fff;
@@ -889,41 +1090,32 @@ button {
   background: var(--acc);
 }
 
-/* ── the pointer at rest: a patch of static, and the hint glitching ── */
-.cur canvas {
+/* ── the pointer at rest: static in the lens, and the hint glitching ── */
+.lens canvas {
   position: absolute;
-  left: -44px;
-  top: -30px;
-  width: 60px;
-  height: 34px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
   opacity: 0;
   image-rendering: pixelated;
   mix-blend-mode: screen;
-  filter: blur(0.3px) contrast(1.2);
-  border-radius: 40%;
-  -webkit-mask: radial-gradient(closest-side, #000 55%, transparent);
-  mask: radial-gradient(closest-side, #000 55%, transparent);
   transition: opacity 0.2s;
 }
-.idle .cur {
+.idle .lens {
   opacity: 1 !important;
-}
-.idle .cur canvas {
-  opacity: 0.35;
   animation: wobble 0.3s steps(3) infinite;
 }
-.idle .cur span {
+.idle .lens canvas {
+  opacity: 0.22;
+}
+.idle .lens span {
   animation: glitch 0.4s steps(4) infinite;
-}
-.cur span {
-  opacity: 0;
-}
-.moved[data-route='home'] .cur span {
-  opacity: 1;
 }
 @keyframes wobble {
   50% {
-    transform: translateX(3px) scaleY(0.86) skewX(8deg);
+    translate: 2px 0;
+    scale: 1 0.94;
   }
 }
 @keyframes glitch {
@@ -1041,8 +1233,8 @@ button {
   }
   .vcr.in,
   .vcr.out,
-  .idle .cur span,
-  .idle .cur canvas {
+  .idle .lens,
+  .idle .lens span {
     animation: none;
   }
 }
@@ -1100,7 +1292,8 @@ button {
 .paused .picture,
 .paused .dot,
 .paused .tape.mid .shell,
-.paused .shell {
+.paused .shell,
+.paused .lens {
   animation: none !important;
 }
 #pause i {

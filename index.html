@@ -173,24 +173,26 @@
               <a class="hl em" href="/contact" data-nav="contact">Email</a>
             </div>
           </footer>
-
-          <!-- the VCR's blue screen: the loader, and the glitch between every page and project -->
-          <div class="vcr show snow" id="vcr" aria-hidden="true">
-            <canvas class="snow-c" id="snow" width="200" height="120"></canvas>
-            <div class="blue"></div>
-            <p class="osd tl" id="osd">&#9654; Play</p>
-            <p class="osd tr">SP</p>
-            <div class="vcr-foot">
-              <div class="boot-row"><span>Loading</span><span id="boot-n">0</span></div>
-              <div class="boot-ticks" id="boot-ticks"></div>
-            </div>
-          </div>
-          <div class="cur" id="cur" aria-hidden="true">
-            <canvas id="static" width="60" height="34"></canvas><span>[Scroll/Drag]</span>
-          </div>
         </div>
       </div>
       <div class="glass" aria-hidden="true"></div>
+    </div>
+
+    <!-- the VCR's blue screen: the loader, and the glitch between every page and project. It sits outside the tube, so it fills the
+         whole window and isn't bent by the glass -->
+    <div class="vcr show snow" id="vcr" aria-hidden="true">
+      <canvas class="snow-c" id="snow" width="200" height="120"></canvas>
+      <div class="blue"></div>
+      <p class="osd tl" id="osd">&#9654; Play</p>
+      <p class="osd tr">SP</p>
+      <div class="vcr-foot">
+        <div class="boot-row"><span>Loading</span><span id="boot-n">0</span></div>
+        <div class="boot-ticks" id="boot-ticks"></div>
+      </div>
+    </div>
+    <!-- the pointer: a round lens. Inside it the picture is magnified and bends at the rim (deck.js draws the lens into #bulge) -->
+    <div class="lens" id="lens" aria-hidden="true">
+      <canvas id="static" width="40" height="40"></canvas><span>[Scroll/Drag]</span>
     </div>
 
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
@@ -214,9 +216,9 @@
           yChannelSelector="G"
           result="b"
         />
-        <!-- a resting pointer: a small patch of picture warps around it (deck.js moves and animates warp-map) -->
+        <!-- the pointer's lens: the picture under it is magnified, and wobbles when the pointer rests (deck.js moves and animates warp-map) -->
         <feFlood flood-color="rgb(128,128,128)" result="n" />
-        <feImage id="warp-map" x="-999" y="-999" width="180" height="120" preserveAspectRatio="none" result="w" />
+        <feImage id="warp-map" x="-999" y="-999" width="72" height="72" preserveAspectRatio="none" result="w" />
         <feComposite in="w" in2="n" operator="over" result="wm" />
         <feDisplacementMap in="b" in2="wm" id="warp-d" scale="0" xChannelSelector="R" yChannelSelector="G" />
       </filter>
