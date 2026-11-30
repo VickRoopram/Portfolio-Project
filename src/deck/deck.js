@@ -329,9 +329,9 @@ function homeFrame() {
     k = clamp((aspect - 0.55) / (1.6 - 0.55), 0, 1),
     th = Math.min(vh * lerp(0.7, 0.76, k), (vw * lerp(0.7, 0.34, k)) / 0.66),
     tw = th * 0.66,
-    base = lerp(0.62, 1.32, k),
-    step = lerp(0.5, 0.62, k),
-    ang = lerp(68, 36, k);
+    gap = tw * lerp(0.8, 1.1, k), // centre to centre, along the arc
+    turn = lerp(10, 12, k), // degrees of arc from one tape to the next
+    R = gap / ((turn * Math.PI) / 180); // the arc's radius
   rail.style.setProperty('--tw', `${tw}px`);
   rail.style.setProperty('--th', `${th}px`);
   rail.style.setProperty('--d', `${tw * 0.2}px`); // the box is a fifth as deep as it is wide, like a VHS sleeve
@@ -342,6 +342,8 @@ function homeFrame() {
   TILT.y = lerp(TILT.y, still ? 0.2 : TILT.ny, 0.08);
   const leanY = TILT.x * 24,
     leanX = -(5 + 13 * clamp((TILT.y + 1) / 2, 0, 1));
+  /* the row is an arc, like a fan of tapes held in a hand: each one further out turns further (left ones lean left,
+     right ones lean right) and sits lower, and turns away a little in depth */
   /* the filter sits just above the cassette, the caption just under the sleeve */
   const mid = rail.offsetTop + vh / 2,
     f = views.querySelector('.filter'),
@@ -352,15 +354,16 @@ function homeFrame() {
     let o = +el.dataset.n - S.pos;
     if (L > 2) o = o - L * Math.round(o / L); // the row loops
     const a = Math.abs(o),
-      s = Math.sign(o),
       near = Math.min(a, 1),
-      x = s * tw * (near * base + Math.max(0, a - 1) * step),
-      ry = -s * near * ang - s * Math.max(0, a - 1) * 8,
-      z = -near * tw * 0.35 - Math.max(0, a - 1) * tw * 0.4;
+      th0 = (o * turn * Math.PI) / 180,
+      x = R * Math.sin(th0),
+      y = R * (1 - Math.cos(th0)),
+      z = -near * tw * 0.25 - Math.max(0, a - 1) * tw * 0.15,
+      ry = -Math.sign(o) * Math.min(a, 2) * 9;
     const m = 1 - near;
-    el.style.transform = `translate3d(${x}px, 0, ${z}px) rotateY(${ry + leanY * m}deg) rotateX(${lerp(-4, leanX, m)}deg)`;
+    el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateZ(${o * turn}deg) rotateY(${ry + leanY * m}deg) rotateX(${lerp(-4, leanX, m)}deg)`;
     el.style.zIndex = 100 - Math.round(a * 10);
-    el.style.opacity = a > 2.6 ? 0 : 1;
+    el.style.opacity = a > 3.2 ? 0 : 1;
     el.style.setProperty('--dim', (0.25 + 0.75 * (1 - near)).toFixed(3));
     el.style.setProperty('--up', (1 - near).toFixed(3));
     el.classList.toggle('mid', a < 0.5);
@@ -462,15 +465,15 @@ views.addEventListener('click', (e) => {
 /* the pointer is a round lens. What passes under it is magnified, and bends at the rim like the edge of a glass.
    When the pointer rests, the picture inside wobbles like a tube losing hold. Any input
    counts as activity: moving, scrolling, dragging, typing. Pause stops the wobble. The lens is drawn into the tube's
-   own filter (#bulge, warp-map): no ring, no shine, just the magnification. Where the bend is off (Safari) a thin ring
-   stands in for it, so the pointer can still be found. */
+   own filter (#bulge, warp-map). The circle is 20px with a thin stroke, so it can always be found; where the bend is
+   off (Safari) the stroke shows without the zoom. */
 let PAUSED = false;
 {
   const lens = $('lens'),
     root = document.documentElement;
-  const R = 24, // the lens's radius, in px
+  const R = 10, // the lens's radius, in px: a 20px circle
     ZOOM = 1.8, // how much bigger things are in the middle
-    SC = 34, // the displacement map's range, in px (the lens plus the wobble fit inside it)
+    SC = 16, // the displacement map's range, in px (the lens plus the wobble fit inside it)
     D = R * 2;
   let idle = 0,
     on = false,
@@ -503,8 +506,8 @@ let PAUSED = false;
             dy = -oy * pull;
             if (f) {
               const fall = (1 - r) ** 1.2;
-              dx += (Math.sin(y * 0.45 + ph) * 0.8 + Math.sin(y * 0.14 - ph * 2) * 0.5) * 6 * fall;
-              dy += Math.sin(r * 8 - ph) * 2.5 * fall;
+              dx += (Math.sin(y * 0.45 + ph) * 0.8 + Math.sin(y * 0.14 - ph * 2) * 0.5) * 2.5 * fall;
+              dy += Math.sin(r * 8 - ph) * 1.2 * fall;
             }
           }
           d[i] = 128 + clamp((dx / SC) * 255, -128, 127);
@@ -1137,7 +1140,7 @@ addEventListener('pointermove', (e) => {
   hov?.classList.remove('hov');
   want?.classList.add('hov');
   hov = want;
-  $('lens').classList.toggle('on', !!want); // marks the label only: the lens itself is just the magnification
+  $('lens').classList.toggle('on', !!want); // the stroke turns yellow over anything clickable
 });
 
 function bulge() {
