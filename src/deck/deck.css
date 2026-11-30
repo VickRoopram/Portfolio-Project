@@ -472,18 +472,19 @@ button {
   left: 0;
   top: 0;
   z-index: 300;
-  width: 36px;
-  height: 36px;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
+  border: 1.5px solid rgba(246, 245, 238, 0.9);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35); /* keeps the stroke visible on light pictures too */
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.2s;
+  transition:
+    opacity 0.2s,
+    border-color 0.15s steps(2);
 }
-html:not(.bent) .lens {
-  /* no magnification here (Safari), so a thin ring shows where the pointer is */
-  border: 1.5px solid rgba(246, 245, 238, 0.85);
-}
-html:not(.bent) .lens.on {
+.lens.on {
   border-color: var(--acc);
 }
 .moved .lens {
