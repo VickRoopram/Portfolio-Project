@@ -1,5 +1,5 @@
 /**
- * Tape deck: the portfolio on an old screen. The home page is a row of VHS tapes (one per project); a tape opens into its
+ * Version 02, the TV (the tape deck): the portfolio on an old screen. The home page is a row of VHS tapes (one per project); a tape opens into its
  * project page. Profile is a tape you can turn over; Contact is a form, the details and the socials. The synth (synth.html) is the last tape.
  * Content: src/content.js + /admin overrides (core/data.js). Routes: /  /profile  /contact  /work/<tape>  (netlify.toml rewrites).
  */

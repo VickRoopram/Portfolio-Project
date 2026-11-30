@@ -86,9 +86,10 @@ jobs:
 
   # After a push lands on main or version-01, wait for Netlify to publish it and smoke-test the site.
   # Records the deploy in the matching GitHub Environment (Settings → Environments, and the repo home page).
+  # On a release pull request (version-01 → main) it smoke-tests staging instead: what's about to go live.
   deploy:
     name: deploy smoke test
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'version-01')
     needs: checks
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -96,12 +97,13 @@ jobs:
       group: deploy-${{ github.ref }}
       cancel-in-progress: false
     environment:
-      name: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
-      url: ${{ github.ref_name == 'main' && 'https://vick-does-creative.netlify.app' || 'https://version-01--vick-does-creative.netlify.app' }}
+      name: ${{ github.event_name == 'push' && github.ref_name == 'main' && 'production' || 'staging' }}
+      url: ${{ github.event_name == 'push' && github.ref_name == 'main' && 'https://vick-does-creative.netlify.app' || 'https://version-01--vick-does-creative.netlify.app' }}
     steps:
       - name: Check out (this commit and its parent)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 2
           persist-credentials: false
       - name: Set up Node 24
@@ -110,5 +112,5 @@ jobs:
           node-version: 24
       - name: Wait for Netlify, then smoke-test
         env:
-          SITE_URL: ${{ github.ref_name == 'main' && 'https://vick-does-creative.netlify.app' || 'https://version-01--vick-does-creative.netlify.app' }}
+          SITE_URL: ${{ github.event_name == 'push' && github.ref_name == 'main' && 'https://vick-does-creative.netlify.app' || 'https://version-01--vick-does-creative.netlify.app' }}
         run: node scripts/smoke-check.mjs

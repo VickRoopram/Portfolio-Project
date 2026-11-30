@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Post-deploy smoke test, run by .github/workflows/ci.yml after a push to main or version-01.
+// Post-deploy smoke test, run by .github/workflows/ci.yml after a push to main or version-01, and on a release
+// pull request (version-01 → main) against staging, so what's about to go live is checked first.
 // Netlify (not GitHub) does the deploying. This waits until the site at SITE_URL serves the files
 // this commit changed, byte for byte, then checks the pages that must always load.
 //
@@ -87,15 +88,42 @@ if (changed.length) {
 }
 summary.push('', '| | Path | HTTP |', '| --- | --- | --- |');
 
-// Pages that must always load.
+// Pages that must always load. `has` is text the page must contain, so a page that loads but is the wrong one fails.
+// Version 02 (the TV): its page, its code, every address it serves (netlify.toml rewrites them to index.html), and
+// the version-01 synth it keeps at synth.html. Plus the content admin.
+const TV = 'src/deck/deck.js';
+const CHECKS = [
+  ['', ['name="site-version" content="version-02', TV]],
+  [TV, ['function route()']],
+  ['src/deck/art.js', ['export async function sleeve']],
+  ['src/deck/deck.css', ['.vcr']],
+  ['profile', [TV]],
+  ['contact', [TV, 'name="contact"']],
+  ['work/plug-our-potholes', [TV]],
+  ['synth.html', ['name="site-version" content="version-01', 'src/boot.js']],
+  ['src/main.js', []],
+  ['src/styles.css', []],
+  ['admin/', []],
+];
 let bad = 0;
-for (const path of ['', 'src/main.js', 'src/styles.css', 'admin/']) {
-  const { status } = await get(path);
-  console.log(`${status === 200 ? '✓' : '✗'} /${path} → ${status}`);
-  summary.push(`| ${status === 200 ? '✅' : '❌'} | \`/${path}\` | ${status} |`);
-  if (status !== 200) {
+for (const [path, has] of CHECKS) {
+  let status = 0,
+    missing = [];
+  try {
+    const r = await get(path);
+    status = r.status;
+    const text = r.body.toString('utf8');
+    missing = has.filter((h) => !text.includes(h));
+  } catch (e) {
+    missing = [e.message];
+  }
+  const ok = status === 200 && !missing.length;
+  const note = missing.length ? ` (missing: ${missing.map((m) => `\`${m}\``).join(', ')})` : '';
+  console.log(`${ok ? '✓' : '✗'} /${path} → ${status}${note}`);
+  summary.push(`| ${ok ? '✅' : '❌'} | \`/${path}\` | ${status}${note} |`);
+  if (!ok) {
     bad++;
-    console.log(`::error title=Page didn't load::/${path} returned ${status} on ${site}`);
+    console.log(`::error title=Page didn't load right::/${path} returned ${status}${note} on ${site}`);
   }
 }
 writeSummary(bad ? 'failed' : 'passed');
