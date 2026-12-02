@@ -564,22 +564,22 @@
       "file": "src/deck/art.js",
       "layer": "app",
       "about": "Tape art, painted once on a canvas per tape: the VHS sleeve (front), the cassette that peeks out of it, and the back of the Profile tape. Built from each project's own cover image; nothing here is copied from another site.",
-      "exports": ["SERIF", "MONO", "sleeve", "shell", "back"],
-      "lines": 354
+      "exports": ["SERIF", "MONO", "LOOKS", "sleeve", "shell", "back"],
+      "lines": 528
     },
     {
       "file": "src/deck/deck.css",
       "layer": "app",
       "about": "── TAPE DECK ──────────────────────────────────────────────────────────────────────────────────────────────── An old television: a dark bezel, a rounded tube that bulges (deck.js maps the bulge), scan lines, a window's reflection. On it, small mono…",
       "exports": [],
-      "lines": 1218
+      "lines": 1408
     },
     {
       "file": "src/deck/deck.js",
       "layer": "app",
       "about": "Version 02, the TV (the tape deck): the portfolio on an old screen. The home page is a row of VHS tapes (one per project); a tape opens into its project page. Profile is a tape you can turn over; Contact is a form, the details and the socials. The synth…",
       "exports": [],
-      "lines": 1080
+      "lines": 1252
     },
     {
       "file": "src/main.js",
