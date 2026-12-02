@@ -4,7 +4,7 @@
  * Content: src/content.js + /admin overrides (core/data.js). Routes: /  /profile  /contact  /work/<tape>  (netlify.toml rewrites).
  */
 import { CH, LINKS } from '../core/data.js';
-import { sleeve, shell, back } from './art.js';
+import { sleeve, shell, back, LOOKS } from './art.js';
 
 const $ = (id) => document.getElementById(id);
 const EMAIL = 'vickhal10@gmail.com';
@@ -53,6 +53,24 @@ const HEADS = {
   'retro-grade-pixel-art': 'Every pixel placed by hand',
   'vr-17-portfolio-synth': 'My portfolio, as a synth you can play',
 };
+/* the one word on each tape's box. The full name and the summary sit in the details under the tape.
+   A new tape without one here uses an admin "tape" field if it has one, else the first word of its title */
+const NAMES = {
+  'plug-our-potholes': 'Potholes',
+  'fleet-receiving': 'Fleet',
+  'a-journey-with-kal': 'Kal',
+  'a-noobs-guide-to-building-a-pc': 'PC',
+  'imvelo-care': 'iMvelo',
+  'takkie-wash-squeaky-kleen': 'Takkie',
+  'clover-festive-display': 'Clover',
+  'pulse-hybrid-inverter': 'Pulse',
+  'saddler-repositioning': 'Saddler',
+  'retro-grade': 'Retrograde',
+  'jonsson-workwear-siyapusha': 'Siyapusha',
+  'yoh-in-motion': 'Yoh!',
+  'retro-grade-pixel-art': 'Pixels',
+  'vr-17-portfolio-synth': 'Synth',
+};
 /* keep the words short: the first two sentences of a paragraph */
 const brief = (s, n = 2) => (plain(s).match(/[^.!?]+[.!?]+["”’)]*\s*/g) || [plain(s)]).slice(0, n).join('').trim();
 /* ── the tapes: every project with pictures, once each, shelf by shelf; the synth last ── */
@@ -73,6 +91,14 @@ const TAPES = [];
     t.n = n;
     t.slug = slug(t.it.t);
     t.no = pad(n + 1, 3);
+    t.name = plain(
+      t.it.tape ||
+        NAMES[t.slug] ||
+        plain(t.it.t)
+          .replace(/^(a|an|the)\s+/i, '')
+          .split(/\s+/)[0],
+    );
+    t.look = LOOKS[n % LOOKS.length]; // rough and clean take turns along the row
     t.head = HEADS[slug(t.it.t)] || brief(t.it.sum || t.it.k || t.it.t, 1).replace(/[.]$/, '');
     t.cover = t.it.img?.[0]?.s || (t.synth ? 'assets/ui/og-image.jpg' : '');
     t.services = [t.synth ? 'Experimental' : SERVICE[t.k], ...(t.it.k ? plain(t.it.k).split(/\s*·\s*/) : [])].filter(
@@ -280,8 +306,9 @@ function home() {
         n,
       ) => `<a class="tape" href="/work/${t.slug}" draggable="false" data-n="${n}" aria-label="Open ${esc(plain(t.it.t))}, tape ${t.no}">
         <img class="shell" src="${shellURL}" alt="" draggable="false" />
-        <i class="tf bk"></i><i class="tf l"><b>Home Video · ${t.no}</b></i><i class="tf r"><b>Home Video · ${t.no}</b></i><i class="tf t"></i><i class="tf b"></i>
+        <i class="tf bk"></i><i class="tf l"><b>${esc(t.name)} · ${t.no}</b></i><i class="tf r"><b>${esc(t.name)} · ${t.no}</b></i><i class="tf t"></i><i class="tf b"></i>
         <span class="sleeve"><img alt="" draggable="false" data-tape="${t.n}" /></span>
+        <i class="sel" aria-hidden="true"></i>
       </a>`,
     ).join('')}</div>
     <div class="capt" id="cap" aria-live="polite"><p class="c-t"></p><p class="c-s"></p><p class="c-k"></p></div>
@@ -329,8 +356,8 @@ function homeFrame() {
     k = clamp((aspect - 0.55) / (1.6 - 0.55), 0, 1),
     th = Math.min(vh * lerp(0.7, 0.76, k), (vw * lerp(0.7, 0.34, k)) / 0.66),
     tw = th * 0.66,
-    gap = tw * lerp(0.8, 1.1, k), // centre to centre, along the arc
-    turn = lerp(10, 12, k), // degrees of arc from one tape to the next
+    gap = tw * lerp(1.04, 1.36, k), // centre to centre, along the arc: room to breathe between tapes
+    turn = lerp(11, 13, k), // degrees of arc from one tape to the next
     R = gap / ((turn * Math.PI) / 180); // the arc's radius
   rail.style.setProperty('--tw', `${tw}px`);
   rail.style.setProperty('--th', `${th}px`);
@@ -360,11 +387,12 @@ function homeFrame() {
       y = R * (1 - Math.cos(th0)),
       z = -near * tw * 0.25 - Math.max(0, a - 1) * tw * 0.15,
       ry = -Math.sign(o) * Math.min(a, 2) * 9;
-    const m = 1 - near;
-    el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateZ(${o * turn}deg) rotateY(${ry + leanY * m}deg) rotateX(${lerp(-4, leanX, m)}deg)`;
+    const m = 1 - near,
+      sc = lerp(1, 0.84, near); // the tapes either side step back, so the middle one reads as the chosen one
+    el.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateZ(${o * turn}deg) rotateY(${ry + leanY * m}deg) rotateX(${lerp(-4, leanX, m)}deg) scale(${sc})`;
     el.style.zIndex = 100 - Math.round(a * 10);
     el.style.opacity = a > 3.2 ? 0 : 1;
-    el.style.setProperty('--dim', (0.25 + 0.75 * (1 - near)).toFixed(3));
+    el.style.setProperty('--dim', (0.22 + 0.78 * (1 - near)).toFixed(3));
     el.style.setProperty('--up', (1 - near).toFixed(3));
     el.classList.toggle('mid', a < 0.5);
     el.tabIndex = a < 0.5 ? 0 : -1;
@@ -1205,6 +1233,8 @@ async function boot() {
       const s = await sleeve({
         src: t.cover,
         title: plain(t.it.t),
+        name: t.name,
+        look: t.look,
         no: t.it.yr ? String(t.it.yr) : t.no,
         acc: t.it.acc,
         sticker: t.synth ? 'EXPERIMENTAL' : '',

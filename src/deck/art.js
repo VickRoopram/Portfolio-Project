@@ -132,8 +132,238 @@ async function mark(g, x, y, w, acc) {
   g.drawImage(t, x, y);
 }
 
-/* the front of a tape's sleeve */
-export async function sleeve({ src, title, no, acc, sticker, seed, big }) {
+/* the tape's name: one word, the same typeface on every tape (Instrument Serif, capitals), never stretched or squashed.
+   It's as big as it can be up to `max`, and shrinks evenly to fit the width */
+function nameplate(g, text, x, y, w, max, color, align = 'left') {
+  const t = String(text).toUpperCase();
+  g.save();
+  g.font = `400 ${max}px ${SERIF}`;
+  const m = g.measureText(t).width || 1,
+    size = Math.min(max, (max * w) / m);
+  g.font = `400 ${size}px ${SERIF}`;
+  g.fillStyle = color;
+  g.textAlign = align;
+  g.textBaseline = 'alphabetic';
+  g.fillText(t, align === 'center' ? x + w / 2 : x, y);
+  g.restore();
+}
+
+/* a cover cropped into a box, with optional filter and a colour wash in the tape's colour */
+function framed(g, im, x, y, w, h, { filter = 'none', wash = 0, acc, shade = 0 } = {}) {
+  g.save();
+  g.beginPath();
+  g.rect(x, y, w, h);
+  g.clip();
+  g.filter = filter;
+  cover(g, im, x, y, w, h);
+  g.filter = 'none';
+  if (wash) {
+    g.globalCompositeOperation = 'color';
+    g.globalAlpha = wash;
+    g.fillStyle = acc;
+    g.fillRect(x, y, w, h);
+  }
+  if (shade) {
+    g.globalCompositeOperation = 'multiply';
+    g.globalAlpha = 1;
+    const sh = g.createLinearGradient(0, y, 0, y + h);
+    sh.addColorStop(0, `rgba(40,34,30,${shade})`);
+    sh.addColorStop(0.5, '#fff');
+    sh.addColorStop(1, `rgba(30,26,22,${shade})`);
+    g.fillStyle = sh;
+    g.fillRect(x, y, w, h);
+  }
+  g.restore();
+}
+
+/* light grain only, for the clean tapes */
+function grain(g, R, amt = 7) {
+  const id = g.getImageData(0, 0, W, H),
+    d = id.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const v = (R() - 0.5) * amt;
+    d[i] += v;
+    d[i + 1] += v;
+    d[i + 2] += v;
+  }
+  g.putImageData(id, 0, 0);
+}
+
+/* a strip of masking tape */
+function strip(g, x, y, w, h, a, R) {
+  g.save();
+  g.translate(x, y);
+  g.rotate(a);
+  g.fillStyle = 'rgba(226,214,178,.82)';
+  g.beginPath();
+  g.moveTo(-w / 2, -h / 2);
+  for (let i = 0; i <= 6; i++) g.lineTo(-w / 2 + (w * i) / 6, -h / 2 + (R() - 0.5) * 3);
+  for (let i = 0; i <= 5; i++) g.lineTo(w / 2 + (R() - 0.5) * 6, -h / 2 + (h * i) / 5);
+  for (let i = 6; i >= 0; i--) g.lineTo(-w / 2 + (w * i) / 6, h / 2 + (R() - 0.5) * 3);
+  for (let i = 5; i >= 0; i--) g.lineTo(-w / 2 + (R() - 0.5) * 6, -h / 2 + (h * i) / 5);
+  g.fill();
+  g.restore();
+}
+
+function label(g, text, x, y, color, align = 'left', size = 20, weight = 500) {
+  g.save();
+  g.font = `${weight} ${size}px ${MONO}`;
+  g.fillStyle = color;
+  g.textAlign = align;
+  g.textBaseline = 'alphabetic';
+  g.fillText(text, x, y);
+  g.restore();
+}
+
+/* the looks a tape can have. Rough and clean take turns along the row, so no two neighbours look alike.
+   Every look puts the name in the same place on the page's grid: a band near the foot */
+export const LOOKS = ['worn', 'clean', 'rental', 'block', 'taped', 'stripe'];
+
+const PAINT = {
+  /* rough: the original dark card, the cover in a ruled frame, chipped edges */
+  async worn(g, { im, name, no, acc, R }) {
+    g.fillStyle = '#100e0d';
+    g.fillRect(0, 0, W, H);
+    await mark(g, 210, 34, 64, acc);
+    g.fillStyle = acc;
+    g.font = `400 34px ${SERIF}`;
+    g.fillText('Home Video', 282, 62);
+    g.fillRect(40, 88, W - 80, 2);
+    framed(g, im, 62, 120, W - 124, 470, { filter: 'contrast(1.05) saturate(.85)', wash: 0.42, acc, shade: 1 });
+    g.strokeStyle = acc;
+    g.lineWidth = 3;
+    g.strokeRect(48, 106, W - 96, 498);
+    nameplate(g, name, 48, 768, W - 96, 190, acc);
+    badge(g, 40, H - 76, acc);
+    label(g, no, W / 2, H - 50, acc, 'center');
+    await mark(g, W - 140, H - 78, 100, acc);
+    wear(g, R);
+  },
+  /* clean: a cream card, the cover printed edge to edge, black type */
+  async clean(g, { im, name, no, acc, R }) {
+    g.fillStyle = '#efe9dc';
+    g.fillRect(0, 0, W, H);
+    framed(g, im, 0, 0, W, 560, { filter: 'contrast(1.04)' });
+    g.fillStyle = acc;
+    g.fillRect(40, 596, 34, 10);
+    label(g, 'HOME VIDEO', 86, 607, '#151311', 'left', 18, 600);
+    label(g, no, W - 40, 607, '#151311', 'right', 18);
+    nameplate(g, name, 40, 768, W - 80, 190, '#151311');
+    g.fillStyle = '#151311';
+    g.fillRect(40, H - 92, W - 80, 2);
+    label(g, 'VHS · PAL · HI-FI STEREO', 40, H - 50, '#151311', 'left', 16);
+    await mark(g, W - 140, H - 76, 100, '#151311');
+    grain(g, R, 6);
+  },
+  /* rough: a rental-shop box, faded, with a sticker and old tape marks */
+  async rental(g, { im, name, no, acc, R }) {
+    g.fillStyle = '#d9d2c3';
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = '#16130f';
+    g.fillRect(0, 0, W, 96);
+    label(g, 'HOME VIDEO', 40, 60, '#efe9dc', 'left', 24, 600);
+    label(g, no, W - 40, 60, acc, 'right', 22, 600);
+    framed(g, im, 40, 120, W - 80, 470, { filter: 'grayscale(1) contrast(1.35) brightness(.95)', wash: 0.55, acc });
+    g.fillStyle = acc;
+    g.fillRect(40, 590, W - 80, 14);
+    nameplate(g, name, 40, 768, W - 80, 190, '#16130f');
+    label(g, 'VHS', 40, H - 46, '#16130f', 'left', 26, 600);
+    await mark(g, W - 140, H - 78, 100, '#16130f');
+    // the shop's sticker
+    g.save();
+    g.translate(150, 170);
+    g.rotate(-0.22);
+    g.fillStyle = '#e8562a';
+    g.beginPath();
+    g.ellipse(0, 0, 92, 54, 0, 0, 7);
+    g.fill();
+    g.fillStyle = '#fff6e6';
+    g.font = `700 20px ${MONO}`;
+    g.textAlign = 'center';
+    g.fillText('BE KIND', 0, -4);
+    g.fillText('REWIND', 0, 20);
+    g.restore();
+    // old tape marks and a fade
+    g.fillStyle = 'rgba(190,170,120,.35)';
+    g.fillRect(W - 150, -6, 130, 40);
+    g.fillRect(-10, H - 230, 60, 120);
+    g.fillStyle = 'rgba(255,248,230,.12)';
+    g.fillRect(0, 0, W, H);
+    wear(g, R);
+  },
+  /* clean: the whole box in the tape's colour, the cover in a round-cornered window */
+  async block(g, { im, name, no, acc, R }) {
+    g.fillStyle = acc;
+    g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(0,0,0,.08)';
+    g.fillRect(0, 0, W, H);
+    label(g, 'HOME VIDEO', 40, 64, '#111', 'left', 18, 600);
+    label(g, no, W - 40, 64, '#111', 'right', 18);
+    g.save();
+    g.beginPath();
+    g.roundRect(40, 92, W - 80, 500, 26);
+    g.clip();
+    cover(g, im, 40, 92, W - 80, 500);
+    g.restore();
+    nameplate(g, name, 40, 768, W - 80, 190, '#111');
+    g.strokeStyle = '#111';
+    g.lineWidth = 2;
+    g.strokeRect(18, 18, W - 36, H - 36);
+    label(g, 'VHS · PAL', 40, H - 50, '#111', 'left', 16);
+    await mark(g, W - 140, H - 76, 100, '#111');
+    grain(g, R, 5);
+  },
+  /* rough: the cover printed over the whole box, a paper label taped across it */
+  async taped(g, { im, name, no, acc, R }) {
+    g.fillStyle = '#0d0c0b';
+    g.fillRect(0, 0, W, H);
+    g.save();
+    g.filter = 'contrast(1.2) saturate(.7) brightness(.62)';
+    cover(g, im, 0, 0, W, H);
+    g.restore();
+    // halftone dots, as if printed cheaply
+    g.fillStyle = 'rgba(0,0,0,.28)';
+    for (let y = 0; y < H; y += 9) for (let x = (y / 9) % 2 ? 4 : 0; x < W; x += 9) g.fillRect(x, y, 3, 3);
+    label(g, 'HOME VIDEO', 40, 64, '#efe9dc', 'left', 20, 600);
+    label(g, no, W - 40, 64, acc, 'right', 20, 600);
+    // the label
+    g.save();
+    g.translate(W / 2, 700);
+    g.rotate(-0.035);
+    g.fillStyle = '#ece5d3';
+    g.fillRect(-262, -110, 524, 170);
+    g.fillStyle = acc;
+    g.fillRect(-262, 46, 524, 14);
+    nameplate(g, name, -238, 22, 476, 150, '#16130f');
+    g.restore();
+    strip(g, 70, 600, 120, 34, -0.6, R);
+    strip(g, W - 70, 780, 120, 34, -0.5, R);
+    badge(g, 40, H - 76, '#efe9dc');
+    await mark(g, W - 140, H - 78, 100, '#efe9dc');
+    wear(g, R);
+  },
+  /* clean: a dark box with stripes in the tape's colour, the cover in a square */
+  async stripe(g, { im, name, no, acc, R }) {
+    g.fillStyle = '#0f1115';
+    g.fillRect(0, 0, W, H);
+    label(g, 'HOME VIDEO', 40, 64, '#f2efe8', 'left', 18, 600);
+    label(g, no, W - 40, 64, '#f2efe8', 'right', 18);
+    framed(g, im, 40, 92, W - 80, 480, { filter: 'contrast(1.05)' });
+    [0.95, 0.7, 0.45].forEach((a, i) => {
+      g.globalAlpha = a;
+      g.fillStyle = acc;
+      g.fillRect(0, 594 + i * 16, W, 9);
+    });
+    g.globalAlpha = 1;
+    nameplate(g, name, 40, 790, W - 80, 170, '#f2efe8');
+    label(g, 'VHS · PAL · HI-FI STEREO', 40, H - 46, 'rgba(242,239,232,.7)', 'left', 15);
+    await mark(g, W - 140, H - 74, 100, acc);
+    grain(g, R, 6);
+  },
+};
+
+/* the front of a tape's sleeve. `name` is the one word on the box; `look` is one of LOOKS */
+export async function sleeve({ src, title, name, no, acc, sticker, seed, big, look = 'worn' }) {
   const c = document.createElement('canvas');
   c.width = W;
   c.height = H;
@@ -141,19 +371,17 @@ export async function sleeve({ src, title, no, acc, sticker, seed, big }) {
     R = rng(seed || title),
     im = await img(src);
   acc = acc || accentOf(im);
-  g.fillStyle = '#100e0d';
-  g.fillRect(0, 0, W, H);
-
-  // header: the logo and the label line
-  await mark(g, 210, 34, 64, acc);
-  g.fillStyle = acc;
-  g.font = `400 34px ${SERIF}`;
-  g.textAlign = 'left';
-  g.fillText('Home Video', 282, 62);
-  g.fillRect(40, 88, W - 80, 2);
 
   if (big) {
     // a portrait tape (Profile): the photo fills the sleeve, a big name sits across it
+    g.fillStyle = '#100e0d';
+    g.fillRect(0, 0, W, H);
+    await mark(g, 210, 34, 64, acc);
+    g.fillStyle = acc;
+    g.font = `400 34px ${SERIF}`;
+    g.textAlign = 'left';
+    g.fillText('Home Video', 282, 62);
+    g.fillRect(40, 88, W - 80, 2);
     g.save();
     g.filter = 'grayscale(1) contrast(1.15) brightness(.82)';
     cover(g, im, 40, 98, W - 80, H - 200);
@@ -162,64 +390,11 @@ export async function sleeve({ src, title, no, acc, sticker, seed, big }) {
     g.globalAlpha = 0.9;
     fit(g, big, 52, 420, W - 104, 300);
     g.globalAlpha = 1;
-  } else {
-    // a project tape: the cover in a ruled frame, tinted to the tape's colour, then the title
-    const fx = 62,
-      fy = 120,
-      fw = W - 124,
-      fh = 430;
-    g.save();
-    g.beginPath();
-    g.rect(fx, fy, fw, fh);
-    g.clip();
-    g.filter = 'contrast(1.05) saturate(.85)';
-    cover(g, im, fx, fy, fw, fh);
-    g.filter = 'none';
-    g.globalCompositeOperation = 'color';
-    g.globalAlpha = 0.42;
-    g.fillStyle = acc;
-    g.fillRect(fx, fy, fw, fh);
-    g.globalCompositeOperation = 'multiply';
-    g.globalAlpha = 1;
-    const sh = g.createLinearGradient(0, fy, 0, fy + fh);
-    sh.addColorStop(0, 'rgba(60,50,45,1)');
-    sh.addColorStop(0.5, '#fff');
-    sh.addColorStop(1, 'rgba(40,34,30,1)');
-    g.fillStyle = sh;
-    g.fillRect(fx, fy, fw, fh);
-    g.restore();
-    g.strokeStyle = acc;
-    g.lineWidth = 3;
-    g.strokeRect(fx - 14, fy - 14, fw + 28, fh + 28);
-
-    // title: up to three lines, filled, with the last line in outline
-    const words = String(title).toUpperCase().replace(/[“”"]/g, '').split(/\s+/);
-    const lines = [];
-    for (const w of words) {
-      const last = lines[lines.length - 1];
-      if (last && (last + ' ' + w).length <= 11) lines[lines.length - 1] = last + ' ' + w;
-      else lines.push(w);
-    }
-    while (lines.length > 3) lines.splice(lines.length - 2, 2, lines[lines.length - 2] + ' ' + lines[lines.length - 1]);
-    const lh = lines.length === 1 ? 150 : lines.length === 2 ? 116 : 84,
-      top = 600 + (lines.length === 1 ? 150 : lines.length === 2 ? 106 : 74);
-    g.fillStyle = acc;
-    g.strokeStyle = acc;
-    g.lineWidth = 2.2;
-    lines.forEach((l, n) => {
-      const outline = n === lines.length - 1 && lines.length > 1;
-      fit(g, l, 48, top + n * lh * 0.94, W - 96, lh * 1.08, outline ? 'stroke' : 'fill');
-    });
-  }
-
-  // foot: format badge, tape number, logo mark
-  badge(g, 40, H - 76, acc);
-  g.fillStyle = acc;
-  g.font = `500 20px ${MONO}`;
-  g.textAlign = 'center';
-  g.fillText(no, W / 2, H - 50);
-  g.textAlign = 'left';
-  await mark(g, W - 140, H - 78, 100, acc);
+    badge(g, 40, H - 76, acc);
+    label(g, no, W / 2, H - 50, acc, 'center');
+    await mark(g, W - 140, H - 78, 100, acc);
+    wear(g, R);
+  } else await (PAINT[look] || PAINT.worn)(g, { im, name: name || String(title).split(/\s+/)[0], no, acc, R });
 
   if (sticker) {
     g.save();
@@ -234,7 +409,6 @@ export async function sleeve({ src, title, no, acc, sticker, seed, big }) {
     g.fillText(sticker, 10, 2);
     g.restore();
   }
-  wear(g, R);
   return { url: c.toDataURL('image/jpeg', 0.86), acc };
 }
 

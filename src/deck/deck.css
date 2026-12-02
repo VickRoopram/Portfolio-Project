@@ -415,8 +415,42 @@ button {
   display: block;
   width: 100%;
   height: 100%;
-  filter: brightness(var(--dim, 1)) blur(calc((1 - var(--up, 1)) * 1.2px));
+  /* the tapes either side go grey and dark, so only the chosen one is in colour */
+  filter: brightness(var(--dim, 1)) grayscale(calc((1 - var(--up, 1)) * 0.85)) blur(calc((1 - var(--up, 1)) * 1.2px));
   background: #111;
+  transition: filter 0.2s;
+}
+/* a side tape under the pointer wakes up a little: you can tell it's clickable */
+.tape.hov:not(.mid) .sleeve img {
+  filter: brightness(0.72) grayscale(0.25) blur(0.4px);
+}
+/* the chosen tape is framed in yellow corner brackets, the same [ ] the filter uses for the chosen filter */
+.sel {
+  --c: var(--acc);
+  --l: clamp(16px, calc(var(--tw) * 0.09), 28px);
+  position: absolute;
+  inset: calc(var(--tw) * -0.05);
+  display: block;
+  pointer-events: none;
+  transform: translateZ(1px);
+  opacity: calc(var(--up, 0) * var(--up, 0));
+  background:
+    linear-gradient(var(--c), var(--c)) left top / var(--l) 2px,
+    linear-gradient(var(--c), var(--c)) left top / 2px var(--l),
+    linear-gradient(var(--c), var(--c)) right top / var(--l) 2px,
+    linear-gradient(var(--c), var(--c)) right top / 2px var(--l),
+    linear-gradient(var(--c), var(--c)) left bottom / var(--l) 2px,
+    linear-gradient(var(--c), var(--c)) left bottom / 2px var(--l),
+    linear-gradient(var(--c), var(--c)) right bottom / var(--l) 2px,
+    linear-gradient(var(--c), var(--c)) right bottom / 2px var(--l);
+  background-repeat: no-repeat;
+}
+.tape.hov:not(.mid) .sel {
+  opacity: 0.4;
+}
+.tape.out .sel {
+  opacity: 0;
+  transition: opacity 0.2s;
 }
 .shell {
   position: absolute;
