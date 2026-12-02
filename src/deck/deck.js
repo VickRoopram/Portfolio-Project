@@ -91,7 +91,13 @@ const TAPES = [];
     t.n = n;
     t.slug = slug(t.it.t);
     t.no = pad(n + 1, 3);
-    t.name = plain(t.it.tape || NAMES[t.slug] || plain(t.it.t).replace(/^(a|an|the)\s+/i, '').split(/\s+/)[0]);
+    t.name = plain(
+      t.it.tape ||
+        NAMES[t.slug] ||
+        plain(t.it.t)
+          .replace(/^(a|an|the)\s+/i, '')
+          .split(/\s+/)[0],
+    );
     t.look = LOOKS[n % LOOKS.length]; // rough and clean take turns along the row
     t.head = HEADS[slug(t.it.t)] || brief(t.it.sum || t.it.k || t.it.t, 1).replace(/[.]$/, '');
     t.cover = t.it.img?.[0]?.s || (t.synth ? 'assets/ui/og-image.jpg' : '');
