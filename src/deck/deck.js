@@ -59,7 +59,7 @@ const NAMES = {
   'plug-our-potholes': 'Potholes',
   'fleet-receiving': 'Fleet',
   'a-journey-with-kal': 'Kal',
-  'a-noobs-guide-to-building-a-pc': 'Noob',
+  'a-noobs-guide-to-building-a-pc': 'PC',
   'imvelo-care': 'iMvelo',
   'takkie-wash-squeaky-kleen': 'Takkie',
   'clover-festive-display': 'Clover',
