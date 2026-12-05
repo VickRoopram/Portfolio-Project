@@ -24,12 +24,35 @@
   [headers.values]
     X-Robots-Tag = "noindex"
 
-# Every page: basic hardening that doesn't change how anything works.
+# Every page: security headers (docs/SECURITY.md explains each one).
+# Content-Security-Policy: scripts only from this site and jsDelivr (three.js for the synth), plus the synth's inline scripts by hash
+# (keep them in step with: node scripts/csp.mjs). Netlify joins the lines below into one header value. No other site can frame the pages, and forms only post back to this site.
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+    Strict-Transport-Security = "max-age=31536000"
+    X-Frame-Options = "DENY"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+    Content-Security-Policy = """
+      default-src 'self';
+      script-src 'self' https://cdn.jsdelivr.net 'sha256-/W8u8iGy705NWUbims6GdnH9eS7ObXGttfjE+DnYUhQ=' 'sha256-D44EIvXK7bB6JBcIWBzBJm20ZVv3W5F/ofiRWrzeWYw=' 'sha256-kBwyqXUsJYyXFwu6xmpe/VHoAO33qbXtg+iFd3O56v4=';
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+      font-src 'self' https://fonts.gstatic.com data:;
+      img-src 'self' data: blob: https:;
+      media-src 'self' blob: https:;
+      connect-src 'self';
+      frame-src 'self';
+      worker-src 'self' blob:;
+      object-src 'none';
+      base-uri 'self';
+      form-action 'self';
+      frame-ancestors 'none';
+      upgrade-insecure-requests"""
+    # A request to reserve text and data mining rights (W3C TDMRep), alongside the AI-training opt-outs in robots.txt.
+    tdm-reservation = "1"
 
 # The tape deck (index.html) is one page: its addresses all load it, and src/deck/deck.js shows the right view.
 [[redirects]]

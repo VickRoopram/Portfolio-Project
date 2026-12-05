@@ -4,6 +4,7 @@
  *   Groups the synth no longer shows stay in the stored document untouched.
  */
 import { esc } from './app.js';
+import { messages, visits } from './insights.js';
 
 const MANAGED = ['gd', 'ux', 'mo', 'tl', 'xp', 'ab', 'cv'];
 const PREVIEW = /^(localhost|127\.0\.0\.1)$/.test(location.hostname)
@@ -196,6 +197,9 @@ export async function siteStore({ api, signOut, defaults, noCV, stale }) {
       { label: 'Live site', href: LIVE, icon: 'globe' },
     ],
     account: [
+      { label: 'Messages', icon: 'edit', run: (ui) => messages(ui, api) },
+      { label: 'Visits', icon: 'globe', run: (ui) => visits(ui, api) },
+      '-',
       { label: 'Version history', icon: 'undo', run: history },
       { label: 'Change password', icon: 'edit', run: changePassword },
       '-',
