@@ -1,4 +1,19 @@
-# Vick Does Creative: everyone is welcome to read the portfolio, including search engines and AI assistants.
+# Vick Does Creative · © Vickhal Roopram. All rights reserved.
+# Everyone is welcome to read the portfolio: people, search engines, and AI assistants answering someone's question about Vick.
+# Not welcome: collecting this site to train AI models. Each company below names the crawler (or token) that controls training.
+# docs/SECURITY.md lists the source for each name.
+
+# AI training: no
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Bytespider
+Disallow: /
+
+# Everyone else, including search (Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot) and assistants fetching a page for a person
 User-agent: *
 Allow: /
 Disallow: /admin/
