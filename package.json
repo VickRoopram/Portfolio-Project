@@ -5,7 +5,8 @@
   "description": "Vick Does Creative: a portfolio played as a 3D synthesizer. Static site; the only dependencies are for the content-admin functions on Netlify.",
   "scripts": {
     "dev": "netlify dev --port 8888",
-    "check": "node scripts/ci-check.mjs",
+    "check": "node scripts/ci-check.mjs && node scripts/csp.mjs --check",
+    "csp": "node scripts/csp.mjs",
     "check:functions": "node scripts/ci-functions.mjs",
     "format": "npx --yes prettier@3.8.1 --write .",
     "format:check": "npx --yes prettier@3.8.1 --check .",

@@ -1468,3 +1468,133 @@ dialog .act {
     transition: none !important;
   }
 }
+
+/* Messages and Visits (insights.js) */
+dialog.wide {
+  width: min(880px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+}
+dialog.wide .body {
+  max-height: calc(100vh - 190px);
+  overflow: auto;
+}
+.ins-sub {
+  margin: 0 0 12px;
+  color: var(--mute);
+  font-size: 13px;
+}
+.ins-list {
+  display: grid;
+  gap: 10px;
+}
+.msg {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  background: var(--panel);
+  color: var(--ink);
+}
+.msg.new {
+  border-color: var(--accent);
+}
+.msg header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+}
+.msg header time {
+  margin-left: auto;
+  color: var(--faint);
+  font-size: 12px;
+}
+.msg .pill {
+  padding: 1px 8px;
+  border: 1px solid var(--line2);
+  border-radius: 99px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.msg .mail {
+  color: var(--accent);
+  font-size: 13px;
+}
+.msg .txt {
+  margin: 8px 0 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.msg .btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.kpis div {
+  padding: 12px;
+  border-radius: var(--r2);
+  background: var(--panel);
+}
+.kpis b {
+  display: block;
+  color: var(--ink);
+  font-size: 24px;
+}
+.kpis small {
+  color: var(--mute);
+}
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 64px;
+  margin-bottom: 16px;
+}
+.bars i {
+  flex: 1;
+  height: max(2px, var(--h));
+  border-radius: 2px 2px 0 0;
+  background: var(--accent);
+}
+.ins-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.ins-cols h4 {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 13px;
+}
+.ins-t {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.ins-t td {
+  padding: 3px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.ins-t td + td {
+  text-align: right;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.heat {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+  aspect-ratio: 16 / 10;
+  margin-top: 8px;
+}
+.heat i {
+  border-radius: 2px;
+  background: rgba(236, 122, 95, var(--a));
+  outline: 1px solid var(--line);
+}

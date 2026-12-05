@@ -7,7 +7,17 @@ const out = (url) => icon(/\.pdf$/i.test(url) ? 'download' : 'external-link', 16
 export const EMAIL = 'vickhal10@gmail.com';
 /* images shimmer until they arrive, then fade in. A portrait image (clearly taller than wide) is marked tall, so it fits the screen's height */
 const pic = (g, cls = '') =>
-  `<button class="pic ${cls}" data-src="${g.s}" aria-label="Enlarge: ${g.a}"><img src="${g.s}" alt="${g.a}" loading="lazy" onload="this.parentNode.classList.add('ok');if(this.naturalHeight>this.naturalWidth*1.15)this.parentNode.classList.add('tall')" onerror="this.parentNode.classList.add('ok')"></button>`;
+  `<button class="pic ${cls}" data-src="${g.s}" aria-label="Enlarge: ${g.a}"><img src="${g.s}" alt="${g.a}" loading="lazy"></button>`;
+/* one listener for every picture (no inline onload/onerror, so the site's Content-Security-Policy can refuse inline code) */
+const settle = (e) => {
+  const img = e.target,
+    box = img?.parentNode;
+  if (img?.tagName !== 'IMG' || !box?.classList?.contains('pic')) return;
+  box.classList.add('ok');
+  if (e.type === 'load' && img.naturalHeight > img.naturalWidth * 1.15) box.classList.add('tall');
+};
+document.addEventListener('load', settle, true);
+document.addEventListener('error', settle, true);
 /* About is one page you scroll: every About item under the next, each a section you can be sent to (openCard scrolls to it) */
 export const ONE = 'ab';
 const PROJECTS = ['gd', 'ux', 'mo', 'tl', 'xp'];
