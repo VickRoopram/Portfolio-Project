@@ -5,12 +5,13 @@
  */
 import { CH, LINKS } from '../core/data.js';
 import { sleeve, shell, back, LOOKS } from './art.js';
+import { EMAIL, SERVICE, HEADS, NAMES } from './copy.js';
+import { contactPage } from './contact.js';
+import * as visit from './visit.js';
 
 const $ = (id) => document.getElementById(id);
-const EMAIL = 'vickhal10@gmail.com';
 const SYNTH = '/synth.html';
 const SHELVES = ['ux', 'gd', 'mo', 'xp'];
-const SERVICE = { ux: 'UX/UI design', gd: 'Graphic design', mo: 'Motion & 3D', xp: 'Experimental' };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = matchMedia('(pointer: coarse)').matches;
 if (coarse) document.documentElement.classList.add('touch');
@@ -36,41 +37,6 @@ const slug = (s) =>
 const lerp = (a, b, t) => a + (b - a) * t;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-/* each tape's heading: short, plain, and worth reading (a new tape without one uses its summary's first sentence) */
-const HEADS = {
-  'plug-our-potholes': 'A road repair app run by the people who drive on the roads',
-  'fleet-receiving': 'Every truck offload tracked, so bottlenecks have nowhere to hide',
-  'a-journey-with-kal': 'Two rare conditions, drawn funny enough to share',
-  'a-noobs-guide-to-building-a-pc': 'The parts of a PC, explained for Grade 7s',
-  'imvelo-care': 'A brand for a spa that comes to your door',
-  'takkie-wash-squeaky-kleen': 'Two cleaning brands, finally easy to tell apart',
-  'clover-festive-display': 'A festive in-store display with a car up for grabs',
-  'pulse-hybrid-inverter': 'Packaging that sells an inverter without a salesperson',
-  'saddler-repositioning': 'From white label to fashion label',
-  'retro-grade': 'Fifty years of gaming, printed on T-shirts',
-  'jonsson-workwear-siyapusha': 'Taking a workwear brand into lifestyle shoes',
-  'yoh-in-motion': 'One word, animated to land like a punchline',
-  'retro-grade-pixel-art': 'Every pixel placed by hand',
-  'vr-17-portfolio-synth': 'My portfolio, as a synth you can play',
-};
-/* the one word on each tape's box. The full name and the summary sit in the details under the tape.
-   A new tape without one here uses an admin "tape" field if it has one, else the first word of its title */
-const NAMES = {
-  'plug-our-potholes': 'Potholes',
-  'fleet-receiving': 'Fleet',
-  'a-journey-with-kal': 'Kal',
-  'a-noobs-guide-to-building-a-pc': 'PC',
-  'imvelo-care': 'iMvelo',
-  'takkie-wash-squeaky-kleen': 'Takkie',
-  'clover-festive-display': 'Clover',
-  'pulse-hybrid-inverter': 'Pulse',
-  'saddler-repositioning': 'Saddler',
-  'retro-grade': 'Retrograde',
-  'jonsson-workwear-siyapusha': 'Siyapusha',
-  'yoh-in-motion': 'Yoh!',
-  'retro-grade-pixel-art': 'Pixels',
-  'vr-17-portfolio-synth': 'Synth',
-};
 /* keep the words short: the first two sentences of a paragraph */
 const brief = (s, n = 2) => (plain(s).match(/[^.!?]+[.!?]+["”’)]*\s*/g) || [plain(s)]).slice(0, n).join('').trim();
 /* ── the tapes: every project with pictures, once each, shelf by shelf; the synth last ── */
@@ -147,6 +113,11 @@ const SOCIALS = [
 /* ── the picture: what's on screen ── */
 const views = $('views');
 const S = { route: null, pos: 0, target: 0, hover: false };
+/* a returning visitor's Home opens on the last tape they looked at (visit.js keeps it on their device) */
+{
+  const i = TAPES.findIndex((t) => t.slug === visit.lastTape());
+  if (i > 0) S.target = i;
+}
 
 function linkTo(path, e) {
   if (e) e.preventDefault();
@@ -260,6 +231,7 @@ function cut(then, path = location.pathname) {
 
 function route() {
   const p = location.pathname.replace(/\/+$/, '') || '/';
+  visit.page(location.pathname);
   let r = 'home',
     t = null;
   if (p === '/profile') r = 'profile';
@@ -338,6 +310,8 @@ function caption() {
   const t = midTape(),
     c = $('cap');
   if (!c || !t) return;
+  visit.rememberTape(t.slug);
+  if (FILTER === 'all') visit.reached(t.n);
   c.children[0].textContent = plain(t.it.t);
   c.children[1].textContent = t.head;
   c.children[2].textContent = t.services.join(' • ');
@@ -629,70 +603,8 @@ try {
   /* storage blocked */
 }
 
-/* ── CONTACT: a form for a brief, plus every way to reach me ── */
-function contact() {
-  const tel = '+27 73 482 7221';
-  views.innerHTML = `<section class="v contact">
-    <div class="ct">
-      <div class="ct-form">
-        <p class="lbl">[Contact]</p>
-        <h1 class="serif">Got a job, a project or a question? Tell me.</h1>
-        <form id="cform" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-          <input type="hidden" name="form-name" value="contact" />
-          <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-          <label class="fld"><span class="lbl">[Name]</span><input name="name" required autocomplete="name" /></label>
-          <label class="fld"><span class="lbl">[Email]</span><input name="email" type="email" required autocomplete="email" /></label>
-          <fieldset class="fld"><legend class="lbl">[It's about]</legend>
-            ${['A job', 'A project', 'Just a chat'].map((a, i) => `<label class="pick"><input type="radio" name="about" value="${a}" ${i ? '' : 'checked'} /><span>${a}</span></label>`).join('')}
-          </fieldset>
-          <label class="fld"><span class="lbl">[Message]</span><textarea name="message" rows="5" required></textarea></label>
-          <button class="hl send" type="submit">Send[↗]</button>
-          <p class="status mono" id="cstatus" role="status"></p>
-        </form>
-      </div>
-      <div class="ct-info">
-        <p class="lbl">[Email]</p>
-        <p class="row"><a class="hl" href="mailto:${EMAIL}">${EMAIL}</a> <button class="hl" type="button" id="cp">[Copy]</button></p>
-        <p class="lbl">[Cell]</p>
-        <p class="row"><a class="hl" href="tel:${tel.replace(/\s/g, '')}">${tel}</a></p>
-        <p class="lbl">[Socials]</p>
-        ${LINKS.map(([n, u]) => `<p class="row"><a class="hl" href="${u}" target="_blank" rel="noopener">${esc(n)}[↗]</a></p>`).join('')}
-        <p class="lbl">[Based in]</p>
-        <p class="row">South Africa · SAST</p>
-      </div>
-    </div>
-  </section>`;
-  $('cp').onclick = () =>
-    navigator.clipboard?.writeText(EMAIL).then(() => {
-      $('cp').textContent = '[Copied]';
-      setTimeout(() => $('cp') && ($('cp').textContent = '[Copy]'), 1600);
-    });
-  const form = $('cform'),
-    status = $('cstatus');
-  form.onsubmit = async (e) => {
-    e.preventDefault();
-    const bad = [...form.querySelectorAll('[required]')].find((f) => !f.checkValidity());
-    if (bad) {
-      status.textContent = bad.name === 'email' ? 'That email address looks off.' : `Add your ${bad.name}, please.`;
-      return bad.focus();
-    }
-    status.textContent = 'Sending…';
-    form.querySelector('.send').disabled = true;
-    try {
-      const r = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(new FormData(form)).toString(),
-      });
-      if (!r.ok) throw new Error(String(r.status));
-      form.reset();
-      status.textContent = 'Sent. Thanks, I’ll get back to you.';
-    } catch {
-      status.innerHTML = `That didn’t send. Email me at <a href="mailto:${EMAIL}">${EMAIL}</a> instead.`;
-    }
-    form.querySelector('.send').disabled = false;
-  };
-}
+/* ── CONTACT: the form and every way to reach me (contact.js) ── */
+const contact = () => contactPage(views, { LINKS, esc });
 
 /* ── WORK: a tape's project page ── */
 function sections(it) {
