@@ -8,7 +8,7 @@
  *                         Open Graph and X cards, and structured data (JSON-LD: Person, ProfilePage, WebSite)
  *   portfolio/index.html  the whole portfolio on one page: every project, the CV facts and contact
  *   llms.txt              a short guide for AI assistants (https://llmstxt.org)
- *   robots.txt            who may crawl what (everyone, everything but /admin and /api), and where the sitemap is
+ *   robots.txt            who may crawl what (everyone but AI-training crawlers; not /admin or /api), and where the sitemap is
  *   sitemap.xml           the two pages
  *   library/manifest.json what /library/ shows: every token (from tokens.css), component (src/**) and asset, with sizes
  *
@@ -394,8 +394,23 @@ ${LINKS.map(([l, u]) => `- [${l}](${u})`).join('\n')}
 `;
 }
 
-const robots =
-  () => `# ${P.brand}: everyone is welcome to read the portfolio, including search engines and AI assistants.
+/* AI training crawlers are told no (sources for each name: docs/SECURITY.md); search and assistants answering a person stay welcome */
+const robots = () => `# ${P.brand} · © Vickhal Roopram. All rights reserved.
+# Everyone is welcome to read the portfolio: people, search engines, and AI assistants answering someone's question about Vick.
+# Not welcome: collecting this site to train AI models. Each company below names the crawler (or token) that controls training.
+# docs/SECURITY.md lists the source for each name.
+
+# AI training: no
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Bytespider
+Disallow: /
+
+# Everyone else, including search (Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot) and assistants fetching a page for a person
 User-agent: *
 Allow: /
 Disallow: /admin/

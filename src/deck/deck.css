@@ -1384,6 +1384,13 @@ html:has(.hud .hov) .lens span,
   color: var(--acc);
   text-decoration: underline;
 }
+/* the privacy line under the details: same grey and size as the labels */
+.ct .note {
+  max-width: 34ch;
+  margin: 28px 0 0;
+  color: var(--dim);
+  font-size: var(--sub);
+}
 .hp {
   position: absolute;
   left: -9999px;

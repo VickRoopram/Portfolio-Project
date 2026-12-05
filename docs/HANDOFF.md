@@ -454,6 +454,12 @@ Main synth grid is 17 columns × 6 rows, mapped to world coordinates by `GX(c) =
     - CI: the deploy smoke test also runs on a release PR (version-01 → main) against staging, and checks the TV's pages and code, the synth, and `/admin/`.
     - Revert: branch `archive/synth-v1` marks the last synth-first `main` (6720f85). After release, undo with a revert of the release merge commit (PR into `version-01`, then release), or for an emergency, Netlify → Deploys → publish the last synth deploy.
 
+55. **5 Dec 2026: structure, messages, visits and security** (Vick: structure the code for new design and copy, keep form messages and where people are on screen, make the site secure without a password and keep AI tools from scraping it to build themselves). Vick chose: build on version-02 as it is; "positions" means resume-where-they-left plus visitor analytics; messages kept privately in /admin; AI opt-out by robots.txt and headers (no paid edge blocking).
+    - Words: every tape-deck word that isn't project content now lives in `src/deck/copy.js`. The Contact page is `src/deck/contact.js`; visits and resume are `src/deck/visit.js`.
+    - Contact form: posts to `/api/contact` (Netlify Function, `netlify/functions/contact.mts`), kept in Blobs store `inbox`, read in /admin → ⋯ → Messages. Netlify Forms is no longer used.
+    - Visits: `/api/track` gets one anonymous beacon per tab; `/api/stats` rolls each finished day into one summary and deletes the raw beacons; /admin → ⋯ → Visits shows them. Resume keeps the last tape on the visitor's device only.
+    - Security headers, the CSP hash check (`npm run csp`) and the AI-training opt-out: `docs/SECURITY.md`.
+
 ---
 
 ## 7. Known issues and tech debt

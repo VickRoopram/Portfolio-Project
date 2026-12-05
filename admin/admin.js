@@ -78,7 +78,8 @@ async function start() {
     startAdmin(root, { store, icon });
   } catch (e) {
     if (e.message !== 'signed out')
-      root.innerHTML = `<div class="center"><b>Couldn’t load the content.</b><span>${esc(e.message)}</span><button class="btn" onclick="location.reload()">Try again</button></div>`;
+      root.innerHTML = `<div class="center"><b>Couldn’t load the content.</b><span>${esc(e.message)}</span><button class="btn" id="retry">Try again</button></div>`;
+    document.getElementById('retry')?.addEventListener('click', () => location.reload());
   }
 }
 token ? start() : login();

@@ -572,14 +572,14 @@
       "layer": "app",
       "about": "── TAPE DECK ──────────────────────────────────────────────────────────────────────────────────────────────── An old television: a dark bezel, a rounded tube that bulges (deck.js maps the bulge), scan lines, a window's reflection. On it, small mono…",
       "exports": [],
-      "lines": 1408
+      "lines": 1414
     },
     {
       "file": "src/deck/deck.js",
       "layer": "app",
       "about": "Version 02, the TV (the tape deck): the portfolio on an old screen. The home page is a row of VHS tapes (one per project); a tape opens into its project page. Profile is a tape you can turn over; Contact is a form, the details and the socials. The synth…",
       "exports": [],
-      "lines": 1252
+      "lines": 1164
     },
     {
       "file": "src/main.js",
@@ -600,7 +600,7 @@
       "layer": "molecules",
       "about": "A project, About or Contact page as markup: the work first, a tight headline group, then the story, links and gallery. Shared by the desktop card (organisms/card.js) and the phone page (organisms/pocket.js). No 3D in here, so the phone page stays light.",
       "exports": ["EMAIL", "ONE", "cardHTML"],
-      "lines": 77
+      "lines": 87
     },
     {
       "file": "src/molecules/controls.js",
