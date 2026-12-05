@@ -8,13 +8,13 @@
 
 `npm run generate` (`scripts/generate.mjs`) reads `src/content.js` (`CH`, `LINKS`, `PROFILE`) and writes:
 
-| File                                                       | For                                                           | Holds                                                                                                                    |
-| ---------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `index.html` `<head>`, between the `generated:seo` markers | Search results, link previews                                 | Title, description, canonical URL, Open Graph and X cards, structured data (JSON-LD: `Person`, `ProfilePage`, `WebSite`) |
-| `portfolio/index.html`                                     | People in a hurry, screen readers, no-WebGL devices, crawlers | Every project, CV facts, About and contact on one fast page, plus `ItemList` structured data                             |
-| `llms.txt`                                                 | AI assistants ([llmstxt.org](https://llmstxt.org))            | Who Vick is, every project in one line with its link, experience, awards, education                                      |
-| `robots.txt`                                               | Crawlers                                                      | Everyone may read everything except `/admin/`, `/api/` and `/library/`; where the sitemap is                             |
-| `sitemap.xml`                                              | Crawlers                                                      | `/` and `/portfolio/`                                                                                                    |
+| File                                                       | For                                                           | Holds                                                                                                                              |
+| ---------------------------------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `index.html` `<head>`, between the `generated:seo` markers | Search results, link previews                                 | Title, description, canonical URL, Open Graph and X cards, structured data (JSON-LD: `Person`, `ProfilePage`, `WebSite`)           |
+| `portfolio/index.html`                                     | People in a hurry, screen readers, no-WebGL devices, crawlers | Every project, CV facts, About and contact on one fast page, plus `ItemList` structured data                                       |
+| `llms.txt`                                                 | AI assistants ([llmstxt.org](https://llmstxt.org))            | Who Vick is, every project in one line with its link, experience, awards, education                                                |
+| `robots.txt`                                               | Crawlers                                                      | Everyone may read everything except `/admin/`, `/api/` and `/library/`; AI-training crawlers may read nothing (`docs/SECURITY.md`) |
+| `sitemap.xml`                                              | Crawlers                                                      | `/` and `/portfolio/`                                                                                                              |
 
 Also by hand: the favicon and share image (`assets/ui/`), `lang="en-ZA"`, a skip link and a `<noscript>` note that both lead to `/portfolio/`, and `X-Robots-Tag: noindex` on `/admin` and `/library` (`netlify.toml`).
 
