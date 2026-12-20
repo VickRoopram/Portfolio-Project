@@ -568,11 +568,25 @@
       "lines": 528
     },
     {
+      "file": "src/deck/contact.js",
+      "layer": "app",
+      "about": "The Contact page: a short brief form (sent to /api/contact, read in /admin → Messages) and every other way to reach Vick. Words: copy.js (CONTACT). Layout: deck.css (.contact).",
+      "exports": ["contactPage"],
+      "lines": 78
+    },
+    {
+      "file": "src/deck/copy.js",
+      "layer": "app",
+      "about": "Every word the tape deck shows that isn't project content: one place to edit copy without touching layout or code. Project titles, summaries and pictures live in src/content.js and /admin. Voice and rules: docs/BRAND.md.",
+      "exports": ["EMAIL", "TEL", "BASED", "SERVICE", "HEADS", "NAMES", "CONTACT"],
+      "lines": 67
+    },
+    {
       "file": "src/deck/deck.css",
       "layer": "app",
       "about": "── TAPE DECK ──────────────────────────────────────────────────────────────────────────────────────────────── An old television: a dark bezel, a rounded tube that bulges (deck.js maps the bulge), scan lines, a window's reflection. On it, small mono…",
       "exports": [],
-      "lines": 1414
+      "lines": 1415
     },
     {
       "file": "src/deck/deck.js",
@@ -580,6 +594,13 @@
       "about": "Version 02, the TV (the tape deck): the portfolio on an old screen. The home page is a row of VHS tapes (one per project); a tape opens into its project page. Profile is a tape you can turn over; Contact is a form, the details and the socials. The synth…",
       "exports": [],
       "lines": 1164
+    },
+    {
+      "file": "src/deck/visit.js",
+      "layer": "app",
+      "about": "A visitor's place, and anonymous counts of how the site is used. Resume: the last tape a visitor looked at is kept on their own device (localStorage), so Home opens on it next time. Counts: pages shown, tapes opened, where clicks land (a 10 × 10 grid of…",
+      "exports": ["lastTape", "rememberTape", "page", "reached"],
+      "lines": 115
     },
     {
       "file": "src/main.js",
@@ -1729,7 +1750,7 @@
       "bytes": 3986,
       "w": 180,
       "h": 180,
-      "usedBy": ["index.html", "synth.html"]
+      "usedBy": ["synth.html", "tapes.html"]
     },
     {
       "path": "assets/ui/cursor/arrow.png",
@@ -1785,7 +1806,7 @@
       "bytes": 578,
       "w": 128,
       "h": 128,
-      "usedBy": ["index.html", "synth.html"]
+      "usedBy": ["synth.html", "tapes.html"]
     },
     {
       "path": "assets/ui/logo-on-dark.svg",
@@ -1793,7 +1814,7 @@
       "bytes": 8834,
       "w": 290,
       "h": 101,
-      "usedBy": ["index.html", "src/deck/art.js", "src/organisms/pocket.js", "src/organisms/screens.js", "synth.html"]
+      "usedBy": ["src/deck/art.js", "src/organisms/pocket.js", "src/organisms/screens.js", "synth.html", "tapes.html"]
     },
     {
       "path": "assets/ui/og-image.jpg",
@@ -1801,7 +1822,7 @@
       "bytes": 113937,
       "w": 1200,
       "h": 630,
-      "usedBy": ["index.html", "src/content.js", "src/deck/deck.js", "synth.html"]
+      "usedBy": ["src/content.js", "src/deck/deck.js", "synth.html", "tapes.html"]
     },
     {
       "path": "assets/ui/phone-synths.webp",
