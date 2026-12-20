@@ -1,6 +1,6 @@
-# Vickhal Roopram (Vick Does Creative)
+# Vickhal Roopram (Vickhal Roopram)
 
-> Vickhal Roopram (Vick) is a UX/UI, illustration and motion designer in South Africa. UX/UI Designer at Floodlight Studios. Research like a nerd. Play like a kid. Use the box.
+> Vickhal Roopram (Vick) is a UX/UI and brand designer in South Africa. UX/UI Designer at Floodlight Studios. Designer who makes the complex obvious
 
 The home page (https://vick-does-creative.netlify.app/) is a playable 3D cardboard synthesizer that needs JavaScript and WebGL. The same portfolio as plain HTML, with every project, is at https://vick-does-creative.netlify.app/portfolio/.
 

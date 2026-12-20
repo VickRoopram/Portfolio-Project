@@ -569,21 +569,21 @@ export const PROFILE = {
   url: 'https://vick-does-creative.netlify.app/',
   name: 'Vickhal Roopram',
   short: 'Vick',
-  brand: 'Vick Does Creative',
-  role: 'UX/UI, illustration and motion designer',
+  brand: 'Vickhal Roopram',
+  role: 'UX/UI and brand designer',
   jobTitle: 'UX/UI Designer',
   employer: 'Floodlight Studios',
   country: 'South Africa',
   countryCode: 'ZA',
   email: 'vickhal10@gmail.com',
-  tagline: 'Research like a nerd. Play like a kid. Use the box.',
+  tagline: 'Designer who makes the complex obvious',
   /* the search result: page title (under 60 characters) and description (under 160) */
-  title: 'Vickhal Roopram · UX/UI & Motion Designer, South Africa',
+  title: 'Vickhal Roopram, UX/UI and brand designer, South Africa',
   description:
-    "I'm Vickhal Roopram, a UX/UI and motion designer in South Africa. UX case studies, branding, packaging and animation, in a portfolio you can play.",
+    'I design apps, brands and packaging that explain themselves. Case studies include Pulse, Plug Our Potholes and Fleet Receiving.',
   /* the one-paragraph introduction on /portfolio/ and in llms.txt */
   intro:
-    "I'm Vickhal Roopram (Vick), a UX/UI, illustration and motion designer from South Africa. I'm the UX/UI designer at Floodlight Studios, a studio that builds SaaS products, and I've been designing since I was 12. Every project starts with research, because research is what opens up better ideas. Then I make it fun to use.",
+    "I'm Vickhal Roopram (Vick), a UX/UI and brand designer in South Africa. I'm the UX/UI designer at Floodlight Studios, building SaaS products since 2021. Before that, I designed packaging, print and motion for brands like Clover, Pulse and Jonsson Workwear. I design apps, brands and packaging that explain themselves.",
   image: 'assets/ui/og-image.jpg',
   imageAlt:
     'The welcome sheet of Vick Does Creative: a hand-drawn cardboard synth on a desk, with the name Vickhal Roopram',
