@@ -104,11 +104,15 @@ if (changed.length) {
 summary.push('', '| | Path | HTTP |', '| --- | --- | --- |');
 
 // Pages that must always load. `has` is text the page must contain, so a page that loads but is the wrong one fails.
-// Version 02 (the TV): its page, its code, every address it serves (netlify.toml rewrites them to index.html), and
-// the version-01 synth it keeps at synth.html. Plus the content admin, the Contact form's code and robots.txt.
+// Version 03 (the homepage) and its code. Version 02 (the TV) at tapes.html: its code and every address it serves
+// (netlify.toml rewrites them to tapes.html), and the version-01 synth it keeps at synth.html.
+// Plus the content admin, the Contact form's code and robots.txt.
 const TV = 'src/deck/deck.js';
+const HOME = 'src/v3/home.js';
 const CHECKS = [
-  ['', ['name="site-version" content="version-02', TV]],
+  ['', ['name="site-version" content="version-03', HOME]],
+  [HOME, ['function sea(']],
+  ['tapes.html', ['name="site-version" content="version-02', TV]],
   [TV, ['function route()']],
   ['src/deck/art.js', ['export async function sleeve']],
   ['src/deck/deck.css', ['.vcr']],

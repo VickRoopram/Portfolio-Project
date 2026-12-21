@@ -1,4 +1,4 @@
-# Vick Does Creative · © Vickhal Roopram. All rights reserved.
+# Vickhal Roopram · © Vickhal Roopram. All rights reserved.
 # Everyone is welcome to read the portfolio: people, search engines, and AI assistants answering someone's question about Vick.
 # Not welcome: collecting this site to train AI models. Each company below names the crawler (or token) that controls training.
 # docs/SECURITY.md lists the source for each name.

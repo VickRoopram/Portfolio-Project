@@ -1,369 +1,283 @@
-# Vick Does Creative: brand description and copy prompt
+# Vickhal Roopram: copy and brand system
+
+> Status: adopted 20 Dec 2026 (version-03). Replaces the Vick Does Creative brand (version-01 and 02). Owner: Vick.
+> Live doc: https://claude.ai/artifact/Y5vZYo24gg7sBBqtTwpU4T
+
+Dec 20, 2026 · @Vick
+
+## The brand on one screen
+
+The new brand is one person, named plainly, who makes complicated things obvious. It replaces Vick Does Creative and everything that came with it: the synth, the cardboard, the box, the nerd lines and the TV. Only the :\] logo and the facts stay.
+
+| Part                   | New                                                                                                                     |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Name                   | Vickhal Roopram (Vick in first-person copy)                                                                             |
+| Role                   | Designer, UX/UI and brand                                                                                               |
+| Positioning line       | Designer who makes the complex obvious                                                                                  |
+| What I do, in one line | UX/UI, brand, packaging and motion for products that have to explain themselves.                                        |
+| Proof thread           | An inverter box that sells with no salesperson. A road app anyone can use. Two rare conditions, explained on Instagram. |
+| Voice in three words   | Plain, specific, confident                                                                                              |
+| Main action            | Contact                                                                                                                 |
+
+The thread through every project is the same: something hard to understand, made easy at first glance. That is what the copy sells, in that order: the result, then the work, then the person.
+
+## What the four sites do with words
+
+All four write less than you expect and let one sharp line carry each block. Each one teaches a different move; together they set the rules below. Lengths were measured on the live sites on 20 Dec 2026.
+
+| Site                     | The move to take                                                                                                                                                                                                                                  | Measured                                                                                                   |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| andreas.vision           | Project titles state a result with a number; the client and context sit underneath in grey. One-sentence bio: who, what, how far, why it matters. Example title: “A search bar that cut booking from 9 taps to 4”                                 | Titles 46 to 67 characters, 9 to 11 words. Subtitles 26 to 44 characters. Bio 156 characters, one sentence |
+| bleibtgleich.dev         | Role and place first, in tiny type. The big statement is broken into 1 to 3 words per line. One plain line says what he does and what he cares about. Availability in four words                                                                  | Role line 2 words. Service line 111 characters, 16 words. Availability 31 characters                       |
+| Griflan Labs (HappyFace) | A project in two sentences: the situation with its tension, then what they rebuilt and how, as a list of three concrete things                                                                                                                    | 260 characters, 2 sentences, about 21 words each                                                           |
+| Nothin’ (noth.in)        | Each project gets a 4 to 5 word tagline, then a two-part line: who the client is, then what was made. Section heads come in pairs that set up and turn: a common thing, then their angle. FAQ answers start with the answer and give real numbers | Taglines 26 to 37 characters. Project lines 87 to 94 characters, 13 words, two short sentences             |
+
+**What they share:** first person or studio voice, no adjectives about themselves, a number wherever one exists, the result before the process, and one idea per line.
+
+## Sentence rules
+
+Every line on the site is built from one of six patterns. If a line fits none of them, cut it.
+
+| Pattern           | Shape                                                                             | Use for                           | Example (Vick)                                         |
+| ----------------- | --------------------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------ |
+| Result title      | \[Thing\] that \[did result\] \[with number or proof\]                            | Project titles, case study titles | Packaging that sells an inverter without a salesperson |
+| Context line      | \[Client or product\], \[when or where\]                                          | Grey line under every title       | Pulse Hybrid Inverter, 2020                            |
+| Tagline           | 4 to 5 words, no verb needed, a turn of phrase                                    | Project cards, section openers    | A box that does the talking.                           |
+| Two-part line     | \[Who the client is\]. \[What I made\].                                           | Under taglines, in lists          | Solar backup power brand. Brand, packaging and 3D.     |
+| Set-up and turn   | \[Common thing\]. \[My angle\]. Two short sentences                               | Section headings on home          | Most packaging shouts. Mine explains.                  |
+| Tension paragraph | \[What they had, and what was wrong\]. \[What I made, as three concrete things\]. | Project intro, case study lead    | See Pulse below                                        |
+
+### How a sentence is built
+
+1. Lead with the result or the answer. Process comes second, if at all.
+2. One idea per sentence. Split at “and” if the second half is a new idea.
+3. Concrete nouns over adjectives: “6000 watts”, “Grade 7s”, “five steps”, not “powerful”, “young”, “simple”.
+4. Numbers as digits: 9, 2020, 6000. Write “Top 100”, not “top one hundred”.
+5. Lists of three, in a row, separated by commas, the last one the most concrete.
+6. Active voice, first person: “I designed”, not “was designed”.
+7. Average 12 to 15 words a sentence. Nothing over 25.
+8. Sentence case everywhere. Full stops on taglines and lines, none on titles or buttons.
+9. No em dashes. Use a full stop or a colon.
+
+Why the limits: [GOV.UK guidance](https://insidegovuk.blog.gov.uk/2014/08/04/sentence-length-why-25-words-is-our-limit/) cites research that readers understand over 90% of sentences averaging 14 words and under 10% at 43 words, and [NN/g found](https://www.nngroup.com/articles/how-users-read-on-the-web/) 79% of users scan rather than read, and that concise text scored 58% better and objective, non-promotional text 27% better.
+
+## Limits
+
+Character counts include spaces. Where a limit and a sentence fight, the limit wins: rewrite, don’t shrink the type.
+
+| Component               | Words                          | Characters | Lines on desktop | Reference                    |
+| ----------------------- | ------------------------------ | ---------- | ---------------- | ---------------------------- |
+| Hero title              | 4 to 6                         | 25 to 45   | 2                | andreas.vision, bleibtgleich |
+| Hero bio                | 20 to 26, one sentence         | 120 to 160 | 2 to 3           | andreas.vision (156)         |
+| Role and place label    | 2 to 4                         | under 30   | 1                | bleibtgleich                 |
+| Service line            | 12 to 16                       | 80 to 115  | 2                | bleibtgleich (111)           |
+| Availability line       | 3 to 6                         | under 35   | 1                | bleibtgleich (31)            |
+| Project title           | 7 to 11                        | 45 to 70   | 2                | andreas.vision (46 to 67)    |
+| Project context line    | 3 to 7                         | 25 to 45   | 1                | andreas.vision (26 to 44)    |
+| Project tagline         | 3 to 5                         | 20 to 38   | 1                | Nothin’ (26 to 37)           |
+| Project two-part line   | 10 to 14, two sentences        | 80 to 100  | 2                | Nothin’ (87 to 94)           |
+| Project intro paragraph | 35 to 45, two sentences        | 220 to 280 | 3 to 4           | Griflan (260)                |
+| Section kicker          | 1 to 3                         | under 20   | 1                | andreas.vision               |
+| Section heading         | 6 to 12, one sentence          | 40 to 75   | 1 to 2           | andreas.vision               |
+| Body paragraph          | 2 to 4 sentences               | under 320  | 3 to 5           | GOV.UK, NN/g                 |
+| Metric caption          | 4 to 9                         | under 50   | 1                | andreas.vision               |
+| Button                  | 1 to 3                         | under 16   | 1                | all four                     |
+| Nav item                | 1                              | under 10   | 1                | all four                     |
+| Menu description        | 3 to 6                         | under 40   | 1                | andreas.vision               |
+| Page title (search)     | 5 to 9                         | under 60   | 1                | search results               |
+| Meta description        | 18 to 26                       | under 155  | 2                | search results               |
+| FAQ answer              | answer first, 2 to 4 sentences | under 400  | 4 to 6           | Nothin’                      |
+
+## Voice
+
+Write like a senior designer explaining a project to a hiring lead across a table: sure of the work, short on words, no selling.
+
+| Do                                                                 | Don’t                                             |
+| ------------------------------------------------------------------ | ------------------------------------------------- |
+| State the result, then the work                                    | Open with how you feel about design               |
+| Use the client’s real name and the real number                     | Say “various clients” or “significant growth”     |
+| Let the fact be the confidence: “Bronze, SA Gold Pack 2020”        | Call work “award-winning”, “stunning” or “bold”   |
+| One dry turn of phrase per page, in a tagline                      | Jokes in titles, puns, slang                      |
+| Name the tension in a project: what was wrong                      | Describe the brief as “exciting” or “a challenge” |
+| Say what you made as three concrete things                         | List software as the achievement                  |
+| First person, present tense for what you do, past for what you did | Third person, or a mix                            |
+| Questions answered directly, then the detail                       | Rhetorical questions as headings                  |
 
-Status: approved by Vick on 16 Nov 2026. The copy in section 6 is on the site (src/content.js and the organisms that hold interface copy). Section 8 (22 Nov 2026) adds the copy for search engines and AI assistants; it goes live once Vick approves it on staging.
+**Banned words:** passionate, creative (as a self-description), innovative, cutting-edge, seamless, elevate, stunning, bold, unique, journey (except as a project title), crafting, storyteller, guru, ninja, synergy, solutions, leverage.
 
-This file does three jobs. Sections 1 to 5 describe the brand, so anyone (or any AI) writing for the site knows who is talking. Section 6 is the full set of copy changes proposed for the site. Section 7 is the prompt to give an AI before it writes or edits copy. Section 8 covers the copy search engines, AI assistants and scouts read first.
+**The test before a line ships:** remove every adjective. If the line still says something true and specific, keep it. If it says nothing, find the number or the noun.
 
----
+## Home page copy
 
-## 1. Where this comes from
+Every line below is within its limit; the count is in brackets.
 
-### The core value, in Vick's words
+| Slot                           | Copy                                                                                                                                      | Count            |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| Role label                     | UX/UI and brand designer                                                                                                                  | 24 ch            |
+| Place label                    | Based in South Africa                                                                                                                     | 21 ch            |
+| Hero title                     | Designer who makes the complex obvious                                                                                                    | 38 ch, 6 words   |
+| Hero bio                       | I’m Vick, designing apps, brands and packaging that explain themselves, from first sketch to final file, so people get it the first time. | 137 ch, 23 words |
+| Work heading (set-up and turn) | Most products explain too much. I design ones that explain once.                                                                          | 64 ch            |
+| Work kicker                    | Selected work                                                                                                                             | 13 ch            |
+| Play heading                   | Good work gets noticed. Clear work gets used.                                                                                             | 45 ch            |
+| Play kicker                    | Experiments                                                                                                                               | 11 ch            |
+| Service line                   | Designs apps, brands, packaging and motion for products that need to be understood at a glance.                                           | 95 ch, 16 words  |
+| Availability                   | Open to roles and projects                                                                                                                | 26 ch            |
+| Primary button                 | Contact                                                                                                                                   | 11 ch            |
+| Card button                    | View                                                                                                                                      | 4 ch             |
 
-> "Fun creative expression and exploration, this is my core value as a designer, to always engage my work with methodical detailed research that opens paths for perspectives and creativity, not out the box or in I would use the box."
+### Navigation
 
-### What Vick told us about the brand
+| Item    | Menu description                 |
+| ------- | -------------------------------- |
+| Work    | Case studies, each with a result |
+| About   | How I work, and where            |
+| Play    | Small experiments you can touch  |
+| Contact | A call, an email or a brief      |
 
-| Question                          | Answer                                                                       |
-| --------------------------------- | ---------------------------------------------------------------------------- |
-| Who does the copy speak to first? | Studios and hiring leads                                                     |
-| What kind of humour?              | Nerdy and curious: jokes that come from loving the detail                    |
-| How present is faith?             | A light touch: in About and the personal parts, not in headlines or taglines |
-| What should a visitor do next?    | Open to all of it: a job, a project, a chat                                  |
+## Project copy
 
-### What the sentence is really saying
+Every project gets four lines: a result title, a grey context line, a tagline and a two-part line. The title goes on the work card; tagline and two-part line go in lists, menus and the project’s intro. Facts come from the project content already on the site and the CV.
 
-It has three moves, and the order matters.
+| Project                         | Result title (45 to 70 ch)                                       | Context line                               | Tagline                              | Two-part line                                                                                        |
+| ------------------------------- | ---------------------------------------------------------------- | ------------------------------------------ | ------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Pulse Hybrid Inverter           | Packaging that sells an inverter without a salesperson           | Pulse, SA Gold Pack Bronze 2020            | A box that does the talking.         | Solar backup power brand. Brand, packaging, 3D renders and a QR calculator.                          |
+| Plug Our Potholes               | An app where drivers report, vote and pay to fix their own roads | Plug Our Potholes, with Floodlight Studios | Roads, fixed by the people on them.  | Community app for road repairs. UX/UI, style guide and a five-step flow.                             |
+| Fleet Receiving                 | A receiving system that tracks every step of a truck offload     | Fleet, a distribution centre system        | No bottleneck left hidden.           | Stand-alone receiving system for a distribution centre. UX/UI and user flows.                        |
+| A Journey With Kal              | Two rare conditions, explained in a series people share          | A Journey With Kal, on Instagram           | Hard facts, drawn lightly.           | Illustrated Instagram diary about Kallmann syndrome and acromegaly. Illustration and animation.      |
+| A Noob’s Guide to Building a PC | Every part of a PC, explained for Grade 7s on one page           | A Noob’s Guide to Building a PC            | The parts list, made readable.       | Infographic for kids in Grade 7 and up. Illustration and information design.                         |
+| Takkie Wash & Squeaky Kleen     | Two cleaning brands, finally easy to tell apart on the shelf     | Takkie Wash and Squeaky Kleen, team lead   | Two brands, one shelf, no confusion. | Cleaning brands in a new in-store partnership. Rebrand, led as team lead.                            |
+| Clover Festive Display          | A festive in-store display with a car up for grabs               | Clover, Win-a-Car promotion                | Dessert first, car second.           | South African dairy brand. Key visual and an in-store pallet display.                                |
+| iMvelo Care                     | A brand for a spa that comes to your door                        | iMvelo Care, corporate identity            | Care that comes home.                | Mobile spa and wellness centre for women, focused on elderly care. Corporate identity.               |
+| Saddler Repositioning           | A white-label maker, repositioned as a fashion accessory brand   | Saddler, brand repositioning               | From supplier to label.              | White-label business moving into fashion accessories. Positioning and the line Your World. Your Way. |
+| Jonsson Workwear: Siyapusha     | A workwear brand, launched into lifestyle footwear               | Jonsson Workwear, The Kalahari’s launch    | Built for the pressure.              | Workwear brand launching lifestyle shoes. Campaign strategy, led as group lead.                      |
+| Retro Grade                     | 50-plus years of gaming, turned into a T-shirt range             | Retro Grade, my own product                | Fifty years, one wardrobe.           | T-shirt range on the games that defined their genres. Product design and a two-page publication.     |
+| Yoh! in motion                  | One South African word, animated to land like a punchline        | Yoh!, a frame-by-frame character GIF       | Timing is the whole joke.            | Character GIF in comic halftone. Animated frame by frame, timed to the word.                         |
+| Retro Grade pixel art           | Game characters drawn one pixel at a time, by hand               | Retro Grade, pixel art series              | Every pixel on purpose.              | Characters and scenes for the Retro Grade range. Pixel art, placed by hand.                          |
+| Portfolio synth                 | A portfolio you can play like a real synthesizer                 | Experiment, Three.js and Web Audio         | Press a key, open a project.         | Playable 3D synth in the browser. Design, 3D modelling and front-end build.                          |
 
-1. **Fun is the point.** Expression and exploration are the value, not a perk.
-2. **Research is how the fun is earned.** The work is methodical and detailed first. Research is what "opens paths".
-3. **The box is material.** Vick doesn't escape the constraint or obey it. He picks it up and builds with it.
+### Achievements line (for About and the footer)
 
-Every piece of copy should carry at least one of these three moves.
+Bronze, SA Gold Pack Design Awards 2020. Top 100 international entry, 2020. Loeries Student Portfolio Bootcamp, Top 3 finalist, 2020. Systems for SASSA and Home Affairs presented to Parliament, 2020.
 
----
+## Case study template
 
-## 2. Brand vocabulary
+Every case study runs in this order. A section without real material is dropped, never filled.
 
-### One-word values
+| #   | Kicker         | Heading pattern                      | Body                                                    |
+| --- | -------------- | ------------------------------------ | ------------------------------------------------------- |
+| 0   | (product name) | Result title                         | Tension paragraph, then facts row: Industry, Year, Role |
+| 1   | Overview       | One “How might” question             | 2 sentences: why it was hard                            |
+| 2   | The idea       | The decision, as a sentence          | 2 to 3 sentences, then one image                        |
+| 3   | Solution       | “\[The thing\] answers \[the need\]” | 3 numbered parts, each a bold label and one sentence    |
+| 4   | Impact         | A short claim                        | 2 to 4 metrics, each with a 4 to 9 word caption         |
+| 5   | Next           | Next case study name                 | Button only                                             |
 
-| Value               | What it means here                               | From the core statement        |
-| ------------------- | ------------------------------------------------ | ------------------------------ |
-| **Play**            | Fun is the reason the work exists                | "Fun creative expression"      |
-| **Curiosity**       | Asking how it works before deciding how it looks | "exploration"                  |
-| **Rigour**          | Methodical, detailed, done properly              | "methodical detailed research" |
-| **Perspective**     | Research exists to find more than one way in     | "opens paths for perspectives" |
-| **Resourcefulness** | Working with what is there                       | "I would use the box"          |
-| **Expression**      | The result should feel like somebody made it     | "creative expression"          |
-| **Craft**           | Detail you can see in the finish                 | "detailed"                     |
+### Pulse, written in full
 
-### Brand nouns (the things the brand talks about)
+**Kicker:** Pulse
 
-- **The box**: the brief, the limit, the cardboard. Always something to build with.
-- **The homework**: research. Said plainly, never dressed up as "discovery".
-- **The instrument**: Vick, and the site. Something you play in different ways, not a single-purpose tool.
-- **The workbench**: where things get made. The desk, the mat, the tape.
-- **The path**: what research opens. A route in, a different angle.
-- **The forever student**: Vick is always learning, and says so.
-- **The sketch**: where everything starts. Pencil before pixels.
+**Title:** Packaging that sells an inverter without a salesperson
 
-### Verbs the brand uses
+**Tension paragraph:** Pulse had a solid inverter, a crowded shelf and nobody in store to explain it. I built a brand around keeping people productive, then a box that answers every question: three facts on the front, a line system around the sides, and a QR code that opens a live wattage calculator.
 
-play, tinker, explore, research, map, rework, build, test, use
+**Facts row:** Industry: Solar energy · Year: 2020 · Role: Brand and packaging design
 
-### Lines the brand owns
+**Overview / How might a box sell an inverter when nobody is there to explain it?** An inverter is technical, expensive and only works as part of a solar kit. On the shelf, the box is the only salesperson.
 
-- "I use the box."
-- "Research like a nerd. Play like a kid."
-- "Homework first. Then play."
-- "I am creative."
+**The idea / I started with a brand, not a box.** Pulse is about keeping small businesses and homes working when the power goes. The inverter is the heart of it, so “heart of productivity” sits under the name.
 
-### Words and phrases the brand does not use
+**Solution / The box answers the three questions a shopper asks**
 
-outside the box (unless it is being turned down), passionate, pixel-perfect, ninja, guru, rockstar, synergy, storyteller, crafting experiences, user-centric, innovative, cutting-edge, seamless, elevate
+1. **What is it?** Hybrid inverter, 6000 watts, 2 hour variable battery. Three facts on the front, nothing else.
+2. **What else do I need?** A line system runs around the box and shows the inverter as the third part of a solar power system.
+3. **Will it cover my needs?** A QR code opens a live wattage calculator. A number to call, WhatsApp or SMS covers the rest.
 
----
+**Impact / Two juries picked it**
 
-## 3. Tagline
+| Metric  | Caption                           |
+| ------- | --------------------------------- |
+| Bronze  | SA Gold Pack Design Awards, 2020  |
+| Top 100 | International entry, the same box |
+| 3       | Ways to get help from the box     |
 
-### Recommended
+**Tools line:** InDesign, Photoshop, Illustrator, Blender, Cinema 4D
 
-> **Research like a nerd. Play like a kid. Use the box.**
+## About, contact and search copy
 
-Why this one: it is the core statement in three beats and the same order (rigour, fun, resourcefulness). It is plain enough for a hiring lead to repeat, and it sounds like a person.
+### About
 
-### Short form (for tight spaces, sign-offs, the notebook)
+**Kicker:** About
 
-> **I use the box.**
+**Heading:** I’ve designed for shelves, screens and Parliament since 2017.
 
-### Alternatives considered
+**Body:** I’m the UX/UI designer at Floodlight Studios, building SaaS products since 2021. Before that, I designed packaging, print and motion for brands like Clover, Pulse and Jonsson Workwear. I studied visual communication at DUT and UX/UI at UCT.
 
-| Tagline                                            | Strength               | Why it is not the lead                                     |
-| -------------------------------------------------- | ---------------------- | ---------------------------------------------------------- |
-| Homework first. Then play.                         | Very simple, very Vick | Loses the box                                              |
-| Not outside the box. Not inside it. I use the box. | The full thought       | Long; works better as a pull quote (it is the About quote) |
-| Serious research. Serious fun.                     | Clean and balanced     | Could be anyone's                                          |
+**Proof row:** Bronze, SA Gold Pack 2020 · Top 100 international entry · Loeries bootcamp Top 3, 2020 · Systems presented to Parliament, 2020
 
----
+**Services:** UX/UI design · Brand identity · Packaging · Illustration · Motion and 3D
 
-## 4. Voice
+### Questions (answer first)
 
-**Vick sounds like a curious, well-read nerd who is good company.** He explains how a thing works because he finds it interesting, and he assumes you might too.
+| Question            | Answer                                                                                                                                 |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| What do you design? | Apps, brands, packaging and motion. Most of my work is UX/UI for SaaS products at Floodlight Studios; the rest is brand and packaging. |
+| Where do you start? | With the problem, not the look. I find out who uses it, where, and what has to happen next. Then I design.                             |
+| Are you available?  | For roles and selected projects. Book a call or email vickhal10@gmail.com.                                                             |
 
-| Do                                                                      | Don't                                                          |
-| ----------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Write in first person: "I", "my"                                        | Third person ("Vick is a…") except where Bleep is talking      |
-| Use short, plain sentences                                              | Stack adjectives or clauses                                    |
-| Be specific: name the tool, the size, the year, the client              | Say "various", "a range of", "many"                            |
-| Let the joke come from the detail (D&D, tools, cardboard, being 198 cm) | Add a joke that could be pasted onto anyone's site             |
-| Show the research before the result                                     | Lead with how beautiful it is                                  |
-| State facts flatly, including awards                                    | Hype, or humble-brag                                           |
-| Mention faith simply where it belongs (About, Life)                     | Put faith in headlines, taglines or project copy               |
-| Use South African English and words where natural ("Yoh!", "takkie")    | Explain or italicise them unless the project is about the word |
+### Contact
 
-### The nerd test
+| Slot          | Copy                                                         |
+| ------------- | ------------------------------------------------------------ |
+| Heading       | Have something hard to explain? Let’s make it obvious.       |
+| Sub-line      | A role, a project or a question. Book a call or write to me. |
+| Button        | Book a call                                                  |
+| Email         | vickhal10@gmail.com                                          |
+| Form labels   | Name · Email · What it’s about · Message                     |
+| Topic options | A role · A project · A question                              |
+| Send button   | Send                                                         |
+| Sent          | Sent. I’ll reply by email.                                   |
+| Failed        | That didn’t send. Email vickhal10@gmail.com instead.         |
+| Missing field | Add your {field}.                                            |
 
-Before a line ships, ask: would this still be true and interesting if you removed the adjectives? If not, find the detail and say that.
+### Footer
 
-### How funny?
+Vickhal Roopram © 2026 · UX/UI and brand designer · South Africa
 
-One dry or nerdy line per card at most. Bleep is allowed more. Project descriptions lead with the work; the humour is seasoning.
+### Search and sharing
 
-### Who is reading
+| Field            | Copy                                                                                                                            | Count  |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| Page title       | Vickhal Roopram, UX/UI and brand designer, South Africa                                                                         | 55 ch  |
+| Meta description | I design apps, brands and packaging that explain themselves. Case studies include Pulse, Plug Our Potholes and Fleet Receiving. | 127 ch |
 
-A studio lead or hiring manager with two minutes. They want to know: what does he do, how does he think, can he work with a team, is he any good, and would he be good to have around. Clients and other creatives should feel welcome too, so nothing should read as a job application.
+## What goes, and facts still needed
 
----
+### Removed from the old brand
 
-## 5. Copy rules for this site
+- The name Vick Does Creative, the tagline “Research like a nerd. Play like a kid. Use the box.” and every box, homework and nerd line.
+- Bleep, the synth as navigation, the cardboard, the tape deck and the TV language.
+- Personal backstory: family, faith, Jiu-Jitsu, D&D, height, dogs. None of it appears in the new copy.
+- South African slang and jokes in project copy. One dry tagline per project is the only humour left.
+- The old docs/BRAND.md would need replacing in the repo before any of this ships.
 
-- **Headings**: three words or fewer where the layout is small (Bleep, buttons, notebook).
-- **Bleep's lines**: a heading of up to three words and one or two lines of body. Bleep talks about Vick in the third person and is the only place that happens.
-- **Buttons**: say what happens ("Enter", "Back", "Copy"). No "Click here".
-- **Project cards**: what the problem was, what I found out, what I made. Only facts Vick has supplied. Never invent a result, a number or a client quote.
-- **Numbers**: use them. "12 projects", "800 × 2000 px", "2020".
-- **Punctuation**: no em dashes. Full stops over semicolons.
-- **Length**: if it can lose a sentence, lose it.
+### Facts I need from you
 
----
+- [ ] Are you open to roles, projects or both? The availability line and FAQ assume both.
+- [ ] Your exact role on Pulse, Clover, Saddler and iMvelo: client work, studio work or student brief?
+- [ ] Any number for Plug Our Potholes or Fleet (users, time saved, steps cut). Result titles get stronger with one.
+- [ ] Keep the Portfolio synth as an experiment, or drop it with the rest of the old brand?
+- [ ] Should the CV’s Parliament systems become a case study? It is the strongest UX result you have.
 
-## 6. Copy changes made to the site (16 Nov 2026)
+## Sources
 
-Only the words change. No facts have been added: every claim below is already on the site or in Vick's CV content.
+Checked 20 Dec 2026. Style references only; no facts about Vick come from them.
 
-### 6.1 Welcome
+- [andreas.vision](https://andreas.vision/)
+- [bleibtgleich.dev](https://bleibtgleich.dev/)
+- [Griflan Labs: HappyFace](https://labs.griflan.com/projects/happyface)
+- [Nothin’](https://www.noth.in/)
+- [NN/g: How users read on the web](https://www.nngroup.com/articles/how-users-read-on-the-web/)
+- [GOV.UK: Sentence length, why 25 words is our limit](https://insidegovuk.blog.gov.uk/2014/08/04/sentence-length-why-25-words-is-our-limit/)
 
-| Where            | Now                                                                                                        | Proposed                                                                                                       |
-| ---------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Body line        | UX & motion designer. I don't think outside the box, or inside it. I use the box. This one became a synth. | UX & motion designer. I research like a nerd and play like a kid. I also use the box. This one became a synth. |
-| Button           | Enter                                                                                                      | Enter (no change)                                                                                              |
-| Under the button | or scroll to continue                                                                                      | or scroll to continue (no change)                                                                              |
-
-### 6.2 The notebook on the synth and the remote's note
-
-| Where             | Now                                | Proposed                                       |
-| ----------------- | ---------------------------------- | ---------------------------------------------- |
-| Left page at rest | I AM CREATIVE. (signed Vick)       | I USE THE BOX. (signed Vick)                   |
-| Title page hint   | play a key to draw the sound →     | play a key. I'll draw the sound →              |
-| Logo page hint    | click to meet me →                 | click to meet the nerd →                       |
-| Remote note       | CONTACT / say hello ↓              | CONTACT / say hello ↓ (no change)              |
-| Jam page          | Jam Session / ← hit REC, then play | Jam Session / ← hit REC. No homework this time |
-
-### 6.3 About (one scrolling page)
-
-**Title**: Vickhal Roopram, UX & motion designer (no change)
-**Under the title**: UX/UI Designer at Floodlight Studios · South Africa (no change)
-
-**Quote**: Research like a nerd. Play like a kid. Use the box.
-
-**Intro**
-
-> I'm Vickhal Roopram, Vick for short. I'm a UX/UI designer, illustrator and motion designer from South Africa, and I've been making things since I was 12. That's 15 years so far.
->
-> Fun is my core value as a designer: creative expression and exploration. But I earn the fun. Every project starts with methodical, detailed research, because research is what opens up new paths and better ideas. I do the homework like a nerd so I can play like a kid.
->
-> People say "think outside the box". I'd rather not think outside it or inside it. I'd use the box. This portfolio is proof: it's made of cardboard and tape, and you can play it.
->
-> I also think of myself as an instrument, not a single-purpose tool. You can play me in different ways, depending on what the project needs.
-
-**Section: Vick Does Creative** (Why that name)
-
-> I can't pick one label. Artist, designer, animator, fighter, builder, developer: I've been all of them before lunch. What I actually do is take the resources, context and knowledge in front of me and rework them into something that solves the problem. So I just say it plainly: I am creative.
-
-**Section: Since age 12** (15 years of making)
-
-> My dad owns a full-scale branding company. Other kids had chores. I had print jobs to set up. I learned production before I learned to drive, and I've been working creatively ever since.
-
-**Section: Indian, South African** (27 · 198 cm)
-
-> I'm Indian, born and raised in South Africa. At 198 cm I'm hard to miss, so look for the tall one in the corner with a sketchbook.
-
-**Section: Forever student** (Always learning)
-
-> I never finish learning, and I like it that way. Right now that means a theology degree alongside full-time design work. Faith shapes why I create, not only what I create.
-
-### 6.4 Bleep, the tour guide
-
-| Step              | Now                                                                                     | Proposed                                                                        |
-| ----------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| Hi, I'm Bleep!    | I live on Vick's desk. Let me show you round his portfolio.                             | I live on Vick's desk. He built me from a box. Let me show you round.           |
-| Play the synth    | Click the synth to fly in. Every key opens one of Vick's projects.                      | Click the synth to fly in. Every key opens one of Vick's projects. (no change)  |
-| A real instrument | It really plays! Click the keys, or type on your keyboard, to make music.               | Yes, it really plays. Click the keys, or type on your keyboard. He checked.     |
-| Drop a beat       | Press BEATS for one of Vick's own tracks. Press again for the next.                     | Press BEATS for one of Vick's own tracks. Press again for the next. (no change) |
-| Bang the drums    | Nine blue pads: kick, snare, hat and more. Tap out your own rhythm.                     | Nine blue pads: kick, snare, hat and six more. Vick counted. Twice.             |
-| Twist the knobs   | Drag the four big knobs up or down to bend and shape the sound.                         | Drag the four big knobs up or down. Nothing breaks. Try all of them.            |
-| Just jam          | Hit the play button to clear the desk and loop your own beats. No projects, only noise. | Hit play to clear the desk and loop your own beats. No projects. No homework.   |
-| Around the desk   | Polaroids and notes show the person behind the work. Click one!                         | The polaroids and notes are the person behind the work. Click one.              |
-| Look around       | Drag to turn the desk, or steer with this dial.                                         | Drag to turn the desk, or steer with this dial. Every side is finished.         |
-| Zoom right in     | Scroll to go from the whole desk to one synth.                                          | Scroll to zoom from the whole desk to one key. The tape is worth a look.        |
-| Open the menu     | Everything is boxed up in here if you'd rather pick from a list.                        | Rather pick from a list? Everything is boxed up in here. Literally.             |
-| Sound on, off     | Too loud? Click here whenever you need some quiet.                                      | Too loud? Click here for quiet. Vick won't take it personally.                  |
-| Say hello         | Contact flies you straight to Vick's details. He'd love to chat.                        | Contact flies you to Vick's details. He likes a good brief, or a good chat.     |
-| Welcome back!     | Lovely noise. The projects you were avoiding are still right here.                      | Lovely noise. The projects you were avoiding are still right here. (no change)  |
-
-### 6.5 Contact
-
-| Where                       | Now                                                                                              | Proposed                                                                                                      |
-| --------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| Contact card title          | Hire me or say hello                                                                             | Hire me, brief me or say hello                                                                                |
-| Line above the email button | For work, collaborations or a chat about design and faith:                                       | A job, a project, or a long chat about design, faith or D&D. All welcome:                                     |
-| Full CV                     | Both pages of my CV: experience, awards, education, skills and references.                       | Both pages of my CV: experience, awards, education, skills and references. The short version of the homework. |
-| Behance                     | Full case studies plus illustration and motion projects.                                         | The full case studies, with the working shown. Plus illustration and motion.                                  |
-| Instagram                   | The creative account for animation and illustration, and a personal account for everything else. | One account for animation and illustration. One for everything else, mostly dogs and hikes.                   |
-| LinkedIn                    | Work history and professional updates.                                                           | Work history, in a sensible font.                                                                             |
-
-### 6.6 Around the desk
-
-| Where          | Now                        | Proposed                         |
-| -------------- | -------------------------- | -------------------------------- |
-| To-do note tip | To do / One day. Probably. | To do / Researching it first.    |
-| Polaroid tip   | Click to look closer       | Click to look closer (no change) |
-
-### 6.7 Life (shown under "Off the clock")
-
-| Item               | Proposed                                                                                                                                                      |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Family             | I come from a close family: both my parents and three brothers. My dad runs a full-scale branding company, which is where my design life started at 12.       |
-| Lindy              | My partner, and a big part of my world. She has heard every idea on this site at least twice.                                                                 |
-| Faith              | I'm a non-denominational Protestant Christian, finishing a theology degree at Doxa Deo & SATS (2023–2026). Faith shapes why I create, not only what I create. |
-| Jiu-Jitsu          | I train and compete. On the mat, as in design, technique and patience beat brute force.                                                                       |
-| Hiking & nature    | Long walks uphill, for fun. It's research with better views.                                                                                                  |
-| Dungeons & Dragons | Worlds, characters and stories built together around a table. It's also where I learned to plan for players who ignore the plan.                              |
-| Dogs               | I love dogs. No further research needed.                                                                                                                      |
-| Drawing            | I'm always sketching. Everything on this site started in pencil.                                                                                              |
-
-> Note for Vick: the Lindy line adds a small joke about her hearing every idea. Say if you'd rather keep it as it was.
-
-### 6.8 Design projects
-
-| Project                         | Proposed                                                                                                                                                                                                                                                                                                                               |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Self-Promo: Design OS           | **Brief:** build my own identity: a logo and the stationery to go with it. **What I found:** I think in systems, and I like both modern and retro design. **What I made:** a Design Operating System. The logo is built from Unicode emotes, the first digital emoticons, because they're simple, a bit nerdy and optimistic. So am I. |
-| A Journey With Kal              | An illustrated, animated Instagram series about my own life with two rare genetic disorders. It explains the symptoms, the daily living and the treatment. I made it funny on purpose, so it's easier to relate to, for viewers and for others living with the same conditions.                                                        |
-| A Noob's Guide to Building a PC | A digital infographic of the basic parts you need to build a gaming PC and what each one does. It's 800 × 2000 px, so it reads properly on most devices. I built the PC first. That was the research.                                                                                                                                  |
-| A Pandemic Together             | An illustrated editorial spread about the lockdown experience, written and designed for Frankie, an Australian bi-monthly magazine about design, art and interiors. The illustrations carry the article instead of decorating it.                                                                                                      |
-| iMvelo Care                     | A corporate identity for iMvelo, a mobile spa and wellness centre for women that specialises in care for the elderly. Calm, clear and easy to trust.                                                                                                                                                                                   |
-| Takkie Wash & Squeaky Kleen     | I led a team rebranding two cleaning brands. The problem: a new in-store partnership, and customers who couldn't tell which brand did what. We kept the brands separate, made each cleaning process obvious, and used simple, punchy copy.                                                                                             |
-| Moving Type: "Yoh!"             | An animated GIF of the South African slang word Yoh!, which you say in shock, severity or irritation. A man in comic-texture style is irritated by chatter, so you see the word exactly where you'd say it.                                                                                                                            |
-| Clover Festive Display          | **Brief:** bring Clover's festive season to life in store and dramatise the Win-a-Car promotion. **Solution:** built on Clover's line "Way Better Shared": visuals of the things mothers make to share with family.                                                                                                                    |
-| Pulse Hybrid Inverter           | Packaging for a backup power inverter that has to sell itself in store, with no sales rep and no manual, and show it's part of a bigger system. Bronze at the 2020 SA Gold Pack awards and a Top 100 international entry. Yes, I used the box.                                                                                         |
-| Saddler Repositioning           | Repositioning Saddler from a white-label business to an on-trend fashion accessory brand. The line: "Your World. Your Way."                                                                                                                                                                                                            |
-| Retro Grade                     | A two-page publication for a product I designed: T-shirts celebrating 50-plus years of gaming and esports, based on the games that defined their genres. The research was extremely enjoyable.                                                                                                                                         |
-| Jonsson Workwear: Siyapusha     | I led the group that wrote the campaign strategy to launch Jonsson's new lifestyle footwear, The Kalahari's. The strategy drove the launch collateral and a packaging redesign. "Siyapusha: built for the pressure."                                                                                                                   |
-
-### 6.9 UX / UI
-
-| Item                      | Proposed                                                                                                                                                                                                                                                                                                                                           |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Floodlight Studios        | I'm the only UX/UI designer at Floodlight Studios, a studio that builds SaaS products. Our biggest client is SPAR, one of the largest supermarket and retail chains in the region. The studio also gives us room to pitch and build our own product ideas, which I take full advantage of. (Role, domain and team details unchanged.)              |
-| Designing at retail scale | Retail tools get used by a lot of people, in a hurry. So I start with the box: who uses this screen, where, and what has to happen next. Then I design the flows and screens in Figma, hand them off in Zeplin linked to Jira tickets, and refine them with the developers every sprint.                                                           |
-| Systems for Parliament    | Systems I designed for SASSA and Home Affairs were presented to the South African Parliament in 2020 for possible national use. In 2022 another prototype was reviewed for a government initiative. Designing for public services means designing for everyone: different literacy levels, different devices, and a lot of waiting in queues.      |
-| My method                 | Homework first. I do the deep, analytical work early to set the constraints, the context and the big picture. Only then do I choose the taste: what kind of expression fits this project and these users. Everything sits on clear logic, for the person using it and for whoever improves it next. (Steps unchanged: Constraint, Context, Taste.) |
-| Workflow & AI stack       | Figma is home base, with the full Adobe suite beside it. Handoff runs through Zeplin, tracked against Jira tickets. On top of that I use AI tools every day: Claude Design and Code, Figma Make, Canva AI, ChatGPT and Gemini image generation, and Vercel and Antigravity to build and ship. I test the tools the way I test designs: properly.   |
-| Geek Punch                | A personal product I'm designing and building, with the aim of taking it to market. It's still on the workbench. More soon.                                                                                                                                                                                                                        |
-| Training                  | No change (dates and courses).                                                                                                                                                                                                                                                                                                                     |
-
-**Update, 21 Nov 2026 (approved by Vick):** UX/UI is now nine case studies, led by Plug Our Potholes and Fleet Receiving (from Behance). Every UX/UI page follows the Plug Our Potholes layout: title first, no kicker line, the first image whole, wide card on desktop and tablet with images over 3/4 of the screen, centred copy, and body paragraphs of three lines or fewer with the rag set by hand (desktop-only line breaks, `<br class="dbr">`). The live wording is in `src/content.js`; it supersedes the table above for this section.
-
-### 6.10 Motion & 3D
-
-| Item                      | Proposed                                                                                                                                                                                                               |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A Journey With Kal        | Short animations about life with two rare genetic disorders, made funny so they're easier to relate to. The full series is on my creative Instagram and on Behance.                                                    |
-| "Yoh!" in motion          | A character GIF built frame by frame in comic halftone, timed so the word lands like a punchline. Timing took longer than drawing. It usually does.                                                                    |
-| 3D & animation toolkit    | I've animated for most of my life, from personal illustration projects to freelance work, in 2D and 3D. This synth is a small example: a 3D instrument you can play, drawn on twos.                                    |
-| Genesis Printing          | Part-time motion and graphic work for a print business: animated promos alongside print-ready production.                                                                                                              |
-| Church media & production | Multimedia engineering and motion design for Conquering Through Prayer Ministries International: live visuals, service graphics and video. I've also worked with Olive Tree Church's production team across its sites. |
-| @vicsdoesmotion           | My creative account. It's where the animation, illustration and motion experiments go to be tested in public.                                                                                                          |
-
-### 6.11 Experimental
-
-| Item                  | Proposed                                                                                                                                                                                     |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| VR-17 Portfolio Synth | This portfolio: a playable 3D synthesizer built with Three.js and the Web Audio API, designed from a Figma synth, then rebuilt in cardboard. I was told to think outside the box. I used it. |
-| Retro Grade pixel art | Pixel-art characters and scenes from the Retro Grade project. Every pixel placed by hand, like a very patient mosaic.                                                                        |
-| Open slot             | Reserved for the next experiment. I'm doing the homework.                                                                                                                                    |
-
----
-
-## 7. Copy prompt (give this to an AI before it writes for the site)
-
-```
-You are writing copy for Vick Does Creative, the portfolio of Vickhal Roopram (Vick), a UX/UI, illustration and motion designer from South Africa. The site is a playable cardboard synth on a workbench.
-
-CORE VALUE (Vick's words): "Fun creative expression and exploration, this is my core value as a designer, to always engage my work with methodical detailed research that opens paths for perspectives and creativity, not out the box or in I would use the box."
-
-TAGLINE: Research like a nerd. Play like a kid. Use the box.
-SHORT FORM: I use the box.
-
-VALUES: Play, Curiosity, Rigour, Perspective, Resourcefulness, Expression, Craft.
-
-BRAND NOUNS: the box (a constraint you build with), the homework (research), the instrument (Vick and the site), the workbench, the path (what research opens), the forever student, the sketch.
-
-READER: a studio lead or hiring manager with two minutes, first. Clients and fellow creatives second. Keep every door open: a job, a project or a chat.
-
-VOICE:
-- First person ("I", "my"). Only Bleep, the TV tour guide, speaks about Vick in the third person.
-- Nerdy and curious. The humour comes from loving the detail: tools, cardboard, D&D, counting things twice. At most one dry line per card. Bleep may have more.
-- Simple words and short sentences. Easy to read aloud.
-- Specific: name the tool, the size, the year, the client.
-- Show the research before the result. Order: the problem, what I found, what I made.
-- State awards and facts flatly. No hype and no humble-bragging.
-- South African English.
-- Faith gets a light touch: plain mentions in About and Life only. Never in headlines, taglines or project copy.
-
-NEVER:
-- Invent a fact, result, number, client or quote. Use only what Vick has supplied. If something is missing, ask.
-- Use: outside the box (unless turning it down), passionate, pixel-perfect, ninja, guru, rockstar, synergy, storyteller, crafting experiences, user-centric, innovative, cutting-edge, seamless, elevate.
-- Use em dashes.
-
-FORMATS:
-- Bleep: a heading of 3 words or fewer, and a body of 1 or 2 lines.
-- Buttons: say what happens, in 1 or 2 words.
-- Project cards: 2 to 4 sentences.
-- Search and AI lines (page title, description, a project's one-line summary): plain and direct, no jokes. Title under 60 characters, description under 160.
-
-CHECK BEFORE YOU FINISH: remove the adjectives. Is the line still true and still interesting? If not, find the detail and say that instead.
-```
-
----
-
-## 8. Copy for search engines, AI assistants and scouts (22 Nov 2026)
-
-Most people meet the site first as a search result, a link preview or an AI assistant's answer, before they ever see the synth. That copy has one job: say plainly who Vick is and what's here, so a studio lead or scout clicks. It keeps the voice (first person, plain words, no em dashes, no banned words) but drops the jokes: the site carries the personality.
-
-### 8.1 Where it lives
-
-All of it is in `src/content.js` and is turned into the page head, `/portfolio/` and `llms.txt` by `npm run generate` (`docs/SEO.md`).
-
-| Field                                       | Rule                                                              | Now                                                                                                                                                                                                                                                                                                                               |
-| ------------------------------------------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PROFILE.title` (the search result's title) | Under 60 characters: name, role, place                            | Vickhal Roopram · UX/UI & Motion Designer, South Africa                                                                                                                                                                                                                                                                           |
-| `PROFILE.description` (under the title)     | Under 160 characters, first person, what's here                   | I'm Vickhal Roopram, a UX/UI and motion designer in South Africa. UX case studies, branding, packaging and animation, in a portfolio you can play.                                                                                                                                                                                |
-| `PROFILE.intro` (top of `/portfolio/`)      | Who, where, what, how, in four sentences                          | I'm Vickhal Roopram (Vick), a UX/UI, illustration and motion designer from South Africa. I'm the UX/UI designer at Floodlight Studios, a studio that builds SaaS products, and I've been designing since I was 12. Every project starts with research, because research is what opens up better ideas. Then I make it fun to use. |
-| `sum` on every project                      | One line: what it is, my role, a result if there is one. No jokes | e.g. Pulse: _Packaging for a backup power inverter that has to sell itself in store. Bronze at the 2020 SA Gold Pack Design Awards and a Top 100 international entry._                                                                                                                                                            |
-| Image alt text                              | What the picture shows                                            | _Logo, business cards and creative CV_                                                                                                                                                                                                                                                                                            |
-
-### 8.2 One change on the site itself
-
-| Where                         | Was                                                                                                            | Now                                                                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| Welcome sheet, under the name | UX & motion designer. I research like a nerd and play like a kid. I also use the box. This one became a synth. | UX/UI and motion designer in South Africa. I research like a nerd and play like a kid, and I use the box. This one became a synth. |
-
-Why: the welcome sheet is the first thing a scout reads and the share image shows it. "UX/UI" and "South Africa" are what people search for.
-
-### 8.3 Check before it ships
-
-- Every fact is in the CV, `content.js` or something Vick said. Nothing added.
-- Title under 60, description under 160 (the generator warns).
-- The nerd test still applies: remove the adjectives. Still true and useful?
+Facts about Vick: CV.pdf (Project file) and the project content in the Portfolio-Project repo (src/content.js).
